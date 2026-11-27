@@ -857,11 +857,11 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                             assert(grandparent != null)
                             val dir2 = if (grandparent!!.child[RIGHT] === parent) RIGHT else LEFT
                             if (isRed(sibling.child[last])) {
-                                grandparent!!.child[dir2] = rotateDouble(parent, last)
+                                grandparent.child[dir2] = rotateDouble(parent, last)
                             } else if (isRed(sibling.child[otherChild(last)])) {
-                                grandparent!!.child[dir2] = rotateSingle(parent, last)
+                                grandparent.child[dir2] = rotateSingle(parent, last)
                             }
-                            grandparent!!.child[dir2]!!.isRed = true
+                            grandparent.child[dir2]!!.isRed = true
                             node.isRed = grandparent.child[dir2]!!.isRed
                             grandparent.child[dir2]!!.child[LEFT]!!.isRed = false
                             grandparent.child[dir2]!!.child[RIGHT]!!.isRed = false
@@ -914,7 +914,6 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
         ) RIGHT else LEFT // parent.key == null handles the fake root node
         while (parent.child[direction] !== node) {
             parent = parent.child[direction]!!
-            assert(parent != null)
             direction = if (cmp!!.compare(node.key, parent.key) > 0) RIGHT else LEFT
         }
         // replace node with newNode

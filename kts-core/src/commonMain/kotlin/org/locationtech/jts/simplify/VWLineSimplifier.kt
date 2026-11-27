@@ -67,7 +67,7 @@ internal class VWLineSimplifier(private val pts: Array<Coordinate>, distanceTole
         if (minVertex != null && minArea < tolerance) {
             minVertex.remove()
         }
-        return if (!vwLine!!.isLive) (-1).toDouble() else minArea
+        return if (!vwLine.isLive) (-1).toDouble() else minArea
     }
 
     internal class VWVertex(private val pt: Coordinate) {

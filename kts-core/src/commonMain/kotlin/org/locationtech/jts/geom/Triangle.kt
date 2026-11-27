@@ -353,7 +353,6 @@ class Triangle
             return (A * B * C) / (4 * area)
         }
 
-        @JvmOverloads
         @JvmStatic
         fun circumcentre(a: Coordinate, b: Coordinate, c: Coordinate): Coordinate {
             val cx = c.x
@@ -453,7 +452,6 @@ class Triangle
          *
          * @return the point which is the inCentre of this triangle
          */
-        @JvmOverloads
         @JvmStatic
         fun inCentre(a: Coordinate, b: Coordinate, c: Coordinate): Coordinate {
             // the lengths of the sides, labelled by their opposite vertex
@@ -494,7 +492,6 @@ class Triangle
          *
          * @return the centroid of this triangle
          */
-        @JvmOverloads
         @JvmStatic
         fun centroid(a: Coordinate, b: Coordinate, c: Coordinate): Coordinate {
             val x = (a.x + b.x + c.x) / 3
@@ -534,7 +531,6 @@ class Triangle
          *
          * @return the length of the longest side of this triangle
          */
-        @JvmOverloads
         @JvmStatic
         fun longestSideLength(
             a: Coordinate, b: Coordinate,
@@ -598,7 +594,6 @@ class Triangle
          *
          * @see .signedArea
          */
-        @JvmOverloads
         @JvmStatic
         fun area(a: Coordinate, b: Coordinate, c: Coordinate): Double {
             return abs(((c.x - a.x) * (b.y - a.y) - (b.x - a.x) * (c.y - a.y)) / 2)
@@ -637,7 +632,6 @@ class Triangle
          *
          * @see Orientation.index
          */
-        @JvmOverloads
         @JvmStatic
         fun signedArea(a: Coordinate, b: Coordinate, c: Coordinate): Double {
             /**
@@ -665,7 +659,6 @@ class Triangle
          *
          * @return the 3D area of this triangle
          */
-        @JvmOverloads
         @JvmStatic
         fun area3D(
             a: Coordinate,

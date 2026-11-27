@@ -203,7 +203,7 @@ internal class BufferSubgraph : Comparable<Any?> {
 
         // only compute string append if assertion would fail
         if (startEdge == null) throw TopologyException("unable to find edge to compute depths at " + n.getCoordinate())
-        (n.edges as DirectedEdgeStar?)!!.computeDepths(startEdge!!)
+        (n.edges as DirectedEdgeStar?)!!.computeDepths(startEdge)
 
         // copy depths to sym edges
         val i = (n.edges as DirectedEdgeStar?)!!.iterator()

@@ -178,7 +178,7 @@ open class HalfEdge
             prev = curr
             curr = curr!!.oNext()
         } while (curr !== this)
-        return prev!!.sym
+        return prev.sym
     }
 
     /**

@@ -707,7 +707,7 @@ open class Envelope : Comparable<Any?>, Serializable {
          * @return `true` if q intersects the envelope p1-p2
          */
         @JvmStatic
-        open fun intersects(p1: Coordinate, p2: Coordinate, q: Coordinate): Boolean {
+        fun intersects(p1: Coordinate, p2: Coordinate, q: Coordinate): Boolean {
             //OptimizeIt shows that Math#min and Math#max here are a bottleneck.
             //Replace with direct comparisons. [Jon Aquino]
             return q.x >= (if (p1.x < p2.x) p1.x else p2.x) && q.x <= (if (p1.x > p2.x) p1.x else p2.x) &&
@@ -726,7 +726,7 @@ open class Envelope : Comparable<Any?>, Serializable {
          * @return `true` if Q intersects P
          */
         @JvmStatic
-        open fun intersects(p1: Coordinate, p2: Coordinate, q1: Coordinate, q2: Coordinate): Boolean {
+        fun intersects(p1: Coordinate, p2: Coordinate, q1: Coordinate, q2: Coordinate): Boolean {
             var minq = min(q1.x, q2.x)
             var maxq = max(q1.x, q2.x)
             var minp = min(p1.x, p2.x)

@@ -34,7 +34,7 @@ open class GeometryFactory
 /**
  * Constructs a GeometryFactory that generates Geometries having a floating
  * PrecisionModel and a spatial-reference ID of 0.
- */ @JvmOverloads constructor(
+ */ constructor(
     /**
      * Returns the PrecisionModel that Geometries created by this factory
      * will be associated with.

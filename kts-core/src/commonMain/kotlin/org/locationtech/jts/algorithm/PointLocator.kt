@@ -137,7 +137,7 @@ class PointLocator {
             val loc = if (boundaryRule.isInBoundary(boundaryCount)) Location.BOUNDARY else Location.INTERIOR
             return loc
         }
-        return if (isOnLine(p, seq!!)) {
+        return if (isOnLine(p, seq)) {
             Location.INTERIOR
         } else Location.EXTERIOR
     }

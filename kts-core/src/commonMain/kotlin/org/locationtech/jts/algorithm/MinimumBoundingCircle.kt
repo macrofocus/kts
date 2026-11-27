@@ -251,7 +251,7 @@ class MinimumBoundingCircle
         /**
          * Optimization for the trivial case where the CH has fewer than 3 points
          */
-        if (pts!!.size <= 2) {
+        if (pts.size <= 2) {
             extremalPts = CoordinateArrays.copyDeep(pts)
             return
         }

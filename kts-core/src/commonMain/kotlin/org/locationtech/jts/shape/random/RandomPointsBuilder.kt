@@ -69,7 +69,7 @@ class RandomPointsBuilder : GeometricShapeBuilder {
         }
 
     protected fun isInExtent(p: Coordinate): Boolean {
-        return if (extentLocator != null) extentLocator!!.locate(p!!) != Location.EXTERIOR else extent.contains(p)
+        return if (extentLocator != null) extentLocator!!.locate(p) != Location.EXTERIOR else extent.contains(p)
     }
 
     override fun createCoord(x: Double, y: Double): Coordinate {

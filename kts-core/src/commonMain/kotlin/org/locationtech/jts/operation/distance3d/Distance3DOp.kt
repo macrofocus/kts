@@ -84,9 +84,6 @@ class Distance3DOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val ter
      * if either input geometry is null
      */
     fun distance(): Double {
-        if (geom[0] == null || geom[1] == null) throw IllegalArgumentException(
-            "null geometries are not supported"
-        )
         if (geom[0].isEmpty || geom[1].isEmpty) return 0.0
         computeMinDistance()
         return minDistance
@@ -146,10 +143,10 @@ class Distance3DOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val ter
      * @return the index of the most polygonal geometry
      */
     private fun mostPolygonalIndex(): Int {
-        val dim0 = geom[0]!!.dimension
-        val dim1 = geom[1]!!.dimension
+        val dim0 = geom[0].dimension
+        val dim1 = geom[1].dimension
         if (dim0 >= 2 && dim1 >= 2) {
-            return if (geom[0]!!.numPoints > geom[1]!!.numPoints) 0 else 1
+            return if (geom[0].numPoints > geom[1].numPoints) 0 else 1
         }
         // no more than one is dim 2
         if (dim0 >= 2) return 0

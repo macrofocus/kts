@@ -133,7 +133,7 @@ actual class Debug private constructor() {
         actual var isDebugging = false
 
         init {
-            val debugValue: String = java.lang.System.getProperty(DEBUG_PROPERTY_NAME)
+            val debugValue: String? = java.lang.System.getProperty(DEBUG_PROPERTY_NAME)
             if (debugValue != null) {
                 if (debugValue.equals(DEBUG_PROPERTY_VALUE_ON, ignoreCase = true)
                     || debugValue.equals(DEBUG_PROPERTY_VALUE_TRUE, ignoreCase = true)

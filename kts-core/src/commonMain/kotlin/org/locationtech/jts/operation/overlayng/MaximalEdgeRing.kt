@@ -29,7 +29,6 @@ internal class MaximalEdgeRing(e: OverlayEdge) {
     private fun attachEdges(startEdge: OverlayEdge) {
         var edge: OverlayEdge = startEdge
         do {
-            if (edge == null) throw TopologyException("Ring edge is null")
             if (edge.getEdgeRingMax() === this) throw TopologyException(
                 "Ring edge visited twice at " + edge.coordinate,
                 edge.coordinate

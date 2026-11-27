@@ -44,8 +44,8 @@ class AxisPlaneCoordinateSequence private constructor(
 
     override fun getCoordinate(index: Int, coord: Coordinate?) {
         coord!!.x = getOrdinate(index, CoordinateSequence.X)
-        coord!!.y = getOrdinate(index, CoordinateSequence.Y)
-        coord!!.z = getOrdinate(index, CoordinateSequence.Z)
+        coord.y = getOrdinate(index, CoordinateSequence.Y)
+        coord.z = getOrdinate(index, CoordinateSequence.Z)
     }
 
     override fun getX(index: Int): Double {
