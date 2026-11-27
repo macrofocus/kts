@@ -488,11 +488,11 @@ abstract class AbstractNavigableMap<K, V> : AbstractMap<K, V>(), NavigableMap<K,
             return entry.key
         }
 
-        open fun <K, V> getEntryKeyOrNull(entry: Map.Entry<K, V>?): K? {
+        fun <K, V> getEntryKeyOrNull(entry: Map.Entry<K, V>?): K? {
             return entry?.key
         }
 
-        open fun <K, V> getEntryValueOrNull(entry: Map.Entry<K, V>?): V? {
+        fun <K, V> getEntryValueOrNull(entry: Map.Entry<K, V>?): V? {
             return entry?.value
         }
     }

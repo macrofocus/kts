@@ -58,7 +58,6 @@ class DistanceOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val termi
      * @throws IllegalArgumentException if either input geometry is null
      */
     fun distance(): Double {
-        require(!(geom[0] == null || geom[1] == null)) { "null geometries are not supported" }
         if (geom[0].isEmpty || geom[1].isEmpty) return 0.0
 
         //-- optimization for Point/Point case

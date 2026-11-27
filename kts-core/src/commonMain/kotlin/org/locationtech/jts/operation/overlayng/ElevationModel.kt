@@ -235,7 +235,7 @@ internal class ElevationModel(private val extent: Envelope, private var numCellX
                 extent.expandToInclude(geom2.envelopeInternal)
             }
             val model = ElevationModel(extent, DEFAULT_CELL_NUM, DEFAULT_CELL_NUM)
-            if (geom1 != null) model.add(geom1)
+            model.add(geom1)
             if (geom2 != null) model.add(geom2)
             return model
         }

@@ -117,7 +117,7 @@ open class GMLHandler(private val gf: GeometryFactory? = null, private val deleg
         get() {
             if (stack.size == 1) {
                 val h = stack.peek() as Handler
-                return if (h.children!!.size == 1) h!!.children!!.get(0)!! as Geometry else gf!!.createGeometryCollection(
+                return if (h.children!!.size == 1) h.children!!.get(0) as Geometry else gf!!.createGeometryCollection(
                     h.children!!.toTypedArray() as Array<Geometry>
                 )
             }

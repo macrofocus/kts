@@ -51,7 +51,7 @@ import kotlin.jvm.JvmStatic
 open class Coordinate
 /**
  * Constructs a `Coordinate` at (0,0,NaN).
- */ @JvmOverloads constructor(
+ */ constructor(
     /**
      * The x-ordinate.
      */

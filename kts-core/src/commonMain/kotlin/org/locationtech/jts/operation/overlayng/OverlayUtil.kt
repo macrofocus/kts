@@ -375,7 +375,7 @@ internal object OverlayUtil {
     fun isResultAreaConsistent(geom0: Geometry?, geom1: Geometry?, opCode: Int, result: Geometry?): Boolean {
         if (geom0 == null || geom1 == null) return true
         if (result!!.dimension < 2) return true
-        val areaResult = result!!.area
+        val areaResult = result.area
         val areaA = geom0.area
         val areaB = geom1.area
         var isConsistent = true

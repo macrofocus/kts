@@ -200,14 +200,11 @@ internal class OverlayEdgeRing(
      * @return the [Polygon] formed by this ring and its holes.
      */
     fun toPolygon(factory: GeometryFactory): Polygon {
-        var holeLR: Array<LinearRing?>? = null
-        if (holes != null) {
-            holeLR = arrayOfNulls(holes.size)
-            for (i in holes.indices) {
-                holeLR[i] = holes[i].ring
-            }
+        val holeLR: Array<LinearRing?> = arrayOfNulls(holes.size)
+        for (i in holes.indices) {
+            holeLR[i] = holes[i].ring
         }
-        return factory.createPolygon(ring, holeLR?.requireNoNulls())
+        return factory.createPolygon(ring, holeLR.requireNoNulls())
     }
 
     val edge: OverlayEdge?

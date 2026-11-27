@@ -117,8 +117,8 @@ object GeometryStrategies {
                         )
                     }
                 }
-                if (ls!!.SRID != srid) ls!!.SRID = srid
-                return ls!!
+                if (ls.SRID != srid) ls.SRID = srid
+                return ls
             }
         })
 
@@ -258,9 +258,9 @@ object GeometryStrategies {
                  * This prevents coordinates being split by the tuple separator
                  */
                 t = t.replace("\\s*,\\s*".toRegex(), ",")
-                var ptn: Pattern = patterns.get(toupleSeperator) as Pattern
+                var ptn: Pattern? = patterns.get(toupleSeperator)
                 if (ptn == null) {
-                    var ts = toupleSeperator.toString()
+                    var ts = toupleSeperator
                     if (ts.indexOf('\\') > -1) {
                         // need to escape it
                         ts = ts.replace("\\\\".toRegex(), "\\\\\\\\")
@@ -295,9 +295,9 @@ object GeometryStrategies {
                 val replaceDec = "." != decimal
                 for (i in 0 until numNonNullTouples) {
                     // for each touple, split, parse, add
-                    ptn = patterns.get(coordSeperator) as Pattern
+                    ptn = patterns.get(coordSeperator)
                     if (ptn == null) {
-                        var ts = coordSeperator.toString()
+                        var ts = coordSeperator
                         if (ts.indexOf('\\') > -1) {
                             // need to escape it
                             ts = ts.replace("\\\\".toRegex(), "\\\\\\\\")
@@ -396,7 +396,7 @@ object GeometryStrategies {
         ) srs = attrs.getValue(GMLConstants.GML_NAMESPACE, GMLConstants.GML_ATTR_SRSNAME)
         if (srs != null) {
             srs = srs.trim { it <= ' ' }
-            if (srs != null && "" != srs) {
+            if ("" != srs) {
                 try {
                     return srs.toInt()
                 } catch (e: java.lang.NumberFormatException) {

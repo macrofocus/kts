@@ -571,7 +571,7 @@ open class Tri
      * @return the polygons for the triangles
      */
     @JvmStatic
-    open fun toGeometry(tris: Collection<Tri>, geomFact: GeometryFactory): Geometry {
+    fun toGeometry(tris: Collection<Tri>, geomFact: GeometryFactory): Geometry {
         val geoms = arrayOfNulls<Geometry>(tris.size)
         var i = 0
         for (tri in tris) {

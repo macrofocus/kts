@@ -130,7 +130,6 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
     /**
      * Constructs an STRtree with the default node capacity.
      */
-    @JvmOverloads
     constructor() : super(DEFAULT_NODE_CAPACITY)
 
     /**

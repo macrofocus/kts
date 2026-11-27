@@ -48,7 +48,7 @@ object StringUtil {
         if (tmpString.length > 0) tokenList.add(tmpString)
         val res = arrayOfNulls<String>(tokenList.size)
         for (i in res.indices) {
-            res[i] = tokenList.get(i) as String
+            res[i] = tokenList.get(i)
         }
         return res
     }

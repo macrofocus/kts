@@ -207,8 +207,8 @@ class PolygonizeGraph
                     i.next() as PolygonizeDirectedEdge
                 // delete this edge and its sym
                 de.isMarked = true
-                val sym: PolygonizeDirectedEdge =
-                    de.sym as PolygonizeDirectedEdge
+                val sym: PolygonizeDirectedEdge? =
+                    de.sym as PolygonizeDirectedEdge?
                 if (sym != null) sym.isMarked = true
 
                 // save the line as a dangle
@@ -254,8 +254,8 @@ class PolygonizeGraph
             while (i.hasNext()) {
                 val de: PolygonizeDirectedEdge = i.next() as PolygonizeDirectedEdge
                 de.isMarked = true
-                val sym: PolygonizeDirectedEdge =
-                    de.sym as PolygonizeDirectedEdge
+                val sym: PolygonizeDirectedEdge? =
+                    de.sym as PolygonizeDirectedEdge?
                 if (sym != null) sym.isMarked = true
             }
         }
@@ -280,7 +280,6 @@ class PolygonizeGraph
                     intNodes.add(node)
                 }
                 de = de.next!!
-                Assert.isTrue(de != null, "found null DE in ring")
                 Assert.isTrue(de === startDE || !de.isInRing, "found DE already in ring")
             } while (de !== startDE)
             return intNodes

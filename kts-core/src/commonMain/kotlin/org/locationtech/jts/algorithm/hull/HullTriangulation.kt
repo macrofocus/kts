@@ -132,7 +132,7 @@ internal object HullTriangulation {
             if (adjTri === tri) throw IllegalStateException("No outgoing border edge found")
             index = Tri.next(adjTri.getIndex(tri))
             tri = adjTri
-        } while (!tri!!.isBoundary(index))
+        } while (!tri.isBoundary(index))
         return tri
     }
 

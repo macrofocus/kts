@@ -126,7 +126,7 @@ class TopologyPreservingSimplifier(private val inputGeom: Geometry) {
          */
         override fun filter(geom: Geometry) {
             if (geom is LineString) {
-                val line = geom as LineString
+                val line = geom
                 // skip empty geometries
                 if (line.isEmpty) return
                 val minSize = if (line.isClosed) 4 else 2
