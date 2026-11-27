@@ -249,9 +249,7 @@ class GeometryFixer(private val geom: Geometry) {
         val holes: MutableList<Geometry> = ArrayList()
         for (i in 0 until geom.getNumInteriorRing()) {
             val holeRep = fixRing(geom.getInteriorRingN(i))
-            if (holeRep != null) {
-                holes.add(holeRep)
-            }
+            holes.add(holeRep)
         }
         return holes
     }

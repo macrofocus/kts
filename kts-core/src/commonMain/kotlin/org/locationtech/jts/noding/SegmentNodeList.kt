@@ -86,7 +86,7 @@ class SegmentNodeList(  // the parent edge
         // node the collapses
         val it: Iterator<*> = collapsedVertexIndexes.iterator()
         while (it.hasNext()) {
-            val vertexIndex = (it.next() as Int).toInt()
+            val vertexIndex = it.next() as Int
             add(edge.getCoordinate(vertexIndex), vertexIndex)
         }
     }

@@ -49,7 +49,7 @@ class KMLReader @JvmOverloads constructor(
      * @param geometryFactory the factory used to create `Geometry`s.
      */
     init {
-        this.attributeNames = if (attributeNames == null) emptySet<String>() else HashSet<String>(attributeNames)
+        this.attributeNames = HashSet<String>(attributeNames)
     }
 
     /**

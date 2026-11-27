@@ -141,7 +141,7 @@ open class GeometryEditor {
         polygon: Polygon,
         operation: GeometryEditorOperation
     ): Polygon {
-        var newPolygon = operation.edit(polygon, factory) as Polygon
+        var newPolygon = operation.edit(polygon, factory) as Polygon?
         // create one if needed
         if (newPolygon == null) newPolygon = factory!!.createPolygon()
         if (newPolygon.isEmpty) {

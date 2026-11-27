@@ -39,7 +39,7 @@ import kotlin.jvm.JvmField
  *
  * @version 1.7
  */
-open class GeometricShapeFactory @JvmOverloads constructor(protected @JvmField var geomFact: GeometryFactory) {
+open class GeometricShapeFactory constructor(protected @JvmField var geomFact: GeometryFactory) {
     /**
      * Create a shape factory which will create shapes using the default
      * [GeometryFactory].

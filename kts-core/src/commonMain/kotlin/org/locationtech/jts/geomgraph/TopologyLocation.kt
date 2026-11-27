@@ -67,10 +67,8 @@ class TopologyLocation {
 
     constructor(gl: TopologyLocation?) {
         init(gl!!.location.size)
-        if (gl != null) {
-            for (i in location.indices) {
-                location[i] = gl.location[i]
-            }
+        for (i in location.indices) {
+            location[i] = gl.location[i]
         }
     }
 

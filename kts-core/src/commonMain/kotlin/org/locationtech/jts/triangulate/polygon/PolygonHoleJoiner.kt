@@ -302,7 +302,7 @@ class PolygonHoleJoiner
          * Except if hole DOES touch, join line is zero-length so do not need dup vertex
          */
         if (isNonTouchingHole) {
-            section.add(joinPt!!.copy())
+            section.add(joinPt.copy())
         }
         return section
     }

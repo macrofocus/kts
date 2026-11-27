@@ -422,7 +422,7 @@ object CoordinateArrays {
         coord1: Array<Coordinate>?,
         coord2: Array<Coordinate>?
     ): Boolean {
-        if (coord1 == coord2) return true
+        if (coord1 === coord2) return true
         if (coord1 == null || coord2 == null) return false
         if (coord1.size != coord2.size) return false
         for (i in coord1.indices) {
@@ -445,7 +445,7 @@ object CoordinateArrays {
         coord2: Array<Coordinate>?,
         coordinateComparator: Comparator<Coordinate>
     ): Boolean {
-        if (coord1 == coord2) return true
+        if (coord1 === coord2) return true
         if (coord1 == null || coord2 == null) return false
         if (coord1.size != coord2.size) return false
         for (i in coord1.indices) {

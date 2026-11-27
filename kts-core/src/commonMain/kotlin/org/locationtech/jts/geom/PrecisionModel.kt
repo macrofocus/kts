@@ -418,7 +418,7 @@ open class PrecisionModel : Serializable, Comparable<Any?> {
     override fun hashCode(): Int {
         val prime = 31
         var result = 1
-        result = prime * result + if (type == null) 0 else type.hashCode()
+        result = prime * result + type.hashCode()
         val temp: Long = doubleToLongBits(scale)
         result = prime * result + (temp xor (temp ushr 32)).toInt()
         return result

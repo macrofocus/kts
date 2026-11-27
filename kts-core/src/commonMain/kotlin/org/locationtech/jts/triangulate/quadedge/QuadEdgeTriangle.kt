@@ -193,7 +193,7 @@ class QuadEdgeTriangle(edge: Array<QuadEdge>) {
         val start: QuadEdge = getEdge(vertexIndex)
         var qe: QuadEdge = start
         do {
-            val adjTri = qe.data as QuadEdgeTriangle
+            val adjTri = qe.data as QuadEdgeTriangle?
             if (adjTri != null) {
                 adjTris.add(adjTri)
             }

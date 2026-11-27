@@ -33,7 +33,7 @@ class TaggedLineString(val parent: LineString, val minimumSize: Int, val isRing:
     }
 
     val parentCoordinates: Array<Coordinate>
-        get() = parent.coordinates!!
+        get() = parent.coordinates
     val resultCoordinates: Array<Coordinate>
         get() = extractCoordinates(resultSegs)
 
@@ -73,7 +73,7 @@ class TaggedLineString(val parent: LineString, val minimumSize: Int, val isRing:
     }
 
     private fun init() {
-        val pts = parent.coordinates!!
+        val pts = parent.coordinates
         segs = arrayOfNulls(pts.size - 1)
         for (i in 0 until pts.size - 1) {
             val seg: TaggedLineSegment = TaggedLineSegment(
@@ -120,7 +120,7 @@ class TaggedLineString(val parent: LineString, val minimumSize: Int, val isRing:
             var seg: LineSegment? = null
             for (i in segs.indices) {
                 seg = segs.get(i)
-                pts[i] = seg!!.p0
+                pts[i] = seg.p0
             }
             // add last point
             pts[pts.size - 1] = seg!!.p1
