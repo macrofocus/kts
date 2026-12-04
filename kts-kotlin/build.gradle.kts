@@ -13,7 +13,7 @@
 plugins {
     kotlin("multiplatform")
     // For the @Serializable classes of the tests (as auth and molap, with the Kotlin version)
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("plugin.serialization") version "2.5.0"
     id("maven-publish")
 }
 repositories {
