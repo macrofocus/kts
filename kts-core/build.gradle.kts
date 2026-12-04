@@ -74,7 +74,6 @@ kotlin {
 
     linuxX64()
     linuxArm64()
-    macosX64()
     macosArm64()
     mingwX64()
 
@@ -153,9 +152,6 @@ kotlin {
         linuxArm64Main {
 //            dependsOn(nativeMain)
         }
-        macosX64Main {
-//            dependsOn(nativeMain)
-        }
         macosArm64Main {
 //            dependsOn(nativeMain)
         }
@@ -169,7 +165,6 @@ kotlin {
 //        iosSimulatorArm64Test { dependsOn(nativeTest) }
 //        linuxX64Test { dependsOn(nativeTest) }
 //        linuxArm64Test { dependsOn(nativeTest) }
-//        macosX64Test { dependsOn(nativeTest) }
 //        macosArm64Test { dependsOn(nativeTest) }
 //        mingwX64Test { dependsOn(nativeTest) }
     }
