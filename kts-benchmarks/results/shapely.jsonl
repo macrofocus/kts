@@ -1,0 +1,9 @@
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Parse WKB", "ms": 510.2, "runs": [528.3, 518.2, 510.2, 501.4, 508.1], "check": "1295319"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Area and length", "ms": 3.6, "runs": [3.7, 3.6, 3.7, 3.2, 3.1], "check": "57911"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Validity", "ms": 129.5, "runs": [132.4, 129.5, 129.4, 123.1, 135.6], "check": "4595"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Centroid and convex hull", "ms": 111.5, "runs": [121.7, 111.5, 112.6, 111.1, 111.0], "check": "184346"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Simplify", "ms": 891.7, "runs": [905.6, 920.1, 891.7, 867.8, 886.5], "check": "381673"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Buffer", "ms": 1814.1, "runs": [1799.5, 1814.1, 1895.0, 1889.5, 1809.3], "check": "464600"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Dissolve", "ms": 2140.7, "runs": [2106.2, 2199.6, 2068.9, 2140.7, 2201.9], "check": "549359"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Point in polygon join", "ms": 5701.6, "runs": [5577.9, 5558.1, 5701.6, 5902.7, 5884.2], "check": "301019"}
+{"implementation": "Shapely 2.2.0 (GEOS 3.14.1)", "platform": "Python 3.14.6", "operation": "Write WKT", "ms": 154.2, "runs": [154.2, 153.6, 155.3, 153.3, 162.5], "check": "49533184"}

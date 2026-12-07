@@ -1,0 +1,14 @@
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Parse WKB","ms":1191.1,"runs":[1286.3,1174.4,1185.3,1191.1,1203.6],"check":"1295319"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Area and length","ms":26.3,"runs":[26,25.7,27.2,26.3,26.4],"check":"57911"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Validity","ms":624.2,"runs":[631.1,627,623.5,624.2,621.7],"check":"4595"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Centroid and convex hull","ms":321,"runs":[321,323.7,323.1,319.2,318.7],"check":"184346"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Simplify","ms":2171.3,"runs":[2175.2,2160,2171.4,2162.7,2171.3],"check":"381673"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Buffer","ms":10373.6,"runs":[10265.7,10326,11577.2,11589.8,10373.6],"check":"456545"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Dissolve","ms":11825.1,"runs":[12152.4,11905.4,11721.7,11825.1,11784.3],"check":"549359"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Point in polygon join","ms":3823.9,"runs":[3823.9,3738.1,3842.9,3815.3,3828.2],"check":"301019"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Write WKT","ms":1952.6,"runs":[2045.8,1952.6,1921.3,1939.3,1977.7],"check":"49533297"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Point in polygon join (RegionLocator)","ms":1303.2,"runs":[1303.2,1377.6,1268.3,1280,1404.8],"check":"301019"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Point in polygon join (RegionLocator, concurrent)","ms":1311.4,"runs":[1296.3,1292.3,1333.5,1311.4,1334.7],"check":"301019"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Simplify (concurrent)","ms":2152.7,"runs":[2152.7,2140.9,2163.3,2166.7,2144.4],"check":"381673"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Buffer (concurrent)","ms":10832.3,"runs":[10832.3,12250.2,11194.5,10678,10712.3],"check":"456545"}
+{"implementation":"KTS (Kotlin/JS)","platform":"Node 26.2.0 (Kotlin/JS)","operation":"Dissolve (concurrent)","ms":11943.2,"runs":[12092.9,11943.2,11921,12008.5,11897.6],"check":"549359"}

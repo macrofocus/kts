@@ -1,0 +1,168 @@
+[[part-kotlin]]
+= Kotlin extensions
+
+[partintro]
+`kts-kotlin` (package `org.macrofocus.kts`) adds to `kts-core` what a Kotlin program wants and JTS cannot have: a DSL,
+operators and extension functions, structures written for speed without allocations, coroutines and flows for the
+bulk operations, geography on the sphere, GeoJSON, rendering to any drawing API and `kotlinx.serialization`. It runs
+on every platform of `kts-core`.
+
+[[dsl]]
+[.split]
+== Building geometries
+
+[[dsl-builder]]
+=== The geometry DSL
+
+`geometry { … }` and `factory.build { … }` build any geometry in a few lines: `xy` adds a vertex, rings close
+themselves, `hole { … }` adds a hole. With `CoordinateStorage.PackedDouble`, the DSL fills the packed array of the
+coordinate sequence directly, without a `Coordinate` object per vertex: about twice as fast as creating the
+coordinates, and a fraction of the memory.
+
+[source,kotlin]
+----
+include::{kotlin}/KotlinDslSample.kt[tag=dsl,indent=0]
+----
+
+[[operators]]
+=== Operators and conveniences
+
+[source,kotlin]
+----
+include::{kotlin}/KotlinDslSample.kt[tag=operators,indent=0]
+----
+
+`wkt(…)`, `wkb(…)`, `wkbHex(…)` and `toWkt()` read and write; `fixed()` repairs an invalid geometry (<<validity>>);
+`prepare()` prepares it (<<prepared>>); `filterIntersecting(other)` keeps the geometries of a collection that
+intersect another, prepared once.
+
+[[traversal]]
+=== Traversal
+
+[source,kotlin]
+----
+include::{kotlin}/KotlinDslSample.kt[tag=traversal,indent=0]
+----
+
+`parts`, `flatten()`, `extract<T>()`, `holes`, `rings` and `coordinateSequences()` walk the structure;
+`geometry[i]` and `for (part in geometry)` too. `Coordinate` and `Envelope` destructure
+(`val (x, y) = coordinate`, `val (minX, minY, maxX, maxY) = envelope`), and `userData<T>()` reads the user data with its
+type.
+
+[[fast-structures]]
+[.split]
+== Fast structures
+
+[[packed-rtree]]
+=== PackedRTree
+
+A static R-tree packed along a Hilbert curve, after Flatbush: its boxes in one `DoubleArray`, its queries inline
+functions that allocate nothing. On 1,000,000 boxes it builds 3 times faster than `HPRtree` and 15 times faster than
+`STRtree`; its queries are as fast as `HPRtree`'s and 3 times faster than `STRtree`'s. It also finds the k nearest items:
+
+[source,kotlin]
+----
+include::{kotlin}/FastStructuresSample.kt[tag=packed-rtree,indent=0]
+----
+
+[[point-locator]]
+=== PointLocator
+
+Point in polygon with the segments of the polygon in horizontal bands: 8 to 9 times faster than
+`IndexedPointInAreaLocator`, 10 times faster than `PreparedGeometry.contains(Point)`, with the same robust orientation
+test, so the answers are identical.
+
+[source,kotlin]
+----
+include::{kotlin}/FastStructuresSample.kt[tag=point-locator,indent=0]
+----
+
+[[region-locator]]
+=== RegionLocator
+
+Hit testing on a map: the region under a position among many, combining a `PackedRTree`, a `PointLocator` per polygon,
+and a tolerance for lines and points. When several match, the first in the order given wins, so that put lines and
+points before the areas they lie on.
+
+[source,kotlin]
+----
+include::{kotlin}/FastStructuresSample.kt[tag=region-locator,indent=0]
+----
+
+On the benchmark data (1,000,000 points among the 4,596 provinces of the world), `RegionLocator` takes about half the
+time of an `STRtree` of prepared geometries, and a tenth of it on all cores (<<benchmarks>>).
+
+[[bulk]]
+== Bulk and concurrent operations
+
+The operations on many geometries have variants that run on all cores with coroutines (`Dispatchers.Default` by
+default, any dispatcher can be given) and variants that stream their results as a `Flow`. On JavaScript and WebAssembly
+they run on the single thread of the page, still correct but not faster.
+
+[source,kotlin]
+----
+include::{kotlin}/BulkSample.kt[tag=spatial-join,indent=0]
+----
+
+`spatialJoin` indexes the right side in a `PackedRTree`, prepares each right geometry on first use, and tests the
+converse predicate on the prepared side. `SpatialPredicate` has `Intersects`, `Contains`, `ContainsProperly`, `Within`,
+`Covers`, `CoveredBy`, `Touches`, `Crosses`, `Overlaps`, and `EnvelopesIntersect` for the candidates only.
+
+[source,kotlin]
+----
+include::{kotlin}/BulkSample.kt[tag=locate-all,indent=0]
+----
+
+[source,kotlin]
+----
+include::{kotlin}/BulkSample.kt[tag=union-concurrently,indent=0]
+----
+
+`Flow.locateIn(locator)` pairs a stream of positions with their regions, `GeoJson.featureFlow` parses features off the
+collecting thread, and `toPackedPaths` records the paths of many geometries concurrently (<<paths>>).
+
+[[geography]]
+== Geography
+
+KTS computes in the plane. For longitudes and latitudes in degrees (WGS 84), `kts-kotlin` measures on a sphere of the
+mean radius of the Earth (6,371,008.8 m), which is within 0.5 % of the ellipsoid:
+
+[source,kotlin]
+----
+include::{kotlin}/GeographySample.kt[tag=geography,indent=0]
+----
+
+`WebMercator` is a `ViewTransform` (as in <<paths>>): `WebMercator then ScaleTranslate(…)` goes from degrees to the
+pixels of a tiled map in one step.
+
+[[paths]]
+== Drawing geometries
+
+`emitPath` sends the outline of a geometry to any drawing API that implements `PathSink` (`moveTo`, `lineTo`,
+`close`, and `point` for points): a Compose or Skia `Path`, an HTML canvas, SVG, PDF. It transforms the coordinates on
+the way, skips the vertices closer than a tolerance on screen and the holes smaller than it, and leaves out what is
+outside a clip rectangle, all without copying the geometry:
+
+[source,kotlin]
+----
+include::{kotlin}/PathsSample.kt[tag=paths,indent=0]
+----
+
+A `PackedPath` records the commands once in two arrays and replays them at every frame; `toPackedPaths` records the
+paths of many geometries concurrently, e.g. to prepare a new zoom level of a map without blocking the UI thread.
+
+[[serialization]]
+== Serialization
+
+Serializers for `kotlinx.serialization`: `GeometryGeoJsonSerializer` (a GeoJSON object in JSON, a GeoJSON string in
+other formats), `GeometryWktSerializer` (a WKT string) and `EnvelopeSerializer`:
+
+[source,kotlin]
+----
+include::{kotlin}/SerializationSample.kt[tag=serialization,indent=0]
+----
+
+[source,kotlin]
+----
+include::{kotlin}/SerializationSample.kt[tag=serialization-use,indent=0]
+----

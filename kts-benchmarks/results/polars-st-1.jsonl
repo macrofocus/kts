@@ -1,0 +1,9 @@
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Parse WKB", "ms": 172.1, "runs": [172.7, 172.1, 172.7, 169.1, 170.2], "check": "1295319"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Area and length", "ms": 29.5, "runs": [29.5, 30.4, 30.1, 29.5, 29.0], "check": "57911"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Validity", "ms": 141.2, "runs": [141.3, 138.6, 141.0, 141.2, 141.5], "check": "4595"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Centroid and convex hull", "ms": 152.6, "runs": [156.3, 149.8, 152.6, 153.3, 152.2], "check": "184346"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Simplify", "ms": 965.1, "runs": [957.7, 965.1, 962.4, 980.7, 985.5], "check": "381673"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Buffer", "ms": 1951.6, "runs": [1951.6, 1908.4, 1925.9, 1960.2, 1995.7], "check": "464600"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Dissolve", "ms": 4964.7, "runs": [5222.8, 4964.7, 5015.0, 4839.9, 4927.1], "check": "549359"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Point in polygon join", "ms": 941.6, "runs": [931.3, 941.6, 973.4, 949.7, 926.8], "check": "301019"}
+{"implementation": "polars-st 0.11.0 (1 thread)", "platform": "Python 3.14.6", "operation": "Write WKT", "ms": 194.2, "runs": [191.8, 194.2, 205.5, 198.7, 192.8], "check": "49533184"}
