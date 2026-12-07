@@ -1,0 +1,147 @@
+[[part-platforms]]
+= Platforms and languages
+
+[[jvm]]
+[.split]
+== The JVM: a drop-in replacement for JTS
+
+[[binary-compatibility]]
+=== Binary compatibility
+
+On the JVM, `kts-core` declares the same classes as `jts-core` {jts-version}, in the same packages, with the same
+fields, methods and constructors, static where JTS has them static (`@JvmStatic`, `@JvmField`, `@JvmOverloads` in the
+Kotlin source). A class compiled against JTS therefore links against KTS. The build of KTS checks it with the Gradle task
+`jtsCompat`: it compiles the Java test suite of JTS against the official `jts-core` jar, runs the class files once
+against `jts-core` and once against `kts-core`, and fails if any test fails only with KTS.
+
+What this gives:
+
+* Java code written for JTS compiles and runs on KTS unchanged, imports included (<<languages>>).
+* Libraries compiled against JTS run on KTS without being recompiled: replace `jts-core` by `kts-core-jvm` with a
+  dependency substitution or an exclusion (<<installation>>), so that only KTS is on the classpath. This is how the
+  products of Macrofocus run GeoTools' referencing and Kotlin DataFrame's `dataframe-geo` on KTS.
+* `jts-io-common` (GeoJSON, WKB in other dialects) and other JTS modules compiled against `jts-core` run on KTS too.
+
+What it does not give:
+
+* **Kotlin code compiled against KTS does not run against `jts-core`.** Kotlin calls a static method of KTS through its
+  companion object (`WKBReader.Companion.hexToBytes`), and a constructor with default arguments through a synthetic
+  constructor, neither of which JTS has. Compatibility goes one way: from JTS to KTS.
+* The classes of JTS that depend on AWT (`org.locationtech.jts.awt`: `ShapeWriter`, `ShapeReader`) are not part of KTS.
+  `kts-kotlin`'s `emitPath` draws to any API instead (<<paths>>).
+
+[[java-api]]
+=== The API seen from Java
+
+Kotlin properties appear to Java as the getters and setters of JTS (`getArea()`, `getEnvelopeInternal()`,
+`getSRID()`), so that Java code reads exactly as with JTS. KTS needs the Kotlin standard library
+(`org.jetbrains.kotlin:kotlin-stdlib`, about 1.7 MB), which Gradle and Maven fetch as a dependency of `kts-core-jvm`.
+KTS is compiled to Java 17 bytecode.
+
+[[languages]]
+== Other JVM languages
+
+Every language of the JVM uses KTS as it uses JTS. The quick start in each, all run by the build of KTS:
+
+[.tabs]
+====
+.Java
+[source,java]
+----
+include::{samplesdir}/kts-samples/src/jvmTest/java/org/macrofocus/kts/samples/JavaQuickStartSample.java[tag=java,indent=0]
+----
+
+.Scala
+[source,scala]
+----
+include::{jvm}/scala/org/macrofocus/kts/samples/ScalaQuickStart.scala[tag=scala]
+----
+
+.Groovy
+[source,groovy]
+----
+include::{jvm}/groovy/org/macrofocus/kts/samples/GroovyQuickStart.groovy[tag=groovy]
+----
+
+.Clojure
+[source,clojure]
+----
+include::{jvm}/clojure/quickstart.clj[tag=clojure]
+----
+
+.Python (JPype)
+[source,python]
+----
+include::{jvm}/python/quickstart.py[tag=python]
+----
+====
+
+Scala:: Add `"org.macrofocus" % "kts-core-jvm" % "{kts-version}"` and the resolver
+  `"macrofocus" at "{repository}"` to an sbt build; Scala 3 calls the constructors without `new`.
+Groovy:: Groovy reads the getters as properties: `geometry.area`, `geometry.envelopeInternal`.
+Clojure:: With the Clojure CLI, add `org.macrofocus/kts-core-jvm {:mvn/version "{kts-version}"}` to `:deps` and the
+  repository to `:mvn/repos` in `deps.edn`.
+Python:: `pip install JPype1`, then start the JVM with the jars of `kts-core-jvm` and `kotlin-stdlib` on its class
+  path; the geometries are Java objects. For Python at scale, see how KTS compares with polars-st and Shapely in
+  <<benchmarks>>.
+
+[[javascript]]
+== JavaScript and WebAssembly
+
+`kts-core` and `kts-kotlin` are compiled to JavaScript (ES modules) and to WebAssembly, for the browser and Node.js.
+Kotlin code written for the JVM runs there unchanged: a map in a web page can compute buffers, unions and hit tests in
+the browser, without a round trip to a server. This sample draws an overlay on an HTML canvas:
+
+[source,kotlin]
+----
+include::{samplesdir}/kts-samples/src/jsMain/kotlin/org/macrofocus/kts/samples/CanvasSample.kt[tag=canvas]
+----
+
+Kotlin/Wasm is the faster of the two for computation (about twice as fast as Kotlin/JS on the benchmarks, see
+<<benchmarks>>) and is what Compose Multiplatform uses in the browser; Kotlin/JS gives smaller bundles and plain
+JavaScript interop.
+
+NOTE: In this version, the classes of KTS are not exported to JavaScript by name (`@JsExport`): KTS is used from Kotlin
+code compiled to JavaScript or WebAssembly, not from hand-written JavaScript or TypeScript.
+
+[[native]]
+== Native
+
+Kotlin/Native compiles KTS to machine code, without a JVM: for command-line tools, for libraries called from C,
+Swift or Objective-C, and for iOS apps.
+
+[source,kotlin]
+----
+include::{samplesdir}/kts-samples/src/nativeMain/kotlin/org/macrofocus/kts/samples/NativeSample.kt[tag=native]
+----
+
+Published targets are `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`. The iOS targets (`iosArm64`,
+`iosSimulatorArm64`) are built from source with `-PktsTargetiOS=true` (`./gradlew publishToMavenLocal
+-PktsTargetiOS=true`); KTS is pure Kotlin on these platforms, with no native dependency. In an iOS app, KTS is used
+from the Kotlin of a Compose Multiplatform or Kotlin Multiplatform module, which exports what Swift needs.
+
+[[differences]]
+== Differences from JTS
+
+The API of KTS is the API of JTS, written in Kotlin. Kotlin code sees a few differences:
+
+Nullability:: Methods that can return null in JTS are declared nullable: `WKBReader.read` returns `Geometry?`,
+  `convexHull()` and `union()` too, `TopologyPreservingSimplifier.simplify` and `Polygon.exteriorRing` as well. Use
+  `!!` where you know the value is there, as the samples do.
+Properties:: Getters without arguments are Kotlin properties: `area`, `length`, `centroid`, `envelopeInternal`,
+  `isValid`, `isEmpty`, `numPoints`, `coordinates`, `SRID`. A few remain functions, as in JTS (`getNumInteriorRing()`,
+  `getGeometryN(n)`, `getUserData()`). From Java, all are the getters of JTS.
+Statics:: Static methods are functions of companion objects: `WKBReader.hexToBytes(…)`,
+  `PreparedGeometryFactory.prepare(…)`, `GeometryFixer.fix(…)` read the same in Kotlin and Java.
+Platform classes:: Off the JVM, KTS has its own `Reader`, `Writer`, `IOException` and `ParseException` in
+  `org.locationtech.jts.io`; on the JVM they are the classes of `java.io`. `WKBWriter`, GML 2, KML, `WKTFileReader`
+  and `OctagonalEnvelope` are on the JVM only. `clone()` is replaced by `copy()` off the JVM.
+Floating point:: Results are the same on every platform, as the arithmetic is IEEE 754 everywhere. Where JTS iterates
+  a hash map, the order of iteration can differ between the JVM and the other platforms, and so can a result that
+  depends on it: the topology-preserving simplification of the benchmarks keeps 3 more vertices out of 381,670 off the
+  JVM, the same as GEOS.
+Printing numbers:: `toString()` of `Coordinate` and `Envelope` uses Kotlin's, and Kotlin/JS prints `2.0` as `2`:
+  `Env[2 : 3, 0 : 1]` in JavaScript, `Env[2.0 : 3.0, 0.0 : 1.0]` elsewhere. WKT and GeoJSON are the same everywhere.
+Writing numbers:: `WKTWriter` and `OrdinateFormat` write at most 16 decimals, as in JTS, but KTS rounds the shortest
+  decimal form of a number where JTS rounds its exact binary value. The last decimal can differ: in about 1 coordinate
+  in 2,500 of the benchmarks, for example `0.4691836610000451` in KTS and `0.469183661000045` in JTS.

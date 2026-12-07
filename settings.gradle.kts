@@ -19,3 +19,10 @@ pluginManagement {
 rootProject.name = "kts"
 include("kts-core")
 include("kts-kotlin")
+// The API reference of kts.macrofocus.com: kts-core and kts-kotlin in one Dokka publication (not published to Maven)
+include("kts-api-reference")
+// The benchmarks of kts.macrofocus.com (not published)
+include("kts-benchmarks")
+// The samples of the developer guide (not published)
+include("kts-samples")
+include("kts-samples-jvm")

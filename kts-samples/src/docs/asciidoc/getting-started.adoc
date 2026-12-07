@@ -1,0 +1,229 @@
+[[part-getting-started]]
+= Getting started
+
+[[introduction]]
+== Introduction
+
+KTS is a library of planar geometry: points, lines and polygons, the predicates that relate them (does this parcel
+touch that road?), the operations that combine them (union, intersection, buffer), and the algorithms around them
+(simplification, triangulation, spatial indexes, linear referencing, polygonal coverages). It implements the Simple
+Features model of the Open Geospatial Consortium, as JTS does.
+
+=== KTS and JTS
+
+https://github.com/locationtech/jts[JTS] is the reference implementation of these algorithms in Java, maintained by
+the Eclipse LocationTech project, and the origin of GEOS (C++, used by PostGIS, QGIS, GDAL and Shapely), NetTopologySuite
+(.NET) and JSTS (JavaScript). KTS is a port of JTS {jts-version} to Kotlin Multiplatform, kept in step with each release
+of JTS. The build of KTS runs the Java test suite of JTS against it on the JVM, and its own tests on every platform.
+
+KTS is developed by Macrofocus GmbH. It is not a project of the Eclipse Foundation or of LocationTech; JTS is a
+trademark of the Eclipse Foundation.
+
+KTS keeps JTS' packages (`org.locationtech.jts.*`), class names and method signatures:
+
+* On the **JVM**, KTS is binary compatible with `jts-core`: a library compiled against JTS (GeoTools, Kotlin
+  DataFrame's geo module, your own) runs on KTS without being recompiled. See <<jvm>>.
+* On the **other platforms**, the very same API is available to Kotlin code: JavaScript and WebAssembly in the browser
+  and in Node.js, and native executables and libraries for macOS, Linux and Windows (iOS from source).
+* Knowledge of JTS carries over: its documentation, its answers on Stack Overflow and its JavaDoc apply to KTS.
+
+=== Modules
+
+[cols="1,3"]
+|===
+| Artifact | Contents
+
+| `org.macrofocus:kts-core`
+| The port of `jts-core`: geometries, predicates, overlay, buffer, simplification, triangulation, indexes, linear
+referencing, coverages, WKT and WKB. On the JVM also GML 2 and KML.
+
+| `org.macrofocus:kts-kotlin`
+| Kotlin extensions on top of `kts-core` (package `org.macrofocus.kts`): a DSL to build geometries, operators, faster
+structures (a packed Hilbert R-tree, point and region locators), concurrent bulk operations with coroutines, geography
+on the sphere, GeoJSON, drawing to any path API, and `kotlinx.serialization` serializers.
+|===
+
+=== Platforms
+
+[cols="2,3,2"]
+|===
+| Platform | Kotlin target | Published
+
+| JVM (Java 17 and later)       | `jvm`                                   | yes
+| JavaScript (browser, Node.js) | `js` (ES modules)                       | yes
+| WebAssembly (browser, Node.js)| `wasmJs`                                | yes
+| macOS (Apple silicon)         | `macosArm64`                            | yes
+| Linux                         | `linuxX64`, `linuxArm64`                | yes
+| Windows                       | `mingwX64`                              | yes
+| iOS and iPadOS                | `iosArm64`, `iosSimulatorArm64`         | from source (see <<native>>)
+| Android                       | `jvm` (or `androidTarget` from source)  | through the JVM artifact
+|===
+
+=== Licence
+
+KTS is open source, dual-licensed as JTS under the
+https://www.eclipse.org/legal/epl-v20.html[Eclipse Public License 2.0] and the
+https://www.eclipse.org/org/documents/edl-v10.php[Eclipse Distribution License 1.0] (a BSD-style licence). Its source
+is on https://github.com/macrofocus/kts[GitHub].
+
+[[installation]]
+== Installation
+
+KTS is published to the Maven repository of Macrofocus, `{repository}`. Add it to the repositories of your build, then
+depend on `kts-core`, and on `kts-kotlin` for the Kotlin extensions.
+
+=== Gradle, Kotlin Multiplatform
+
+[source,kotlin,subs="attributes+"]
+----
+// build.gradle.kts
+repositories {
+    mavenCentral()
+    maven("{repository}")
+}
+
+kotlin {
+    jvm()
+    js { browser() }
+    wasmJs { browser() }
+    macosArm64()
+    linuxX64()
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.macrofocus:kts-core:{kts-version}")
+            implementation("org.macrofocus:kts-kotlin:{kts-version}")   // optional: the Kotlin extensions
+        }
+    }
+}
+----
+
+Gradle picks the variant of each target from the Gradle module metadata: `kts-core-jvm`, `kts-core-js`,
+`kts-core-wasm-js`, `kts-core-macosarm64` and so on.
+
+=== Gradle, JVM only
+
+[source,kotlin,subs="attributes+"]
+----
+// build.gradle.kts
+repositories {
+    mavenCentral()
+    maven("{repository}")
+}
+
+dependencies {
+    implementation("org.macrofocus:kts-core:{kts-version}")
+}
+----
+
+=== Maven
+
+Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts-core-jvm`, directly.
+
+[source,xml,subs="attributes+"]
+----
+<repositories>
+  <repository>
+    <id>macrofocus</id>
+    <url>{repository}</url>
+  </repository>
+</repositories>
+
+<dependencies>
+  <dependency>
+    <groupId>org.macrofocus</groupId>
+    <artifactId>kts-core-jvm</artifactId>
+    <version>{kts-version}</version>
+  </dependency>
+</dependencies>
+----
+
+=== Replacing JTS in an existing build
+
+A project, or one of its libraries, that depends on `org.locationtech.jts:jts-core` gets KTS in its place by a
+dependency substitution, so that only one of the two is on the classpath:
+
+[source,kotlin,subs="attributes+"]
+----
+configurations.all {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("org.locationtech.jts:jts-core"))
+            .using(module("org.macrofocus:kts-core-jvm:{kts-version}"))
+            .because("KTS is binary compatible with JTS {jts-version}")
+    }
+}
+----
+
+With Maven, exclude `jts-core` from the dependency that brings it, and add `kts-core-jvm`. See <<jvm>> for what binary
+compatibility covers.
+
+=== From source
+
+[source,shell]
+----
+git clone https://github.com/macrofocus/kts.git
+cd kts
+./gradlew publishToMavenLocal          # ~/.m2/repository/org/macrofocus/kts-core/
+./gradlew :kts-core:jvmTest            # the JTS test suite, on the JVM
+./gradlew :kts-core:jtsCompat          # binary compatibility with the jts-core jar
+----
+
+`-PktsTargetiOS=true` adds the iOS targets, `-PktsTargetAndroid=true` an Android target.
+
+[[quick-start]]
+== Quick start
+
+Two squares read from Well-Known Text, a few predicates, an overlay, a buffer and a distance:
+
+[.tabs]
+====
+.Kotlin
+[source,kotlin]
+----
+include::{kotlin}/QuickStartSample.kt[tag=imports]
+
+include::{kotlin}/QuickStartSample.kt[tag=quick-start,indent=0]
+----
+
+.Java
+[source,java]
+----
+include::{samplesdir}/kts-samples/src/jvmTest/java/org/macrofocus/kts/samples/JavaQuickStartSample.java[tag=java,indent=0]
+----
+
+.Scala
+[source,scala]
+----
+include::{jvm}/scala/org/macrofocus/kts/samples/ScalaQuickStart.scala[tag=scala]
+----
+
+.Groovy
+[source,groovy]
+----
+include::{jvm}/groovy/org/macrofocus/kts/samples/GroovyQuickStart.groovy[tag=groovy]
+----
+
+.Clojure
+[source,clojure]
+----
+include::{jvm}/clojure/quickstart.clj[tag=clojure]
+----
+
+.Python
+[source,python]
+----
+include::{jvm}/python/quickstart.py[tag=python]
+----
+====
+
+The Kotlin code runs unchanged on every platform: it is compiled for the JVM, JavaScript, WebAssembly and native
+code. The Java, Scala, Groovy and Clojure code runs on the JVM, and so does the Python code, through
+https://jpype.readthedocs.io[JPype], which starts a JVM inside the Python process. <<languages>> tells how to set up
+each of them.
+
+A few things to note, which the next chapters develop:
+
+* Every geometry is made by a `GeometryFactory`, which gives it its precision model and spatial reference (SRID).
+* Coordinates are planar: KTS computes in the units of the coordinates and does not know about map projections.
+  `kts-kotlin` adds measures on the sphere for longitudes and latitudes (<<geography>>).
+* Geometries are immutable in practice: the operations return new geometries.

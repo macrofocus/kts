@@ -1,0 +1,14 @@
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Parse WKB","ms":231.9,"runs":[230.0,238.5,236.0,231.9,222.1],"check":"1295319"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Area and length","ms":20.1,"runs":[20.1,20.1,19.8,20.1,20.4],"check":"57911"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Validity","ms":348.8,"runs":[370.8,360.1,348.8,344.9,346.8],"check":"4595"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Centroid and convex hull","ms":145.8,"runs":[149.4,144.5,145.8,151.7,145.0],"check":"184346"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Simplify","ms":1503.2,"runs":[1489.1,1492.4,1521.9,1503.2,1516.5],"check":"381673"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Buffer","ms":4796.0,"runs":[4880.5,4796.0,4884.6,4782.0,4676.7],"check":"456545"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Dissolve","ms":6193.2,"runs":[6166.2,6171.4,6193.2,6647.1,6300.3],"check":"549359"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Point in polygon join","ms":3030.2,"runs":[3030.2,3038.0,2945.1,3033.5,2956.9],"check":"301019"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Write WKT","ms":3266.7,"runs":[3266.7,3277.7,3246.1,3279.2,3257.4],"check":"49533297"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Point in polygon join (RegionLocator)","ms":696.1,"runs":[694.9,696.1,845.1,764.0,649.5],"check":"301019"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Point in polygon join (RegionLocator, concurrent)","ms":193.3,"runs":[199.3,182.6,193.3,194.9,170.4],"check":"301019"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Simplify (concurrent)","ms":371.9,"runs":[372.1,363.2,405.3,364.9,371.9],"check":"381673"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Buffer (concurrent)","ms":1796.6,"runs":[1796.6,1793.8,1789.4,1800.7,1810.5],"check":"456545"}
+{"implementation":"KTS (Kotlin/Native)","platform":"Kotlin/Native (macosx arm64)","operation":"Dissolve (concurrent)","ms":1652.6,"runs":[1662.9,1617.7,1652.6,1691.4,1631.9],"check":"549359"}

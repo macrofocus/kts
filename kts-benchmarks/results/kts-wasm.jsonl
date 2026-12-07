@@ -1,0 +1,14 @@
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Parse WKB","ms":276.1,"runs":[278.1,276.1,275.3,298.1,272.1],"check":"1295319"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Area and length","ms":38.8,"runs":[32.2,39.1,38.8,39.3,36.7],"check":"57911"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Validity","ms":296.3,"runs":[295.8,297.6,296.1,299.5,296.3],"check":"4595"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Centroid and convex hull","ms":234.0,"runs":[236.6,234.2,233.8,234.0,232.8],"check":"184346"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Simplify","ms":1303.5,"runs":[1301.1,1305.2,1303.5,1298.9,1304.2],"check":"381673"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Buffer","ms":6860.6,"runs":[6579.1,6861.0,7181.3,6860.6,6744.2],"check":"456545"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Dissolve","ms":6009.6,"runs":[5925.3,5966.9,6796.8,6009.6,6651.7],"check":"549359"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Point in polygon join","ms":3554.3,"runs":[3573.9,3529.1,3554.3,3674.2,3540.9],"check":"301019"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Write WKT","ms":3849.0,"runs":[3785.2,3774.5,3849.0,3906.3,4060.7],"check":"49533297"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Point in polygon join (RegionLocator)","ms":1481.1,"runs":[1481.1,1573.2,1562.9,1474.0,1425.0],"check":"301019"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Point in polygon join (RegionLocator, concurrent)","ms":1511.8,"runs":[1569.0,1461.7,1480.8,1516.8,1511.8],"check":"301019"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Simplify (concurrent)","ms":1357.7,"runs":[1361.9,1355.3,1348.0,1357.7,1388.5],"check":"381673"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Buffer (concurrent)","ms":6915.7,"runs":[7047.4,6795.1,6915.7,6768.5,7100.2],"check":"456545"}
+{"implementation":"KTS (Kotlin/Wasm)","platform":"Node 26.2.0 (Kotlin/Wasm)","operation":"Dissolve (concurrent)","ms":5807.4,"runs":[5807.4,5774.7,5812.7,5804.2,5816.0],"check":"549359"}
