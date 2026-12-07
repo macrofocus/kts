@@ -15,6 +15,8 @@ plugins {
     // For the @Serializable classes of the tests (as auth and molap, with the Kotlin version)
     kotlin("plugin.serialization") version "2.5.0"
     id("maven-publish")
+    // Its part of the API reference, which kts-api-reference aggregates
+    id("org.jetbrains.dokka")
 }
 repositories {
     mavenCentral()
@@ -71,4 +73,9 @@ kotlin {
 tasks.named<Test>("jvmTest") {
     // The benchmarks only print their timings: run with -Pkts.benchmark=true
     systemProperty("kts.benchmark", providers.gradleProperty("kts.benchmark").getOrElse("false"))
+}
+
+// The description of the module in the API reference (kts-api-reference)
+dokka {
+    dokkaSourceSets.configureEach { includes.from("Module.md") }
 }

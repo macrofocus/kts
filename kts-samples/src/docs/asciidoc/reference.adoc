@@ -1,0 +1,77 @@
+[[part-reference]]
+= Reference
+
+[[benchmarks]]
+== Benchmarks
+
+The https://kts.macrofocus.com/benchmarks/[benchmarks page] compares KTS on each of its platforms with JTS
+{jts-version} on the JVM, and with two Python libraries built on GEOS, the C++ port of JTS: polars-st, the spatial
+extension of Polars, and Shapely 2. The short version:
+
+* **On the JVM, KTS is as fast as JTS.** The two run the same algorithms and the JIT compiles both to equivalent
+  code: on eight of the nine operations KTS takes from 92 % to 108 % of the time of JTS, and it writes WKT in 58 % of it.
+* **Natively and in the browser** KTS takes a median of about 1.7 times the time of the JVM natively, 2 times in
+  WebAssembly and 3 times in JavaScript. Writing WKT is 5 to 10 times slower there, and parsing WKB in JavaScript 9 times.
+* **Against GEOS** on one thread (polars-st), KTS on the JVM is faster at parsing WKB, measuring, centroids and hulls,
+  simplifying and dissolving, and up to 2 times slower at validating, buffering, the point-in-polygon join with an
+  `STRtree` and writing WKT. With the `RegionLocator` of `kts-kotlin`, the join is faster than polars-st.
+* **On all cores**, the concurrent operations of `kts-kotlin` are faster than polars-st on all its threads: 8.7 times
+  at the point-in-polygon join, 6.4 times at the simplification, 2.7 times at the dissolve and 1.6 times at the buffer.
+
+All the implementations read the same data, the 4,596 provinces and 258 countries of Natural Earth at 1:10m (1.3 and
+0.5 million vertices) and 1,000,000 random points, and run the same operations; each time is the median of five runs
+after a warm-up run. The harness is the module `kts-benchmarks` of the KTS repository: one source in Kotlin, compiled
+for each platform and run, on the JVM, with the very same class files against `kts-core` and against `jts-core`, and a
+Python script for polars-st and Shapely. To run them:
+
+[source,shell]
+----
+cd kts/kts-benchmarks
+python3 scripts/prepare-data.py data      # Natural Earth (public domain) and the random points
+PYTHON=python3 scripts/run-all.sh 5       # results/*.jsonl, read by the website
+----
+
+[[building]]
+== Building and testing
+
+The Gradle tasks of the KTS repository that build and check it, from the root of a clone:
+
+[cols="2,3"]
+|===
+| Command | What it does
+
+| `./gradlew :kts-core:jvmTest` | The Java test suite of JTS and the Kotlin tests, on the JVM.
+| `./gradlew :kts-core:jtsCompat` | Binary compatibility with the `jts-core` jar (<<binary-compatibility>>).
+| `./gradlew :kts-core:jsTest :kts-core:wasmJsNodeTest :kts-core:macosArm64Test` | The tests in JavaScript, WebAssembly and natively.
+| `./gradlew :kts-samples:allTests` | The samples of this guide, on every platform.
+| `./gradlew :kts-samples-jvm:check` | The samples in Scala, Groovy and Clojure (Python with `-Pkts.python=<python>`).
+| `./gradlew :kts-kotlin:jvmTest -Pkts.benchmark=true --tests '*Benchmark*'` | The micro-benchmarks of `kts-kotlin`.
+| `./gradlew publishToMavenLocal` | Installs `kts-core` and `kts-kotlin` in `~/.m2`.
+|===
+
+[[api-reference]]
+== API reference
+
+The https://kts.macrofocus.com/documentation/api/[API reference] documents every class of `kts-core` and
+`kts-kotlin`, generated with Dokka from the source. For the classes of `kts-core`, the
+https://locationtech.github.io/jts/javadoc/[JavaDoc of JTS] applies as well, as the API is the same.
+
+[[versions]]
+== Versions
+
+The releases of KTS on the Maven repository of Macrofocus, with what changed in each:
+
+[cols="1,1,4"]
+|===
+| Version | Date | Changes
+
+| 0.23.0 | 2026-11-27 | `kts-kotlin` published; iOS targets (from source); `TreeSet.higher`/`lower` and `Math.round(NaN)` off the JVM fixed, so that polygons with holes are handled in the browser and natively.
+| 0.22.0 | 2026-11-13 | Built with the JDK of the build against the API of Java 17 (Java 17 bytecode).
+| 0.21.0 | 2026-10-30 | JTS 1.20.0; binary compatibility with `jts-core` on the JVM, checked by `jtsCompat`.
+|===
+
+[[help]]
+== Getting help
+
+Report bugs and ask questions on https://github.com/macrofocus/kts/issues[GitHub]. Commercial support, priority fixes
+and ports of JTS modules that KTS lacks are available from mailto:support@macrofocus.com[Macrofocus].

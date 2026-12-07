@@ -12,6 +12,8 @@ plugins {
 //    id("com.android.kotlin.multiplatform.library")
 //    id("kotlin-android-extensions")
     id("maven-publish")
+    // The API reference of kts.macrofocus.com, which kts-api-reference aggregates
+    id("org.jetbrains.dokka")
 }
 val ktsTargetAndroid = (project.findProperty("ktsTargetAndroid") as String?)?.toBoolean() ?: false
 val ktsTargetiOS = (project.findProperty("ktsTargetiOS") as String?)?.toBoolean() ?: false
@@ -295,4 +297,9 @@ tasks.register("jtsCompat") {
             throw GradleException("Failing only with kts-core (see build/jtsCompat/kts.log):\n" + onlyKts.joinToString("\n"))
         }
     }
+}
+
+// The description of the module in the API reference (kts-api-reference)
+dokka {
+    dokkaSourceSets.configureEach { includes.from("Module.md") }
 }

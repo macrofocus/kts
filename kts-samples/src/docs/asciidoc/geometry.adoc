@@ -1,0 +1,150 @@
+[[part-geometry]]
+= The geometry model
+
+[[geometries]]
+[.split]
+== Geometries
+
+[[geometry-types]]
+=== Types
+
+KTS has the geometry types of the Simple Features specification, all subclasses of `Geometry`
+(`org.locationtech.jts.geom`):
+
+[cols="1,1,3"]
+|===
+| Type | Dimension | What it is
+
+| `Point`              | 0 | A single position.
+| `LineString`         | 1 | A sequence of positions joined by straight segments.
+| `LinearRing`         | 1 | A closed, simple `LineString`: the boundary of a polygon.
+| `Polygon`            | 2 | An area: an exterior ring (the shell) and zero or more interior rings (the holes).
+| `MultiPoint`, `MultiLineString`, `MultiPolygon` | 0, 1, 2 | Collections of one type.
+| `GeometryCollection` | the highest | A collection of any types.
+|===
+
+Every geometry has an envelope (its bounding box, `envelopeInternal`), a dimension, a boundary, a number of points,
+and the predicates and operations of the next part.
+
+[[geometry-factory]]
+=== The geometry factory
+
+Geometries are created by a `GeometryFactory`. It holds what the geometries it creates share: their precision model,
+their SRID (the identifier of their coordinate reference system, which KTS keeps but does not interpret) and the
+factory of their coordinate sequences.
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=factory,indent=0]
+----
+
+Collections are made the same way, from arrays of their elements; `toGeometry(Envelope)` makes the polygon of a box:
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=collections,indent=0]
+----
+
+TIP: In Kotlin, `kts-kotlin` builds geometries with a DSL instead (<<dsl>>): `geometry { polygon { xy(0, 0); … } }`.
+
+[[coordinates]]
+=== Coordinates and coordinate sequences
+
+A `Coordinate` holds `x`, `y` and an optional `z` (NaN when absent); its subclasses `CoordinateXY`, `CoordinateXYM`
+and `CoordinateXYZM` say which ordinates it has. A geometry keeps its vertices in a `CoordinateSequence`, either an
+array of `Coordinate` objects (the default, `CoordinateArraySequence`) or all the ordinates packed in one array of
+doubles or floats (`PackedCoordinateSequence`), which takes a fraction of the memory:
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=coordinates,indent=0]
+----
+
+The measures and operations of KTS are planar: they use `x` and `y` only, and carry `z` and `m` along where they can.
+
+[[precision]]
+=== Precision models
+
+A `PrecisionModel` says how coordinates are rounded. The default, floating, keeps full double precision; a fixed model
+with a scale rounds to a grid (a scale of 100 keeps two decimals):
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=precision,indent=0]
+----
+
+Overlay operations can compute their result in a fixed precision model, which makes them robust by snap-rounding
+(<<overlay>>), and `GeometryPrecisionReducer` (`org.locationtech.jts.precision`) rounds a whole geometry while keeping
+it valid.
+
+[[envelopes]]
+=== Envelopes
+
+An `Envelope` is an axis-aligned rectangle; note the order of its constructor's arguments, as in JTS:
+`Envelope(minX, maxX, minY, maxY)`.
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=envelope,indent=0]
+----
+
+[[user-data]]
+=== User data
+
+Any object can be attached to a geometry, e.g. the attributes of a feature:
+
+[source,kotlin]
+----
+include::{kotlin}/GeometryModelSample.kt[tag=user-data,indent=0]
+----
+
+In Kotlin, `geometry.userData<Map<String, Any>>()` of `kts-kotlin` reads it with its type.
+
+[[io]]
+== Reading and writing
+
+[[wkt]]
+=== Well-Known Text
+
+`WKTReader` parses the text form of the Simple Features specification, with Z and M values, and `WKTWriter` writes it:
+
+[source,kotlin]
+----
+include::{kotlin}/ReadingWritingSample.kt[tag=wkt,indent=0]
+----
+
+`WKTReader.read` throws a `ParseException` on malformed text.
+
+[[wkb]]
+=== Well-Known Binary
+
+`WKBReader` reads the binary form, as databases and file formats store geometries (PostGIS, GeoPackage, GeoParquet,
+Shapefile's successor formats), on every platform. Both byte orders and the extended form with an SRID (EWKB) are
+read:
+
+[source,kotlin]
+----
+include::{kotlin}/ReadingWritingSample.kt[tag=wkb,indent=0]
+----
+
+NOTE: `WKBWriter` is available on the JVM only in this version, as it writes to a `java.io.OutputStream`.
+
+[[geojson]]
+=== GeoJSON
+
+`kts-kotlin` reads and writes GeoJSON on every platform, straight into packed coordinate arrays (a 4.2 MB file in
+29 ms on the JVM, faster than parsing it into a tree of JSON elements). It reads a geometry, a feature or a feature
+collection, all at once (`readFeatures`), lazily as a `Sequence` (`features`), or as a `Flow` parsed on another thread
+(`featureFlow`):
+
+[source,kotlin]
+----
+include::{kotlin}/ReadingWritingSample.kt[tag=geojson,indent=0]
+----
+
+[[other-formats]]
+=== Other formats
+
+On the JVM, KTS also reads and writes GML 2 (`org.locationtech.jts.io.gml2`) and KML (`org.locationtech.jts.io.kml`),
+as `jts-core` does. Formats of files (Shapefile, GeoPackage, GeoParquet, FlatGeobuf) are the business of libraries such
+as GeoTools, which run on KTS on the JVM (<<jvm>>).

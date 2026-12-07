@@ -1,0 +1,310 @@
+[[part-operations]]
+= Operations
+
+[[predicates]]
+[.split]
+== Spatial predicates
+
+[[named-predicates]]
+=== Named predicates
+
+The predicates of the Simple Features specification tell how two geometries are related: `intersects` and its
+negation `disjoint`, `contains` and `within`, `covers` and `coveredBy` (which, unlike `contains`, accept points on the
+boundary), `touches`, `crosses`, `overlaps` and `equalsTopo`.
+
+[source,kotlin]
+----
+include::{kotlin}/PredicatesSample.kt[tag=named,indent=0]
+----
+
+[[de9im]]
+=== The DE-9IM matrix
+
+All the named predicates are read off the Dimensionally Extended Nine-Intersection Model: the dimension of the
+intersection of the interior, boundary and exterior of one geometry with those of the other. `relate` returns that
+matrix, or tests it against a pattern (`T` any non-empty intersection, `F` empty, `*` anything, `0`, `1`, `2` a
+dimension):
+
+[source,kotlin]
+----
+include::{kotlin}/PredicatesSample.kt[tag=relate,indent=0]
+----
+
+[[prepared]]
+=== Prepared geometries
+
+When one geometry is tested against many others, prepare it: `PreparedGeometryFactory.prepare` builds indexes of its
+segments and of its location once, and each predicate then runs in about logarithmic instead of linear time:
+
+[source,kotlin]
+----
+include::{kotlin}/PredicatesSample.kt[tag=prepared,indent=0]
+----
+
+[[relate-ng]]
+=== RelateNG
+
+`RelateNG` (`org.locationtech.jts.operation.relateng`) is the newer engine of predicates of JTS 1.20: it evaluates a
+predicate without computing the whole matrix, stops as soon as the answer is known, supports
+`GeometryCollection` arguments, and can be prepared:
+
+[source,kotlin]
+----
+include::{kotlin}/PredicatesSample.kt[tag=relate-ng,indent=0]
+----
+
+For many points against many polygons, see also the point and region locators of `kts-kotlin` (<<fast-structures>>)
+and its spatial joins (<<bulk>>).
+
+[[overlay]]
+[.split]
+== Overlay
+
+[[set-operations]]
+=== Set operations
+
+`intersection`, `union`, `difference` and `symDifference` combine two geometries of any types. Since JTS 1.18 they use
+OverlayNG, which handles all the cases of collapsed and degenerate results, and fall back to snapping when floating
+point arithmetic fails:
+
+[source,kotlin]
+----
+include::{kotlin}/OverlaySample.kt[tag=set-operations,indent=0]
+----
+
+[[snap-rounding]]
+=== Precision and snap rounding
+
+`OverlayNG.overlay` with a fixed `PrecisionModel` computes the result on a grid: every vertex is rounded and the
+result is valid at that precision. This is the way to make the results of overlays reproducible, e.g. when parcels
+must share their vertices exactly:
+
+[source,kotlin]
+----
+include::{kotlin}/OverlaySample.kt[tag=snap-rounding,indent=0]
+----
+
+[[union]]
+=== Unary union
+
+To dissolve many geometries into one, union them all at once: `UnaryUnionOp.union(collection)` (or
+`geometry.union()` on a collection) unions them in a balanced tree, far faster than adding them one by one.
+
+[source,kotlin]
+----
+include::{kotlin}/OverlaySample.kt[tag=unary-union,indent=0]
+----
+
+When the geometries form a coverage (they share their edges exactly), `CoverageUnion` is faster still
+(<<coverage>>). `kts-kotlin` adds `unionAllConcurrently()`, which uses all cores (<<bulk>>).
+
+[[buffer]]
+[.split]
+== Buffers
+
+[[buffer-basics]]
+=== Distance, end caps and joins
+
+The buffer of a geometry is the area within a distance of it. Round ends and joins are approximated by segments,
+8 per quarter circle by default; `BufferParameters` sets flat or square ends (`CAP_FLAT`, `CAP_SQUARE`), mitred or
+bevelled joins, a mitre limit, and one-sided buffers of lines:
+
+[source,kotlin]
+----
+include::{kotlin}/BufferSample.kt[tag=buffer,indent=0]
+----
+
+[[negative-buffer]]
+=== Negative buffers
+
+A negative distance shrinks a polygon, as a setback from the edges of a plot; narrow parts disappear:
+
+[source,kotlin]
+----
+include::{kotlin}/BufferSample.kt[tag=negative,indent=0]
+----
+
+The buffer of a line is a polygon, of a point a circle. `OffsetCurve` (`org.locationtech.jts.operation.buffer`) gives
+a line at a distance from another instead of an area, and `VariableBuffer` a buffer whose distance changes along a
+line. In `kts-kotlin`, `geometry.buffer(d) { endCap = EndCap.Flat }` names the parameters (<<operators>>) and
+`bufferMeters` buffers longitude and latitude by meters (<<geography>>).
+
+[[measures]]
+[.split]
+== Measures and constructions
+
+[[measures-basics]]
+=== Area, length and centroid
+
+[source,kotlin]
+----
+include::{kotlin}/MeasuresSample.kt[tag=measures,indent=0]
+----
+
+The centroid of a concave polygon can fall outside it; the interior point is always inside, a good place for a label.
+
+[[distance]]
+=== Distance and nearest points
+
+[source,kotlin]
+----
+include::{kotlin}/MeasuresSample.kt[tag=distance,indent=0]
+----
+
+`DiscreteHausdorffDistance` and `DiscreteFrechetDistance` (`org.locationtech.jts.algorithm.distance`) measure how far
+apart two shapes are, e.g. to compare a simplified line to its original.
+
+[[hulls]]
+=== Hulls and enclosing shapes
+
+[source,kotlin]
+----
+include::{kotlin}/MeasuresSample.kt[tag=hulls,indent=0]
+----
+
+`ConcaveHullOfPolygons` wraps a set of polygons, `MinimumDiameter` gives the narrowest width, and
+`InteriorPointArea` and `MaximumInscribedCircle` the best points inside a polygon.
+
+[[simplification]]
+== Simplification and densification
+
+Simplification removes vertices within a tolerance of the result. Douglas-Peucker is the classic; the
+topology-preserving variant never makes a ring cross itself or another, so that coastlines stay valid; Visvalingam-
+Whyatt removes the least significant triangles first, which often looks more natural:
+
+[source,kotlin]
+----
+include::{kotlin}/SimplifySample.kt[tag=simplify,indent=0]
+----
+
+Densification adds vertices instead, so that no segment is longer than a distance, which matters before a
+transformation that bends straight lines (a map projection):
+
+[source,kotlin]
+----
+include::{kotlin}/SimplifySample.kt[tag=densify,indent=0]
+----
+
+Polygons that share edges (a map of regions) must be simplified together to keep sharing them: see
+`CoverageSimplifier` (<<coverage>>).
+
+[[validity]]
+== Validity and repair
+
+The operations of KTS expect valid geometries: rings that do not cross themselves, holes inside their shell,
+polygons of a `MultiPolygon` that do not overlap. Data from the outside world is often not, so check and repair it
+when it comes in:
+
+[source,kotlin]
+----
+include::{kotlin}/ValiditySample.kt[tag=validity,indent=0]
+----
+
+`GeometryFixer` keeps the parts of the input as much as possible: the area of polygons, collapsed lines as lines when
+`setKeepCollapsed(true)`. It replaces the old trick of `buffer(0)`, which drops parts of self-crossing polygons.
+
+[[indexes]]
+[.split]
+== Spatial indexes
+
+[[strtree]]
+=== STRtree
+
+An index finds the geometries near a place without testing all of them. `STRtree`, a packed R-tree, is the usual
+choice: fill it, then query it with an envelope, and test the candidates exactly. It also finds nearest neighbours:
+
+[source,kotlin]
+----
+include::{kotlin}/IndexSample.kt[tag=strtree,indent=0]
+----
+
+[[other-indexes]]
+=== HPRtree, Quadtree and KdTree
+
+[source,kotlin]
+----
+include::{kotlin}/IndexSample.kt[tag=other-indexes,indent=0]
+----
+
+[cols="1,3"]
+|===
+| Index | When to use it
+
+| `STRtree` | Static data, queries by envelope and nearest neighbours.
+| `HPRtree` | Static data, faster to build than `STRtree`.
+| `Quadtree` | Data that changes: inserting and removing at any time.
+| `KdTree` | Points, with snapping of near-duplicates.
+| `SortedPackedIntervalRTree`, `Bintree` | One-dimensional intervals.
+| `PackedRTree` (`kts-kotlin`) | Static data in Kotlin: builds 15 times faster than `STRtree`, queries without allocating (<<fast-structures>>).
+|===
+
+[[triangulation]]
+== Triangulation
+
+Delaunay triangulations of points, their dual the Voronoi diagram, constrained triangulations that keep given edges
+(`ConformingDelaunayTriangulationBuilder`), and the triangulation of polygons:
+
+[source,kotlin]
+----
+include::{kotlin}/TriangulationSample.kt[tag=delaunay,indent=0]
+----
+
+[source,kotlin]
+----
+include::{kotlin}/TriangulationSample.kt[tag=polygon-triangulation,indent=0]
+----
+
+`ConstrainedDelaunayTriangulator` (`org.locationtech.jts.triangulate.polygon`) triangulates polygons with better
+shaped triangles.
+
+[[lines]]
+== Lines
+
+[[linear-referencing]]
+=== Linear referencing
+
+Positions along a line by the distance travelled, as for kilometre posts on a road or events along a pipe:
+
+[source,kotlin]
+----
+include::{kotlin}/LinearSample.kt[tag=linear-referencing,indent=0]
+----
+
+[[polygonize]]
+=== Merging and polygonizing
+
+[source,kotlin]
+----
+include::{kotlin}/LinearSample.kt[tag=polygonize,indent=0]
+----
+
+Lines that cross without a vertex in common must be noded first: union them (`UnaryUnionOp`), which splits them at
+every intersection.
+
+[[coverage]]
+== Polygonal coverages
+
+A coverage is a set of polygons that share their edges exactly, with neither gaps nor overlaps: administrative
+regions, cadastral parcels, land use. The `org.locationtech.jts.coverage` package validates coverages, simplifies them
+while keeping their edges shared, and unions them far faster than a general union:
+
+[source,kotlin]
+----
+include::{kotlin}/CoverageSample.kt[tag=coverage,indent=0]
+----
+
+`CoverageGapFinder` finds the gaps narrower than a width.
+
+[[transformations]]
+== Affine transformations
+
+Translations, rotations, scalings, reflections and shears, composed in one matrix:
+
+[source,kotlin]
+----
+include::{kotlin}/TransformSample.kt[tag=affine,indent=0]
+----
+
+KTS does not reproject between coordinate reference systems. On the JVM, use Proj4J or GeoTools' referencing
+module; in Kotlin, `kts-kotlin` has Web Mercator (<<geography>>), and `transformCoordinates` applies any formula
+(<<operators>>).
