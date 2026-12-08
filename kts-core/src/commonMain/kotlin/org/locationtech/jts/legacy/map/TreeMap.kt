@@ -258,7 +258,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                 val it: Iterator<Map.Entry<K, V>> = entryIterator()
                 while (it.hasNext()) {
                     count++
-                    it.next()
+                    val _ = it.next()
                 }
                 return count
             }
@@ -377,10 +377,12 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                                 + " less than " + fromKey)
                     )
                 }
-                SubMapType.Head ->           // check key for compatibility with comparator
-                    cmp!!.compare(toKey, toKey)
-                SubMapType.Tail ->           // check key for compatibility with comparator
-                    cmp!!.compare(fromKey, fromKey)
+                SubMapType.Head -> {         // check key for compatibility with comparator
+                    val _ = cmp!!.compare(toKey, toKey)
+                }
+                SubMapType.Tail -> {         // check key for compatibility with comparator
+                    val _ = cmp!!.compare(fromKey, fromKey)
+                }
                 SubMapType.All -> {
                 }
             }
