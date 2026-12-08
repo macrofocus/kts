@@ -125,7 +125,7 @@ class DiscreteFrechetDistance
                 val diagDist = coords0[i0].distance(coords1[j0])
                 if (diagDist > maxDistOnDiag) maxDistOnDiag = diagDist
                 distances[i0, j0] = diagDist
-                distanceToPair.getOrPut(diagDist) { intArrayOf(i0, j0) }
+                val _ = distanceToPair.getOrPut(diagDist) { intArrayOf(i0, j0) }
                 k += 2
             }
         }
@@ -149,7 +149,7 @@ class DiscreteFrechetDistance
                     val dist = coords0[i].distance(coord1)
                     if (dist < maxDistOnDiag || i < imin) {
                         distances[i, j0] = dist
-                        distanceToPair.getOrPut(dist) { intArrayOf(i, j0) }
+                        val _ = distanceToPair.getOrPut(dist) { intArrayOf(i, j0) }
                     } else break
                 } else break
                 i++
@@ -163,7 +163,7 @@ class DiscreteFrechetDistance
                     val dist = coord0.distance(coords1[j])
                     if (dist < maxDistOnDiag || j < jmin) {
                         distances[i0, j] = dist
-                        distanceToPair.getOrPut(dist) { intArrayOf(i0, j) }
+                        val _ = distanceToPair.getOrPut(dist) { intArrayOf(i0, j) }
                     } else break
                 } else break
                 j++
