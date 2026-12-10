@@ -3,6 +3,7 @@
 package org.locationtech.jts.legacy
 
 import kotlin.jvm.JvmField
+import kotlin.jvm.JvmInline
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmSynthetic
 
@@ -10,7 +11,8 @@ import kotlin.jvm.JvmSynthetic
  * Immutable inline EnumSet implementation. https://github.com/Miha-x64/Kotlin-MPP_Collection_utils
  */
 @Suppress("NON_PUBLIC_PRIMARY_CONSTRUCTOR_OF_INLINE_CLASS")
-inline class InlineEnumSet<E : Enum<E>>
+@JvmInline
+value class InlineEnumSet<E : Enum<E>>
 @PublishedApi internal constructor(
     @PublishedApi @JvmSynthetic @JvmField internal val set: Long
 )
