@@ -143,7 +143,7 @@ class CoordinateArraysTest {
         var fixed = CoordinateArrays.enforceConsistency(array2, 2, 0)
         assertSame(fixed, array2) // no processing required
         fixed = CoordinateArrays.enforceConsistency(array, 3, 0)
-        assertTrue(fixed != array) // copied into new array
+        assertTrue(fixed !== array) // copied into new array
         assertTrue(array[0] !== fixed[0]) // processing needed to CoordinateXYZM
         assertTrue(array[1] !== fixed[1]) // processing needed to CoordinateXYZM
     }
