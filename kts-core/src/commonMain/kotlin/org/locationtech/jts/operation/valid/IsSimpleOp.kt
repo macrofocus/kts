@@ -166,15 +166,18 @@ class IsSimpleOp @JvmOverloads constructor(
     private fun isSimpleMultiPoint(mp: MultiPoint): Boolean {
         if (mp.isEmpty) return true
         var isSimple = true
-        val points: MutableSet<Coordinate> = HashSet()
+        // The coordinate of an empty point is null, which JTS's HashSet holds as any other: a multipoint with one empty
+        // element is simple, with two it is not (JTS also reports the null as a location, which a list of
+        // non-null Coordinates cannot hold)
+        val points: MutableSet<Coordinate?> = HashSet()
         for (i in 0 until mp.numGeometries) {
             val pt = mp.getGeometryN(i) as Point
             val p = pt.coordinate
             if (points.contains(p)) {
-                nonSimplePts!!.add(p!!)
+                if (p != null) nonSimplePts!!.add(p)
                 isSimple = false
                 if (!isFindAllLocations) break
-            } else points.add(p!!)
+            } else points.add(p)
         }
         return isSimple
     }
