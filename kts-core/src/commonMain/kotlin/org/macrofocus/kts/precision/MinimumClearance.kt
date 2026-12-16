@@ -10,18 +10,18 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 
-import org.locationtech.jts.algorithm.Distance
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.index.strtree.ItemBoundable
-import org.locationtech.jts.index.strtree.ItemDistance
-import org.locationtech.jts.index.strtree.STRtree
-import org.locationtech.jts.operation.distance.FacetSequence
-import org.locationtech.jts.operation.distance.FacetSequenceTreeBuilder
+import org.macrofocus.kts.algorithm.Distance
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.index.strtree.ItemBoundable
+import org.macrofocus.kts.index.strtree.ItemDistance
+import org.macrofocus.kts.index.strtree.STRtree
+import org.macrofocus.kts.operation.distance.FacetSequence
+import org.macrofocus.kts.operation.distance.FacetSequenceTreeBuilder
 import kotlin.jvm.JvmStatic
 
 /**

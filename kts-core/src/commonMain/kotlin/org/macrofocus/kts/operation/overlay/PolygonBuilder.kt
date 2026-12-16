@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.algorithm.PointLocation
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.geomgraph.EdgeRing
-import org.locationtech.jts.geomgraph.PlanarGraph
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.PointLocation
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.geomgraph.EdgeRing
+import org.macrofocus.kts.geomgraph.PlanarGraph
+import org.macrofocus.kts.util.Assert
 
 /**
  * Forms [Polygon]s out of a graph of [DirectedEdge]s.

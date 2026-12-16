@@ -11,4 +11,4 @@
 /**
  * Provides classes for various kinds of spatial indexes.
  */
-package org.locationtech.jts.index
+package org.macrofocus.kts.index

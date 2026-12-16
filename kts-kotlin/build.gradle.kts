@@ -24,7 +24,7 @@ repositories {
     mavenCentral()
 }
 group = "org.macrofocus"
-version = "0.25.0"
+version = "1.0.0"
 // iOS and iPadOS with ktsTargetiOS=true, as kts-core (CartoPlot on iOS)
 val ktsTargetiOS = (project.findProperty("ktsTargetiOS") as String?)?.toBoolean() ?: false
 

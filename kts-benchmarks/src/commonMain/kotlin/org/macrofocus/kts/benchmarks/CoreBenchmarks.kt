@@ -9,17 +9,17 @@
  */
 package org.macrofocus.kts.benchmarks
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.prep.PreparedGeometry
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory
-import org.locationtech.jts.index.strtree.STRtree
-import org.locationtech.jts.io.WKBReader
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.operation.union.UnaryUnionOp
-import org.locationtech.jts.simplify.TopologyPreservingSimplifier
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.prep.PreparedGeometry
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory
+import org.macrofocus.kts.index.strtree.STRtree
+import org.macrofocus.kts.io.WKBReader
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.simplify.TopologyPreservingSimplifier
 
 /**
  * The input of the benchmarks (scripts/prepare-data.py): the provinces and countries of Natural Earth 1:10m as

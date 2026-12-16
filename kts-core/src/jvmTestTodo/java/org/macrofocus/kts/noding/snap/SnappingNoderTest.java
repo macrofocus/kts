@@ -1,8 +1,8 @@
-package org.locationtech.jts.noding.snap;
+package org.macrofocus.kts.noding.snap;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.noding.Noder;
-import org.locationtech.jts.noding.NodingTestUtil;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.noding.Noder;
+import org.macrofocus.kts.noding.NodingTestUtil;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance3d
+package org.macrofocus.kts.operation.distance3d
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Envelope
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Envelope
 import kotlin.jvm.JvmStatic
 
 /**

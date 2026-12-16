@@ -10,10 +10,10 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.geom.impl;
+package org.macrofocus.kts.geom.impl;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 
 /**
  * Test {@link CoordinateArraySequence}

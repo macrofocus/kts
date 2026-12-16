@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
-import org.locationtech.jts.io.IOException
-import org.locationtech.jts.io.OrdinateFormat
-import org.locationtech.jts.io.StringReader
-import org.locationtech.jts.util.Assert.shouldNeverReachHere
+import org.macrofocus.kts.io.IOException
+import org.macrofocus.kts.io.OrdinateFormat
+import org.macrofocus.kts.io.StringReader
+import org.macrofocus.kts.util.Assert.shouldNeverReachHere
 import java.io.ByteArrayOutputStream
 import java.io.LineNumberReader
 import java.io.PrintStream

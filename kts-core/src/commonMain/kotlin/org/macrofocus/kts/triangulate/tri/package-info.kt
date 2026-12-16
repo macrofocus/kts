@@ -14,5 +14,5 @@
  * Triangles are represented by memory-efficient [Tri] objects.
  * A set of triangles can be linked into a triangulation using [TriangulationBuilder].
  */
-package org.locationtech.jts.triangulate.tri
+package org.macrofocus.kts.triangulate.tri
 

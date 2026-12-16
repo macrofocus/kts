@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Polygon
 import kotlin.jvm.JvmStatic
 
 /**

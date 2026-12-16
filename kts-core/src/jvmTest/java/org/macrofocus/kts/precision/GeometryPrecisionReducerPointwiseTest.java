@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision;
+package org.macrofocus.kts.precision;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
 import test.jts.GeometryTestCase;
 
 

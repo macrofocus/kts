@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.linearref
+package org.macrofocus.kts.linearref
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.util.Assert.shouldNeverReachHere
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.util.Assert.shouldNeverReachHere
 
 /**
  * Extracts the subline of a linear [Geometry] between

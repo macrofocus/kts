@@ -10,9 +10,9 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 /**
  * This implementation is a port of Shewchuks original implementation in c

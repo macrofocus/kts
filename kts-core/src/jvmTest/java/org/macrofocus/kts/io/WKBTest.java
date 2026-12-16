@@ -9,21 +9,21 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import java.io.IOException;
 import java.util.EnumSet;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateFilter;
-import org.locationtech.jts.geom.CoordinateSequenceComparator;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateFilter;
+import org.macrofocus.kts.geom.CoordinateSequenceComparator;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
-import org.locationtech.jts.util.GeometricShapeFactory;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.util.GeometricShapeFactory;
 
 import java.io.IOException;
 

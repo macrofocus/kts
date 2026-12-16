@@ -1,10 +1,10 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder
-import org.locationtech.jts.triangulate.VoronoiDiagramBuilder
-import org.locationtech.jts.triangulate.polygon.PolygonTriangulator
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.triangulate.DelaunayTriangulationBuilder
+import org.macrofocus.kts.triangulate.VoronoiDiagramBuilder
+import org.macrofocus.kts.triangulate.polygon.PolygonTriangulator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

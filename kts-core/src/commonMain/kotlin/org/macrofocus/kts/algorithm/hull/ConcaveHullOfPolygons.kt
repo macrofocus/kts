@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.hull
+package org.macrofocus.kts.algorithm.hull
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.pop
-import org.locationtech.jts.operation.overlayng.CoverageUnion
-import org.locationtech.jts.triangulate.polygon.ConstrainedDelaunayTriangulator
-import org.locationtech.jts.triangulate.tri.Tri
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.pop
+import org.macrofocus.kts.operation.overlayng.CoverageUnion
+import org.macrofocus.kts.triangulate.polygon.ConstrainedDelaunayTriangulator
+import org.macrofocus.kts.triangulate.tri.Tri
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

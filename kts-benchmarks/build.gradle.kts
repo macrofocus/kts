@@ -8,11 +8,13 @@
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-// The benchmarks of kts.macrofocus.com: one harness in commonMain, run on the JVM (against kts-core and, with the very
-// same class files, against the official jts-core jar), on Node (Kotlin/JS and Kotlin/Wasm) and natively. Not
-// published. See README.md for the data and for the Python side (polars-st and Shapely).
+// The benchmarks of kts.macrofocus.com: one harness in commonMain, run on the JVM (against kts-core and, with the same
+// class files moved back to the packages of JTS, against the official jts-core jar), on Node (Kotlin/JS and Kotlin/Wasm)
+// and natively. Not published. See README.md for the data and for the Python side (polars-st and Shapely).
 plugins {
     kotlin("multiplatform")
+    // benchmarkJts: the benchmarks moved back to the packages of JTS
+    id("org.macrofocus.kts-remap")
 }
 // No dependency on anything from Macrofocus but KTS (checkStandalone)
 apply(from = file("../gradle/standalone.gradle.kts"))
@@ -82,11 +84,20 @@ tasks.register<JavaExec>("benchmarkKtsJvm") {
     argumentProviders.add(CommandLineArgumentProvider { benchArgs("KTS (JVM)", "all") })
 }
 
-// The same class files against the official jts-core jar instead of kts-core: KTS is binary compatible with JTS
+// The same benchmarks against the official jts-core jar instead of kts-core: the class files, compiled against KTS
+// (org.macrofocus.kts), moved back to the packages of JTS by kts-remap
+val jvmJarForJts = tasks.register("jvmJarForJts") {
+    val input = jvmJar.flatMap { it.archiveFile }
+    val output = layout.buildDirectory.file("libs/kts-benchmarks-jvm-for-jts.jar")
+    inputs.file(input)
+    outputs.file(output)
+    doLast {
+        org.macrofocus.kts.remap.JtsRemapper.ktsToJts().remapJar(input.get().asFile.toPath(), output.get().asFile.toPath())
+    }
+}
 tasks.register<JavaExec>("benchmarkJts") {
     group = "benchmark"
-    dependsOn(jvmJar)
-    classpath = files(jvmJar) + jvmRuntime.get().filter { !it.name.startsWith("kts-") } + jts
+    classpath = files(jvmJarForJts) + jvmRuntime.get().filter { !it.name.startsWith("kts-") } + jts
     mainClass.set("org.macrofocus.kts.benchmarks.Benchmarks")
     maxHeapSize = "8g"
     argumentProviders.add(CommandLineArgumentProvider { benchArgs("JTS $jtsVersion (JVM)", "core") })

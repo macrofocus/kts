@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateSequence;
-import org.locationtech.jts.geom.Location;
-import org.locationtech.jts.geom.Polygonal;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateSequence;
+import org.macrofocus.kts.geom.Location;
+import org.macrofocus.kts.geom.Polygonal;
 
 /**
  * Counts the number of segments crossed by a horizontal ray extending to the right

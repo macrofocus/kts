@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.legacy.Math.sqrt
 import kotlin.jvm.JvmStatic
 
 /**

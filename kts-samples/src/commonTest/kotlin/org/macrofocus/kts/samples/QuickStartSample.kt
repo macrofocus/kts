@@ -1,9 +1,9 @@
 package org.macrofocus.kts.samples
 
 // tag::imports[]
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.io.WKTReader
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.io.WKTReader
 // end::imports[]
 import kotlin.math.abs
 import kotlin.test.Test

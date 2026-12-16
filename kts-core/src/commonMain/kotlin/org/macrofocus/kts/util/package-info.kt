@@ -11,4 +11,4 @@
 /**
  * Contains support classes for the Java Topology Suite.
  */
-package org.locationtech.jts.util
+package org.macrofocus.kts.util

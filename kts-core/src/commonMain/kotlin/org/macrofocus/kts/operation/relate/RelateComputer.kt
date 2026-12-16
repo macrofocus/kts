@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relate
+package org.macrofocus.kts.operation.relate
 
 /**
  * @version 1.7
  */
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geomgraph.*
-import org.locationtech.jts.geomgraph.index.SegmentIntersector
-import org.locationtech.jts.operation.BoundaryOp
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geomgraph.*
+import org.macrofocus.kts.geomgraph.index.SegmentIntersector
+import org.macrofocus.kts.operation.BoundaryOp
+import org.macrofocus.kts.util.Assert
 
 /**
  * Computes the topological relationship between two Geometries.

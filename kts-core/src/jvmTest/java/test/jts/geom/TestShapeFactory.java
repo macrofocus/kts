@@ -11,10 +11,10 @@
  */
 package test.jts.geom;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.AffineTransformation;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.util.GeometricShapeFactory;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.AffineTransformation;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.util.GeometricShapeFactory;
 
 public class TestShapeFactory {
 

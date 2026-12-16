@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.match
+package org.macrofocus.kts.algorithm.match
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 
 /**
  * Measures the degree of similarity between two [Geometry]s

@@ -11,10 +11,10 @@
  */
 package test.jts.perf.operation.buffer;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.operation.buffer.BufferParameters;
-import org.locationtech.jts.operation.buffer.OffsetCurveBuilder;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.operation.buffer.BufferParameters;
+import org.macrofocus.kts.operation.buffer.OffsetCurveBuilder;
 /**
  * Tests self-snapping issues
  * 

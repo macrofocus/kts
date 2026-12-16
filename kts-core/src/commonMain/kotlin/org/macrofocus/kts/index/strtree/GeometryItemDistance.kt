@@ -10,9 +10,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 
 /**
  * An [ItemDistance] function for

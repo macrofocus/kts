@@ -1,12 +1,12 @@
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.SYMDIFFERENCE;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.DIFFERENCE;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.INTERSECTION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.SYMDIFFERENCE;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.UNION;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
 
 import test.jts.GeometryTestCase;
 

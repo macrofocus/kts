@@ -11,11 +11,11 @@
  */
 package test.jts.perf.operation.buffer;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.operation.buffer.validate.BufferResultValidator;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.operation.buffer.validate.BufferResultValidator;
 
 /**
  * Test buffers generated around set of random linestrings.

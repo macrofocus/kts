@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.PointLocation
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Dimension
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.algorithm.PointLocation
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Dimension
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Polygon
 
 /**
  * Determines the location for a point which is known to lie

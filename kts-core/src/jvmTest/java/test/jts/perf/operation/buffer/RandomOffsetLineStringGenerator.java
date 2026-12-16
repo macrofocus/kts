@@ -12,7 +12,7 @@
 
 package test.jts.perf.operation.buffer;
 
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 
 
 /**

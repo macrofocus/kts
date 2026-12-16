@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer;
+package org.macrofocus.kts.operation.buffer;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.LineSegment;
+import org.macrofocus.kts.geom.LineSegment;
 
 
 

@@ -11,12 +11,12 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.framework.Test;
 import junit.framework.TestSuite;
 import junit.textui.TestRunner;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.io.WKTReader;
 import test.jts.GeometryTestCase;
 
 

@@ -12,11 +12,11 @@
 
 package test.jts.perf.triangulate;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.triangulate.DelaunayTriangulationBuilder;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.ArrayList;
 import java.util.List;

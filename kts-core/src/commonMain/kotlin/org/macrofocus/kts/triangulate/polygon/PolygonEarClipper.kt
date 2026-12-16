@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 
-import org.locationtech.jts.algorithm.Angle
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.index.VertexSequencePackedRtree
-import org.locationtech.jts.triangulate.tri.Tri
+import org.macrofocus.kts.algorithm.Angle
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.index.VertexSequencePackedRtree
+import org.macrofocus.kts.triangulate.tri.Tri
 
 /**
  * Triangulates a polygon using the Ear-Clipping technique.

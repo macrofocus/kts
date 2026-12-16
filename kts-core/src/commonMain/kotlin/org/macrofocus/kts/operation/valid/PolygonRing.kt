@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.valid
+package org.macrofocus.kts.operation.valid
 
-import org.locationtech.jts.algorithm.Orientation.isCCW
-import org.locationtech.jts.algorithm.PolygonNodeTopology
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.legacy.pop
-import org.locationtech.jts.legacy.push
+import org.macrofocus.kts.algorithm.Orientation.isCCW
+import org.macrofocus.kts.algorithm.PolygonNodeTopology
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.legacy.pop
+import org.macrofocus.kts.legacy.push
 
 /**
  * A ring of a polygon being analyzed for topological validity.

@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.index.kdtree.KdNode
-import org.locationtech.jts.index.kdtree.KdNodeVisitor
-import org.locationtech.jts.index.kdtree.KdTree
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.index.kdtree.KdNode
+import org.macrofocus.kts.index.kdtree.KdNodeVisitor
+import org.macrofocus.kts.index.kdtree.KdTree
 import kotlin.random.Random
 
 /**

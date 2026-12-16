@@ -10,9 +10,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.util.Assert
 
 /**
  * Performs merging on the noded edges of the input geometries.

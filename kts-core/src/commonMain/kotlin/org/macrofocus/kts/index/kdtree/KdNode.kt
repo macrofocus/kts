@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.kdtree
+package org.macrofocus.kts.index.kdtree
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
 
 /**
  * A node of a [KdTree], which represents one or more points in the same location.

@@ -10,18 +10,18 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.valid
+package org.macrofocus.kts.operation.valid
 
-import org.locationtech.jts.algorithm.Orientation.isCCW
-import org.locationtech.jts.algorithm.PointLocation.locateInRing
-import org.locationtech.jts.algorithm.PointLocation
-import org.locationtech.jts.algorithm.PolygonNodeTopology
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.hasRepeatedPoints
-import org.locationtech.jts.geom.CoordinateArrays.removeRepeatedPoints
-import org.locationtech.jts.noding.BasicSegmentString
-import org.locationtech.jts.noding.MCIndexNoder
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.Orientation.isCCW
+import org.macrofocus.kts.algorithm.PointLocation.locateInRing
+import org.macrofocus.kts.algorithm.PointLocation
+import org.macrofocus.kts.algorithm.PolygonNodeTopology
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.hasRepeatedPoints
+import org.macrofocus.kts.geom.CoordinateArrays.removeRepeatedPoints
+import org.macrofocus.kts.noding.BasicSegmentString
+import org.macrofocus.kts.noding.MCIndexNoder
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Analyzes the topology of polygonal geometry

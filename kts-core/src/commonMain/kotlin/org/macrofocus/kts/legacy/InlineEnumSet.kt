@@ -1,6 +1,6 @@
 @file:Suppress("NOTHING_TO_INLINE")
 @file:JvmName("InlineEnumSets")
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmInline

@@ -9,12 +9,12 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.algorithm.CGAlgorithmsDD
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.Polygonal
+import org.macrofocus.kts.algorithm.CGAlgorithmsDD
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.Polygonal
 import kotlin.math.floor
 
 /**

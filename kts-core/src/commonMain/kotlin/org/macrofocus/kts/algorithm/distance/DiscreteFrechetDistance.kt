@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.distance
+package org.macrofocus.kts.algorithm.distance
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

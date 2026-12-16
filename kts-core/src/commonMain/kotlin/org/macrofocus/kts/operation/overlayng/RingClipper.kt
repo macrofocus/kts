@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.Envelope
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.Envelope
 
 /**
  * Clips rings of points to a rectangle.

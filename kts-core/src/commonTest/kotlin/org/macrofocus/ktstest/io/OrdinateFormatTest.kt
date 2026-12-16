@@ -1,6 +1,6 @@
-package org.locationtech.kts.io
+package org.macrofocus.ktstest.io
 
-import org.locationtech.jts.io.OrdinateFormat
+import org.macrofocus.kts.io.OrdinateFormat
 import kotlin.math.PI
 import kotlin.test.Test
 import kotlin.test.assertEquals

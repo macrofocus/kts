@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.algorithm.Angle
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Triangle
-import org.locationtech.jts.math.MathUtil
+import org.macrofocus.kts.algorithm.Angle
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Triangle
+import org.macrofocus.kts.math.MathUtil
 import kotlin.math.PI
 
 /**

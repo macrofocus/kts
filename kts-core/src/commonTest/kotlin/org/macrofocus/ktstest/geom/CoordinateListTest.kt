@@ -1,7 +1,7 @@
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

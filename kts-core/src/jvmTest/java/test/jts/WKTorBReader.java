@@ -11,11 +11,11 @@
  */
 package test.jts;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKBReader;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKBReader;
+import org.macrofocus.kts.io.WKTReader;
 
 /**
  * Reads a geometry from a string in either WKT or WKB format.

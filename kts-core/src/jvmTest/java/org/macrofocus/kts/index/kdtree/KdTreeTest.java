@@ -10,13 +10,13 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.index.kdtree;
+package org.macrofocus.kts.index.kdtree;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateArrays;
-import org.locationtech.jts.geom.Envelope;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateArrays;
+import org.macrofocus.kts.geom.Envelope;
 import test.jts.util.IOUtil;
 
 import java.util.Arrays;

@@ -10,18 +10,18 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.math
+package org.macrofocus.kts.math
 
-import org.locationtech.jts.algorithm.Angle
-import org.locationtech.jts.algorithm.Angle.diff
-import org.locationtech.jts.algorithm.CGAlgorithmsDD.signOfDet2x2
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Cloneable
-import org.locationtech.jts.legacy.Math.atan2
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.sin
-import org.locationtech.jts.legacy.Math.sqrt
-import org.locationtech.jts.util.Assert.shouldNeverReachHere
+import org.macrofocus.kts.algorithm.Angle
+import org.macrofocus.kts.algorithm.Angle.diff
+import org.macrofocus.kts.algorithm.CGAlgorithmsDD.signOfDet2x2
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Cloneable
+import org.macrofocus.kts.legacy.Math.atan2
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.sin
+import org.macrofocus.kts.legacy.Math.sqrt
+import org.macrofocus.kts.util.Assert.shouldNeverReachHere
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.PI

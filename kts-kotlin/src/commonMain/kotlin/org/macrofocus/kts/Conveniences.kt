@@ -9,14 +9,14 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.algorithm.construct.MaximumInscribedCircle
-import org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistance
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.Polygonal
-import org.locationtech.jts.linearref.LengthIndexedLine
+import org.macrofocus.kts.algorithm.construct.MaximumInscribedCircle
+import org.macrofocus.kts.algorithm.distance.DiscreteHausdorffDistance
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.Polygonal
+import org.macrofocus.kts.linearref.LengthIndexedLine
 
 // --- User data ----------------------------------------------------------------------------------------------------
 

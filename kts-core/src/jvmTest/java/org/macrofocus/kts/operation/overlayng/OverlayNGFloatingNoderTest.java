@@ -1,11 +1,11 @@
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.TopologyException;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.TopologyException;
 import test.jts.GeometryTestCase;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.INTERSECTION;
 
 /**
  * Tests OverlayNG with floating precision Noder.

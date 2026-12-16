@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateXYZM;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Point;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateXYZM;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.Point;
 import test.jts.GeometryTestCase;
 
 /**

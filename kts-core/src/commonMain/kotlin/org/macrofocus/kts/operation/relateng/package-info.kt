@@ -96,4 +96,4 @@
  * OpenGIS Simple Features Specification for SQL</A>
  * </ul>
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng

@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.intervalrtree
+package org.macrofocus.kts.index.intervalrtree
 
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.legacy.Synchronized
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.legacy.Synchronized
 import kotlin.concurrent.Volatile
 
 /**

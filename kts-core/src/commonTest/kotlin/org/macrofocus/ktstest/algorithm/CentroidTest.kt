@@ -1,8 +1,8 @@
-package org.locationtech.kts.algorithm
+package org.macrofocus.ktstest.algorithm
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.io.WKTReader
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.io.WKTReader
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

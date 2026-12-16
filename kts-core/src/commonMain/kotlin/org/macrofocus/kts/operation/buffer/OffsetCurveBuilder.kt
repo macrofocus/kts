@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays.reverse
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.legacy.Math.abs
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays.reverse
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.legacy.Math.abs
 
 /**
  * Computes the raw offset curve for a

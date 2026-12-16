@@ -1,4 +1,4 @@
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
 /**
  * Provides routines to simplify and localize debugging output.

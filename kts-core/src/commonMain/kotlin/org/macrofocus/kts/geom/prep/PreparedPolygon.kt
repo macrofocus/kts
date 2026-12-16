@@ -10,18 +10,18 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.prep
+package org.macrofocus.kts.geom.prep
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.Polygonal
-import org.locationtech.jts.legacy.Synchronized
-import org.locationtech.jts.noding.FastSegmentSetIntersectionFinder
-import org.locationtech.jts.noding.SegmentStringUtil
-import org.locationtech.jts.operation.predicate.RectangleContains
-import org.locationtech.jts.operation.predicate.RectangleIntersects
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.Polygonal
+import org.macrofocus.kts.legacy.Synchronized
+import org.macrofocus.kts.noding.FastSegmentSetIntersectionFinder
+import org.macrofocus.kts.noding.SegmentStringUtil
+import org.macrofocus.kts.operation.predicate.RectangleContains
+import org.macrofocus.kts.operation.predicate.RectangleIntersects
 
 /**
  * A prepared version for [Polygonal] geometries.

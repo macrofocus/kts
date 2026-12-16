@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.planargraph.DirectedEdge
-import org.locationtech.jts.planargraph.Edge
-import org.locationtech.jts.planargraph.Node
-import org.locationtech.jts.planargraph.PlanarGraph
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.planargraph.DirectedEdge
+import org.macrofocus.kts.planargraph.Edge
+import org.macrofocus.kts.planargraph.Node
+import org.macrofocus.kts.planargraph.PlanarGraph
 
 /**
  * A planar graph of edges that is analyzed to sew the edges together. The
- * `marked` flag on [org.locationtech.jts.planargraph.Edge]s
- * and [org.locationtech.jts.planargraph.Node]s indicates whether they have been
+ * `marked` flag on [org.macrofocus.kts.planargraph.Edge]s
+ * and [org.macrofocus.kts.planargraph.Node]s indicates whether they have been
  * logically deleted from the graph.
  *
  * @version 1.7

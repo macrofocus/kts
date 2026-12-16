@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.quadtree
+package org.macrofocus.kts.index.quadtree
 
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.longBitsToDouble
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.longBitsToDouble
 import kotlin.jvm.JvmStatic
 
 /**
@@ -80,7 +80,7 @@ class DoubleBits(private val x: Double) {
      * A representation of the Double bits formatted for easy readability
      */
     override fun toString(): String {
-        val numStr: String = org.locationtech.jts.legacy.Math.toBinaryString(xBits)
+        val numStr: String = org.macrofocus.kts.legacy.Math.toBinaryString(xBits)
         // 64 zeroes!
         val zero64 = "0000000000000000000000000000000000000000000000000000000000000000"
         val padStr = zero64 + numStr

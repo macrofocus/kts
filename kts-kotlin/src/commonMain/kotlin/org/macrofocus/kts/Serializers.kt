@@ -20,8 +20,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonDecoder
 import kotlinx.serialization.json.JsonEncoder
 import kotlinx.serialization.json.JsonPrimitive
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
 
 // kotlinx.serialization of geometries, for documents and workspaces: `@Serializable(with = GeometryGeoJsonSerializer::class)`
 // on a property, or `@file:UseSerializers(GeometryGeoJsonSerializer::class)`.

@@ -9,22 +9,22 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Dimension
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollectionIterator
-import org.locationtech.jts.geom.IntersectionMatrix
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.noding.MCIndexSegmentSetMutualIntersector
-import org.locationtech.jts.operation.relateng.RelateGeometry.Companion.GEOM_A
-import org.locationtech.jts.operation.relateng.RelateGeometry.Companion.GEOM_B
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Dimension
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollectionIterator
+import org.macrofocus.kts.geom.IntersectionMatrix
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.noding.MCIndexSegmentSetMutualIntersector
+import org.macrofocus.kts.operation.relateng.RelateGeometry.Companion.GEOM_A
+import org.macrofocus.kts.operation.relateng.RelateGeometry.Companion.GEOM_B
 import kotlin.jvm.JvmStatic
 
 /**
@@ -40,7 +40,7 @@ import kotlin.jvm.JvmStatic
  * via cached spatial indexes (AKA "prepared mode")
  *  1. Robust computation (only point-local topology is required,
  * so invalid geometry topology does not cause failures)
- *  1. [org.locationtech.jts.geom.GeometryCollection] inputs containing mixed types and overlapping polygons
+ *  1. [org.macrofocus.kts.geom.GeometryCollection] inputs containing mixed types and overlapping polygons
  * are supported, using *union semantics*.
  *  1. Zero-length LineStrings are treated as being topologically identical to Points.
  *  1. Support for [BoundaryNodeRule]s.
@@ -51,8 +51,8 @@ import kotlin.jvm.JvmStatic
  *
  * RelateNG operates in 2D only; it ignores any Z ordinates.
  *
- * This implementation replaces [org.locationtech.jts.operation.relate.RelateOp]
- * and [org.locationtech.jts.geom.prep.PreparedGeometry].
+ * This implementation replaces [org.macrofocus.kts.operation.relate.RelateOp]
+ * and [org.macrofocus.kts.geom.prep.PreparedGeometry].
  *
  * <h3>FUTURE WORK</h3>
  *
@@ -60,8 +60,8 @@ import kotlin.jvm.JvmStatic
  *
  * @author Martin Davis
  *
- * @see org.locationtech.jts.operation.relate.RelateOp
- * @see org.locationtech.jts.geom.prep.PreparedGeometry
+ * @see org.macrofocus.kts.operation.relate.RelateOp
+ * @see org.macrofocus.kts.geom.prep.PreparedGeometry
  */
 class RelateNG private constructor(inputA: Geometry, isPrepared: Boolean, bnRule: BoundaryNodeRule) {
 

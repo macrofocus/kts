@@ -10,10 +10,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.System
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.System
 import kotlin.jvm.JvmOverloads
 
 /**

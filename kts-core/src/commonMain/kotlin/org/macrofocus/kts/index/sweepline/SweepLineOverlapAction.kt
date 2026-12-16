@@ -8,7 +8,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.sweepline
+package org.macrofocus.kts.index.sweepline
 
 /**
  * An action taken when a [SweepLineIndex] detects that two

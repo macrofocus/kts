@@ -1,8 +1,8 @@
-package org.locationtech.jts.noding.snapround;
+package org.macrofocus.kts.noding.snapround;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 public class HotPixelTest extends TestCase {
 

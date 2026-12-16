@@ -12,13 +12,13 @@
 
 package test.jts.perf.operation.buffer;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.util.GeometricShapeFactory;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.util.GeometricShapeFactory;
+import org.macrofocus.kts.util.Stopwatch;
 
 /**
  * Stress-tests buffering by repeatedly buffering a geometry

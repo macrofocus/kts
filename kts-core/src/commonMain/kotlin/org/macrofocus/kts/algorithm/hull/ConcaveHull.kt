@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.hull
+package org.macrofocus.kts.algorithm.hull
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.legacy.Math.sqrt
-import org.locationtech.jts.legacy.queue.PriorityQueue
-import org.locationtech.jts.triangulate.tri.Tri
-import org.locationtech.jts.triangulate.tri.Tri.Companion.next
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.legacy.Math.sqrt
+import org.macrofocus.kts.legacy.queue.PriorityQueue
+import org.macrofocus.kts.triangulate.tri.Tri
+import org.macrofocus.kts.triangulate.tri.Tri.Companion.next
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

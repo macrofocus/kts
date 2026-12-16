@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.geomgraph.Edge
-import org.locationtech.jts.geomgraph.index.EdgeSetIntersector
-import org.locationtech.jts.geomgraph.index.SegmentIntersector
-import org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.geomgraph.Edge
+import org.macrofocus.kts.geomgraph.index.EdgeSetIntersector
+import org.macrofocus.kts.geomgraph.index.SegmentIntersector
+import org.macrofocus.kts.geomgraph.index.SimpleMCSweepLineIntersector
 
 /**
  * Nodes a set of edges.

@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.impl
+package org.macrofocus.kts.geom.impl
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.CoordinateArrays.dimension
-import org.locationtech.jts.geom.CoordinateArrays.measures
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Coordinates.create
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.CoordinateArrays.dimension
+import org.macrofocus.kts.geom.CoordinateArrays.measures
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Coordinates.create
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmOverloads
 
 /**
@@ -35,7 +35,7 @@ import kotlin.jvm.JvmOverloads
  */
 open class CoordinateArraySequence : CoordinateSequence, Serializable {
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getDimension
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getDimension
      */
     /**
      * The actual dimension of the coordinates in the sequence.
@@ -179,28 +179,28 @@ open class CoordinateArraySequence : CoordinateSequence, Serializable {
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getX
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getX
      */
     override fun getCoordinate(index: Int, coord: Coordinate?) {
         coord!!.setCoordinate(coordinates[index])
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getX
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getX
      */
     override fun getX(index: Int): Double {
         return coordinates[index].x
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getY
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getY
      */
     override fun getY(index: Int): Double {
         return coordinates[index].y
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getZ
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getZ
      */
     override fun getZ(index: Int): Double {
         return if (hasZ()) {
@@ -211,7 +211,7 @@ open class CoordinateArraySequence : CoordinateSequence, Serializable {
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getM
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getM
      */
     override fun getM(index: Int): Double {
         return if (hasM()) {
@@ -222,7 +222,7 @@ open class CoordinateArraySequence : CoordinateSequence, Serializable {
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.getOrdinate
+     * @see org.macrofocus.kts.geom.CoordinateSequence.getOrdinate
      */
     override fun getOrdinate(index: Int, ordinateIndex: Int): Double {
         return when (ordinateIndex) {
@@ -267,7 +267,7 @@ open class CoordinateArraySequence : CoordinateSequence, Serializable {
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequence.setOrdinate
+     * @see org.macrofocus.kts.geom.CoordinateSequence.setOrdinate
      */
     override fun setOrdinate(index: Int, ordinateIndex: Int, value: Double) {
         when (ordinateIndex) {

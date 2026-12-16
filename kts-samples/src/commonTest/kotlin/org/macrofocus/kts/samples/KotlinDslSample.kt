@@ -1,6 +1,6 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.Polygon
 import org.macrofocus.kts.CoordinateStorage
 import org.macrofocus.kts.EndCap
 import org.macrofocus.kts.Join

@@ -1,10 +1,10 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.coverage.CoverageSimplifier
-import org.locationtech.jts.coverage.CoverageUnion
-import org.locationtech.jts.coverage.CoverageValidator
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.io.WKTReader
+import org.macrofocus.kts.coverage.CoverageSimplifier
+import org.macrofocus.kts.coverage.CoverageUnion
+import org.macrofocus.kts.coverage.CoverageValidator
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.io.WKTReader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

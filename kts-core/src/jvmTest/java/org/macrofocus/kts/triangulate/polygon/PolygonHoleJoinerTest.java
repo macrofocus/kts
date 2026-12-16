@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon;
+package org.macrofocus.kts.triangulate.polygon;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.Polygon;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.Polygon;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.union
+package org.macrofocus.kts.operation.union
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.PolygonExtracter
-import org.locationtech.jts.index.strtree.STRtree
-import org.locationtech.jts.operation.overlay.snap.SnapIfNeededOverlayOp
-import org.locationtech.jts.operation.overlayng.OverlayNG
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.PolygonExtracter
+import org.macrofocus.kts.index.strtree.STRtree
+import org.macrofocus.kts.operation.overlay.snap.SnapIfNeededOverlayOp
+import org.macrofocus.kts.operation.overlayng.OverlayNG
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

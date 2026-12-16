@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.valid
+package org.macrofocus.kts.operation.valid
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.isInfinite
-import org.locationtech.jts.legacy.Math.isNaN
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.isInfinite
+import org.macrofocus.kts.legacy.Math.isNaN
 import kotlin.jvm.JvmStatic
 
 /**

@@ -1,4 +1,4 @@
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
 import kotlin.time.DurationUnit
 import kotlin.time.TimeSource

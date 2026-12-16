@@ -10,11 +10,11 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.precision;
+package org.macrofocus.kts.precision;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
 import test.jts.GeometryTestCase;
 
 public class CommonBitsOpTest  extends GeometryTestCase

@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding
+package org.macrofocus.kts.noding
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainBuilder.getChains
-import org.locationtech.jts.index.chain.MonotoneChainOverlapAction
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainBuilder.getChains
+import org.macrofocus.kts.index.chain.MonotoneChainOverlapAction
+import org.macrofocus.kts.index.strtree.STRtree
 
 /**
  * Intersects two sets of [SegmentString]s using a index based
@@ -29,7 +29,7 @@ class MCIndexSegmentSetMutualIntersector : SegmentSetMutualIntersector {
     /**
      * The [SpatialIndex] used should be something that supports
      * envelope (range) queries efficiently (such as a
-     * [org.locationtech.jts.index.quadtree.Quadtree]
+     * [org.macrofocus.kts.index.quadtree.Quadtree]
      * or [STRtree].
      */
     private val index = STRtree()

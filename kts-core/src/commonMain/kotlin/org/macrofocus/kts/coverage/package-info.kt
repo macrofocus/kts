@@ -30,4 +30,4 @@
  * generally require the input coverage to be valid to produce correct results.
  * Coverages can be validated using [CoverageValidator].
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage

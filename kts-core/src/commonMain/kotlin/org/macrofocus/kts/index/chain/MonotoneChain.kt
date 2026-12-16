@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.chain
+package org.macrofocus.kts.index.chain
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Envelope.Companion.intersects
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Envelope.Companion.intersects
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
 
 /**
  * Monotone Chains are a way of partitioning the segments of a linestring to

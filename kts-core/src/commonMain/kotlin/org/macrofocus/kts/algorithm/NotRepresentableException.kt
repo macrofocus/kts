@@ -8,7 +8,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
 /**
  * Indicates that a [HCoordinate] has been computed which is
@@ -17,4 +17,8 @@ package org.locationtech.jts.algorithm
  * @version 1.7
  * @see HCoordinate
  */
-class NotRepresentableException : Exception("Projective point not representable on the Cartesian plane.")
+class NotRepresentableException : Exception("Projective point not representable on the Cartesian plane.") {
+    companion object {
+        private const val serialVersionUID = -3035359430649655223L // JTS'
+    }
+}

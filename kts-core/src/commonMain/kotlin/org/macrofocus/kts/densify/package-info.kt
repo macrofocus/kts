@@ -11,5 +11,5 @@
 /**
  * Classes to perform densification on geometries.
  */
-package org.locationtech.jts.densify
+package org.macrofocus.kts.densify
 

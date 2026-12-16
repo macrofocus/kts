@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.*
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.*
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
@@ -57,7 +57,7 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
             this.checkOrdinateFlags = checkOrdinateFlags
         }
 
-        /** @see org.locationtech.jts.geom.CoordinateSequenceFilter.isGeometryChanged
+        /** @see org.macrofocus.kts.geom.CoordinateSequenceFilter.isGeometryChanged
          */
         override fun filter(seq: CoordinateSequence?, i: Int) {
             if (checkOrdinateFlags.contains(Ordinate.Z) && !outputOrdinates.contains(Ordinate.Z)) {
@@ -68,12 +68,12 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
             }
         }
 
-        /** @see org.locationtech.jts.geom.CoordinateSequenceFilter.isGeometryChanged
+        /** @see org.macrofocus.kts.geom.CoordinateSequenceFilter.isGeometryChanged
          */
         override val isGeometryChanged: Boolean
             get() = false
 
-        /** @see org.locationtech.jts.geom.CoordinateSequenceFilter.isDone
+        /** @see org.macrofocus.kts.geom.CoordinateSequenceFilter.isDone
          */
         override val isDone: Boolean
             get() = outputOrdinates == checkOrdinateFlags

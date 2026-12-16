@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Polygon
 
 class CoveragePolygon(private val polygon: Polygon) {
     private val polyEnv: Envelope = polygon.envelopeInternal

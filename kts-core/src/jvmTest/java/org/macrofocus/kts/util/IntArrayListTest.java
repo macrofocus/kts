@@ -1,4 +1,4 @@
-package org.locationtech.jts.util;
+package org.macrofocus.kts.util;
 
 import junit.framework.TestCase;
 

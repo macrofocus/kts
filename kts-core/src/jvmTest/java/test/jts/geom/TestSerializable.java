@@ -13,9 +13,9 @@
 
 package test.jts.geom;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
 
 import java.io.*;
 import java.util.ArrayList;

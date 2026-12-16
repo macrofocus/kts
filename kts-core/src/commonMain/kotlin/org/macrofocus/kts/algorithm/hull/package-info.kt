@@ -14,4 +14,4 @@
  *
  * See also [ConvexHull].
  */
-package org.locationtech.jts.algorithm.hull
+package org.macrofocus.kts.algorithm.hull

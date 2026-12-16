@@ -23,7 +23,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
 expect abstract class Writer protected constructor() {
     open fun write(ch: Int)

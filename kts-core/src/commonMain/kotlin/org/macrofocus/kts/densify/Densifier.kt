@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.densify
+package org.macrofocus.kts.densify
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryTransformer
-import org.locationtech.jts.legacy.Math.ceil
-import org.locationtech.jts.legacy.Math.isNaN
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryTransformer
+import org.macrofocus.kts.legacy.Math.ceil
+import org.macrofocus.kts.legacy.Math.isNaN
 import kotlin.jvm.JvmStatic
 
 /**

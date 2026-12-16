@@ -23,9 +23,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package org.locationtech.jts.legacy.map
+package org.macrofocus.kts.legacy.map
 
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.Transient
 

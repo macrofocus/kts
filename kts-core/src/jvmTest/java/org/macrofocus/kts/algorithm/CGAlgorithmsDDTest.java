@@ -1,4 +1,4 @@
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;

@@ -1,13 +1,13 @@
 package test.jts.perf.algorithm;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.algorithm.NonRobustRayCrossingCounter;
-import org.locationtech.jts.algorithm.Orientation;
-import org.locationtech.jts.algorithm.RayCrossingCounter;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.LineSegment;
-import org.locationtech.jts.geom.Location;
-import org.locationtech.jts.io.WKTWriter;
+import org.macrofocus.kts.algorithm.NonRobustRayCrossingCounter;
+import org.macrofocus.kts.algorithm.Orientation;
+import org.macrofocus.kts.algorithm.RayCrossingCounter;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.LineSegment;
+import org.macrofocus.kts.geom.Location;
+import org.macrofocus.kts.io.WKTWriter;
 import test.jts.GeometryTestCase;
 
 /**
@@ -21,7 +21,7 @@ import test.jts.GeometryTestCase;
  * <p>
  * The stress test reveals that the original {@link RayCrossingCounter}
  * has inconsistencies with the 
- * {@link org.locationtech.jts.algorithm.CGAlgorithmsDD#orientationIndex(Coordinate, Coordinate, Coordinate)}
+ * {@link org.macrofocus.kts.algorithm.CGAlgorithmsDD#orientationIndex(Coordinate, Coordinate, Coordinate)}
  * orientation index computation
  * (which is now the standard in JTS, due to its improved robustness).
  * The {@link RayCrossingCounter} implementation is consistent,

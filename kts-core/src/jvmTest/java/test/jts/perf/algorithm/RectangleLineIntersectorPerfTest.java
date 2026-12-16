@@ -11,11 +11,11 @@
  */
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.LineIntersector;
-import org.locationtech.jts.algorithm.RectangleLineIntersector;
-import org.locationtech.jts.algorithm.RobustLineIntersector;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.algorithm.LineIntersector;
+import org.macrofocus.kts.algorithm.RectangleLineIntersector;
+import org.macrofocus.kts.algorithm.RobustLineIntersector;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.util.Stopwatch;
 
 public class RectangleLineIntersectorPerfTest
 {

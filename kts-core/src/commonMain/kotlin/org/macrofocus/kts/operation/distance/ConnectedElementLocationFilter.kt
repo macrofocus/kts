@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance
+package org.macrofocus.kts.operation.distance
 
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.geom.*
 import kotlin.jvm.JvmStatic
 
 /**
@@ -18,7 +18,7 @@ import kotlin.jvm.JvmStatic
  * from each connected element in a Geometry
  * (e.g. a polygon, linestring or point)
  * and returns them in a list. The elements of the list are
- * [org.locationtech.jts.operation.distance.GeometryLocation]s.
+ * [org.macrofocus.kts.operation.distance.GeometryLocation]s.
  * Empty geometries do not provide a location item.
  *
  * @version 1.7
@@ -44,7 +44,7 @@ class ConnectedElementLocationFilter internal constructor(locations: MutableList
          * Returns a list containing a point from each Polygon, LineString, and Point
          * found inside the specified geometry. Thus, if the specified geometry is
          * not a GeometryCollection, an empty list will be returned. The elements of the list
-         * are [org.locationtech.jts.operation.distance.GeometryLocation]s.
+         * are [org.macrofocus.kts.operation.distance.GeometryLocation]s.
          */
         @JvmStatic
         fun getLocations(geom: Geometry): MutableList<GeometryLocation> {

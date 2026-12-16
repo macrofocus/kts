@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape.fractal
+package org.macrofocus.kts.shape.fractal
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.log
-import org.locationtech.jts.legacy.Math.pow
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.log
+import org.macrofocus.kts.legacy.Math.pow
 import kotlin.jvm.JvmStatic
 
 /**

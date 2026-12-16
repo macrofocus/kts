@@ -11,5 +11,5 @@
 /**
  * Classes to perform efficient unioning of collections of geometries.
  */
-package org.locationtech.jts.operation.union
+package org.macrofocus.kts.operation.union
 

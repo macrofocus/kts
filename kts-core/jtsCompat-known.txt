@@ -672,8 +672,6 @@ api MISSING-METHOD org.locationtech.jts.operation.relate.EdgeEndBundle#print(jav
 api MISSING-METHOD org.locationtech.jts.planargraph.DirectedEdge#print(java.io.PrintStream)
 # RETURN: another return type than JTS
 api RETURN org.locationtech.jts.geomgraph.EdgeList#iterator() java.util.Iterator java.util.ListIterator
-api RETURN org.locationtech.jts.geomgraph.PlanarGraph#getNodes() java.util.Collection org.locationtech.jts.geomgraph.NodeMap
-api RETURN org.locationtech.jts.operation.polygonize.Polygonizer#getCutEdges() java.util.Collection java.util.List
 # SERIAL-FIELDS: other serializable fields than JTS: Java serialization of JTS cannot be read
 api SERIAL-FIELDS org.locationtech.jts.geom.Envelope maxx:D maxy:D minx:D miny:D maxX:D maxY:D minX:D minY:D
 api SERIAL-FIELDS org.locationtech.jts.geom.GeometryFactory SRID:I coordinateSequenceFactory:Lorg/locationtech/jts/geom/CoordinateSequenceFactory; precisionModel:Lorg/locationtech/jts/geom/PrecisionModel; sRID:I coordinateSequenceFactory:Lorg/locationtech/jts/geom/CoordinateSequenceFactory; precisionModel:Lorg/locationtech/jts/geom/PrecisionModel;
@@ -685,21 +683,8 @@ api SERIAL-FIELDS org.locationtech.jts.geom.impl.PackedCoordinateSequence$Double
 api SERIAL-FIELDS org.locationtech.jts.geom.impl.PackedCoordinateSequence$Float coords:[F rawCoordinates:[F
 api SERIAL-FIELDS org.locationtech.jts.index.quadtree.Node centrex:D centrey:D level:I env:Lorg/locationtech/jts/geom/Envelope; centrex:D centrey:D level:I envelope:Lorg/locationtech/jts/geom/Envelope;
 api SERIAL-FIELDS org.locationtech.jts.triangulate.quadedge.LocateFailureException seg:Lorg/locationtech/jts/geom/LineSegment; segment:Lorg/locationtech/jts/geom/LineSegment;
-# SERIAL-UID: another serialVersionUID than JTS: Java serialization of JTS cannot be read
-api SERIAL-UID org.locationtech.jts.algorithm.NotRepresentableException -3035359430649655223 -6380106588008526164
+# SERIAL-UID: not serializable in KTS
 api SERIAL-UID org.locationtech.jts.geom.CoordinateList not serializable
-api SERIAL-UID org.locationtech.jts.geom.TopologyException -1713043097266896885 -2001798582272537678
-api SERIAL-UID org.locationtech.jts.geom.util.NoninvertibleTransformationException -1062777389825033804 4699488577253711200
-api SERIAL-UID org.locationtech.jts.index.quadtree.Node 208780146572305064 4157615302855676972
-api SERIAL-UID org.locationtech.jts.index.quadtree.NodeBase -4509947280588716294 8444528791818015545
-api SERIAL-UID org.locationtech.jts.index.quadtree.Root 5513109745521412781 2909602493950269528
-api SERIAL-UID org.locationtech.jts.index.strtree.BoundablePairDistanceComparator -3302444772326364628 900790043847121598
-api SERIAL-UID org.locationtech.jts.index.strtree.ItemBoundable -5476789078882979168 6546429034022819794
-api SERIAL-UID org.locationtech.jts.index.strtree.SIRtree -3268952855953298635 -2411255884172931832
-api SERIAL-UID org.locationtech.jts.io.ParseException 2624824569831071915 8842085219322689429
-api SERIAL-UID org.locationtech.jts.math.DD 1322926689605505634 -775134304993855303
-api SERIAL-UID org.locationtech.jts.triangulate.quadedge.LocateFailureException 5015341118593346104 4970287686995027767
-api SERIAL-UID org.locationtech.jts.util.AssertionFailedException -7262170216923942490 6907064971083608900
 # SUPER: a supertype of JTS (Cloneable, ArrayList) is missing
 api SUPER org.locationtech.jts.geom.Coordinate java.lang.Cloneable
 api SUPER org.locationtech.jts.geom.CoordinateList java.util.ArrayList
@@ -775,7 +760,6 @@ api VISIBILITY org.locationtech.jts.operation.overlayng.OverlayNGRobust#<init>()
 api VISIBILITY org.locationtech.jts.operation.overlayng.PrecisionUtil#<init>()
 api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#cutEdges
 api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#dangles
-api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#getCutEdges()
 api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#getDangles()
 api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#angle
 api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#edgeDirection

@@ -8,8 +8,8 @@ import jpype.imports
 
 jpype.startJVM(classpath=os.environ["KTS_CLASSPATH"].split(os.pathsep))
 
-from org.locationtech.jts.geom import Coordinate, GeometryFactory  # noqa: E402
-from org.locationtech.jts.io import WKTReader  # noqa: E402
+from org.macrofocus.kts.geom import Coordinate, GeometryFactory  # noqa: E402
+from org.macrofocus.kts.io import WKTReader  # noqa: E402
 
 factory = GeometryFactory()
 reader = WKTReader(factory)

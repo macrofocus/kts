@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.algorithm.Orientation.isCCW
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.reverse
-import org.locationtech.jts.index.VertexSequencePackedRtree
-import org.locationtech.jts.legacy.queue.PriorityQueue
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.algorithm.Orientation.isCCW
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.reverse
+import org.macrofocus.kts.index.VertexSequencePackedRtree
+import org.macrofocus.kts.legacy.queue.PriorityQueue
 
 /**
  * Computes the outer or inner hull of a ring.

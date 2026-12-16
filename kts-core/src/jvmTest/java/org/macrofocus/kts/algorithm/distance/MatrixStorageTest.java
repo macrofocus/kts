@@ -10,14 +10,14 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.algorithm.distance;
+package org.macrofocus.kts.algorithm.distance;
 
 import junit.framework.TestCase;
 import org.junit.Test;
-import org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance.CsrMatrix;
-import org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance.HashMapMatrix;
-import org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance.MatrixStorage;
-import org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance.RectMatrix;
+import org.macrofocus.kts.algorithm.distance.DiscreteFrechetDistance.CsrMatrix;
+import org.macrofocus.kts.algorithm.distance.DiscreteFrechetDistance.HashMapMatrix;
+import org.macrofocus.kts.algorithm.distance.DiscreteFrechetDistance.MatrixStorage;
+import org.macrofocus.kts.algorithm.distance.DiscreteFrechetDistance.RectMatrix;
 
 public class MatrixStorageTest extends TestCase {
 

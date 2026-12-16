@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.hull;
+package org.macrofocus.kts.algorithm.hull;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 public class ConcaveHullTest extends GeometryTestCase {

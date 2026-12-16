@@ -8,17 +8,17 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.TopologyException
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.noding.snap.SnappingNoder
-import org.locationtech.jts.operation.union.UnaryUnionOp
-import org.locationtech.jts.operation.union.UnionStrategy
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.TopologyException
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.noding.snap.SnappingNoder
+import org.macrofocus.kts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.operation.union.UnionStrategy
 import kotlin.jvm.JvmStatic
 
 /**
@@ -33,7 +33,7 @@ import kotlin.jvm.JvmStatic
  *  1. First snapping each geometry to itself,
  * and then overlaying them using a `SnappingNoder`.
  *  1. The above two strategies are repeated with increasing snap tolerance, up to a limit.
- *  1. Finally a [org.locationtech.jts.noding.snapround.SnapRoundingNoder] is used with a automatically-determined scale factor
+ *  1. Finally a [org.macrofocus.kts.noding.snapround.SnapRoundingNoder] is used with a automatically-determined scale factor
  * intended to preserve input precision while still preventing robustness problems.
  *
  * If all of the above attempts fail to compute a valid overlay,

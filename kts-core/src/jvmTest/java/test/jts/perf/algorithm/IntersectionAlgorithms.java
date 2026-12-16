@@ -11,10 +11,10 @@
  */
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.CGAlgorithmsDD;
-import org.locationtech.jts.algorithm.Distance;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.precision.CommonBits;
+import org.macrofocus.kts.algorithm.CGAlgorithmsDD;
+import org.macrofocus.kts.algorithm.Distance;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.precision.CommonBits;
 
 /**
  * Alternate implementations of line intersection algorithms.

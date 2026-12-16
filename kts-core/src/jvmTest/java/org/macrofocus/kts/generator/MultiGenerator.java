@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.generator;
+package org.macrofocus.kts.generator;
 
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 
 import java.util.ArrayList;
 
@@ -52,7 +52,7 @@ public class MultiGenerator extends GeometryGenerator {
 	 * Creates a geometry collection representing the set of child geometries created.
 	 * 
 	 * @see #setNumberGeometries(int)
-	 * @see org.locationtech.jts.generator.GeometryGenerator#create()
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#create()
 	 * 
 	 * @see #BOX
 	 * @see #VERT
@@ -142,7 +142,7 @@ public class MultiGenerator extends GeometryGenerator {
 	}
 
 	/**
-	 * @see org.locationtech.jts.generator.GeometryGenerator#setBoundingBox(org.locationtech.jts.geom.Envelope)
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#setBoundingBox(org.macrofocus.kts.geom.Envelope)
 	 */
 	public void setBoundingBox(Envelope boundingBox) {
 		super.setBoundingBox(boundingBox);
@@ -151,7 +151,7 @@ public class MultiGenerator extends GeometryGenerator {
 	}
 
 	/**
-	 * @see org.locationtech.jts.generator.GeometryGenerator#setDimensions(int)
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#setDimensions(int)
 	 */
 	public void setDimensions(int dimensions) {
 		super.setDimensions(dimensions);
@@ -160,7 +160,7 @@ public class MultiGenerator extends GeometryGenerator {
 	}
 
 	/**
-	 * @see org.locationtech.jts.generator.GeometryGenerator#setGeometryFactory(org.locationtech.jts.geom.GeometryFactory)
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#setGeometryFactory(org.macrofocus.kts.geom.GeometryFactory)
 	 */
 	public void setGeometryFactory(GeometryFactory geometryFactory) {
 		super.setGeometryFactory(geometryFactory);

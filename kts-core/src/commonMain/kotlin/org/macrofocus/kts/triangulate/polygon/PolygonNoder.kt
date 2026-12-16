@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.noding.MCIndexNoder
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.noding.MCIndexNoder
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 import kotlin.jvm.JvmStatic
 
 /**

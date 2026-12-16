@@ -1,9 +1,9 @@
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.kts.assertEquals
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.ktstest.assertEquals
 import kotlin.test.Test
 
 /**

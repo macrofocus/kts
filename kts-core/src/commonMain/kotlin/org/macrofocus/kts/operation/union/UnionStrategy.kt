@@ -10,9 +10,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.union
+package org.macrofocus.kts.operation.union
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 
 /**
  * A strategy class that adapts UnaryUnion to different
@@ -23,7 +23,7 @@ import org.locationtech.jts.geom.Geometry
 interface UnionStrategy {
     /**
      * Computes the union of two geometries.
-     * This method may throw a [org.locationtech.jts.geom.TopologyException]
+     * This method may throw a [org.macrofocus.kts.geom.TopologyException]
      * if one is encountered.
      *
      * @param g0 a geometry

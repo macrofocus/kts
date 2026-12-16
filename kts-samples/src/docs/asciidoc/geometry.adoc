@@ -9,7 +9,7 @@
 === Types
 
 KTS has the geometry types of the Simple Features specification, all subclasses of `Geometry`
-(`org.locationtech.jts.geom`):
+(`org.macrofocus.kts.geom`):
 
 [cols="1,1,3"]
 |===
@@ -74,7 +74,7 @@ include::{kotlin}/GeometryModelSample.kt[tag=precision,indent=0]
 ----
 
 Overlay operations can compute their result in a fixed precision model, which makes them robust by snap-rounding
-(<<overlay>>), and `GeometryPrecisionReducer` (`org.locationtech.jts.precision`) rounds a whole geometry while keeping
+(<<overlay>>), and `GeometryPrecisionReducer` (`org.macrofocus.kts.precision`) rounds a whole geometry while keeping
 it valid.
 
 [[envelopes]]
@@ -145,6 +145,6 @@ include::{kotlin}/ReadingWritingSample.kt[tag=geojson,indent=0]
 [[other-formats]]
 === Other formats
 
-On the JVM, KTS also reads and writes GML 2 (`org.locationtech.jts.io.gml2`) and KML (`org.locationtech.jts.io.kml`),
+On the JVM, KTS also reads and writes GML 2 (`org.macrofocus.kts.io.gml2`) and KML (`org.macrofocus.kts.io.kml`),
 as `jts-core` does. Formats of files (Shapefile, GeoPackage, GeoParquet, FlatGeobuf) are the business of libraries such
 as GeoTools, which run on KTS on the JVM (<<jvm>>).

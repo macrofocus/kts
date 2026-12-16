@@ -8,15 +8,15 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.impl.CoordinateArraySequence
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.planargraph.DirectedEdge
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.impl.CoordinateArraySequence
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.planargraph.DirectedEdge
+import org.macrofocus.kts.util.Assert
 
 /**
  * Represents a ring of [PolygonizeDirectedEdge]s which form

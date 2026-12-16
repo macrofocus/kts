@@ -1,12 +1,12 @@
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.impl.PackedCoordinateSequence
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequence
 import kotlin.math.PI
 import kotlin.test.Test
 import kotlin.test.assertEquals

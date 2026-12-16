@@ -19,10 +19,11 @@ of JTS. The build of KTS runs the Java test suite of JTS against it on the JVM, 
 KTS is developed by Macrofocus GmbH. It is not a project of the Eclipse Foundation or of LocationTech; JTS is a
 trademark of the Eclipse Foundation.
 
-KTS keeps JTS' packages (`org.locationtech.jts.*`), class names and method signatures:
+KTS keeps JTS' subpackages, class names and method signatures, in its own package: `org.locationtech.jts.geom.Geometry`
+is `org.macrofocus.kts.geom.Geometry`.
 
-* On the **JVM**, KTS is binary compatible with `jts-core`: a library compiled against JTS (GeoTools, Kotlin
-  DataFrame's geo module, your own) runs on KTS without being recompiled. See <<jvm>>.
+* On the **JVM**, a library compiled against JTS (GeoTools, Kotlin DataFrame's geo module, your own) runs on KTS without
+  being recompiled, once `kts-remap` has moved its bytecode to the packages of KTS. See <<jvm>>.
 * On the **other platforms**, the very same API is available to Kotlin code: JavaScript and WebAssembly in the browser
   and in Node.js, and native executables and libraries for macOS, Linux and Windows (iOS from source).
 * Knowledge of JTS carries over: its documentation, its answers on Stack Overflow and its JavaDoc apply to KTS.
@@ -140,22 +141,27 @@ Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts
 
 === Replacing JTS in an existing build
 
-A project, or one of its libraries, that depends on `org.locationtech.jts:jts-core` gets KTS in its place by a
-dependency substitution, so that only one of the two is on the classpath:
+Your own code changes its imports from `org.locationtech.jts` to `org.macrofocus.kts`. A library that depends on
+`org.locationtech.jts:jts-core` gets KTS in its place with the Gradle plugin `org.macrofocus.kts-remap`: it resolves
+`jts-core` to KTS, and rewrites the jars compiled against JTS when Gradle resolves them, so that only KTS is on the
+classpath:
 
 [source,kotlin,subs="attributes+"]
 ----
-configurations.all {
-    resolutionStrategy.dependencySubstitution {
-        substitute(module("org.locationtech.jts:jts-core"))
-            .using(module("org.macrofocus:kts-core-jvm:{kts-version}"))
-            .because("KTS is binary compatible with JTS {jts-version}")
-    }
+plugins {
+    id("org.macrofocus.kts-remap") version "{kts-version}"
+}
+ktsRemap {
+    remapJvmClasspaths()                                         // the compile and runtime classpaths of the JVM
+    substituteJts("org.macrofocus:kts-core-jvm:{kts-version}")   // jts-core and jts-io-common resolve to KTS
 }
 ----
 
-With Maven, exclude `jts-core` from the dependency that brings it, and add `kts-core-jvm`. See <<jvm>> for what binary
-compatibility covers.
+`checkNoJts`, part of `check`, then fails if a runtime classpath still holds or names JTS, for instance a library that
+bundles its own copy of it. A class that names JTS on purpose in its strings (to read or write the class names of
+serialized data) carries an annotation named `KeepJtsNames`, declared in any package: its strings are kept, and
+`checkNoJts` accepts them. Without Gradle, `java -jar kts-remap-{kts-version}-cli.jar library.jar library-kts.jar` rewrites a
+jar. See <<jvm>> for what compatibility covers.
 
 === From source
 
@@ -165,7 +171,7 @@ git clone https://github.com/macrofocus/kts.git
 cd kts
 ./gradlew publishToMavenLocal          # ~/.m2/repository/org/macrofocus/kts-core/
 ./gradlew :kts-core:jvmTest            # the JTS test suite, on the JVM
-./gradlew :kts-core:jtsCompat          # binary compatibility with the jts-core jar
+./gradlew :kts-core:jtsCompat          # JTS's own tests and API, against kts-core
 ----
 
 `-PktsTargetiOS=true` adds the iOS targets, `-PktsTargetAndroid=true` an Android target.

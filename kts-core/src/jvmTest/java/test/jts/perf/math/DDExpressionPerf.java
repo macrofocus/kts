@@ -12,8 +12,8 @@
 
 package test.jts.perf.math;
 
-import org.locationtech.jts.math.DD;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.math.DD;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.math.BigDecimal;
 

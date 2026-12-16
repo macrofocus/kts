@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.TopologyException
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.TopologyException
 import kotlin.jvm.JvmStatic
 
 /**
@@ -22,9 +22,9 @@ import kotlin.jvm.JvmStatic
  * by rounding it to a given precision model.
  *
  * This class handles only polygonal and linear inputs.
- * For full functionality see [org.locationtech.jts.precision.GeometryPrecisionReducer].
+ * For full functionality see [org.macrofocus.kts.precision.GeometryPrecisionReducer].
  *
- * @see org.locationtech.jts.precision.GeometryPrecisionReducer
+ * @see org.macrofocus.kts.precision.GeometryPrecisionReducer
  *
  * @author Martin Davis
  */

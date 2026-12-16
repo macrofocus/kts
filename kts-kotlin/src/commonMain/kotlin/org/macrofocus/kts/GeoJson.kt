@@ -14,17 +14,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOn
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.MultiLineString
-import org.locationtech.jts.geom.MultiPoint
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.MultiLineString
+import org.macrofocus.kts.geom.MultiPoint
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
 
 /**
  * A GeoJSON feature: a geometry (null for none) with properties. Property values are String, Long (integers), Double,

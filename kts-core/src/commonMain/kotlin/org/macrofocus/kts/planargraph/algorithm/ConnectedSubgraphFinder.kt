@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.planargraph.algorithm
+package org.macrofocus.kts.planargraph.algorithm
 
-import org.locationtech.jts.legacy.Stack
-import org.locationtech.jts.legacy.empty
-import org.locationtech.jts.legacy.pop
-import org.locationtech.jts.legacy.push
-import org.locationtech.jts.planargraph.*
+import org.macrofocus.kts.legacy.Stack
+import org.macrofocus.kts.legacy.empty
+import org.macrofocus.kts.legacy.pop
+import org.macrofocus.kts.legacy.push
+import org.macrofocus.kts.planargraph.*
 
 /**
  * Finds all connected [Subgraph]s of a [PlanarGraph].

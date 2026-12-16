@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import kotlin.jvm.JvmStatic
 
 /**
@@ -35,6 +35,6 @@ object CoverageUnion {
 
         val geomFact = coverage[0].factory
         val geoms = geomFact.createGeometryCollection(coverage)
-        return org.locationtech.jts.operation.overlayng.CoverageUnion.union(geoms)
+        return org.macrofocus.kts.operation.overlayng.CoverageUnion.union(geoms)
     }
 }

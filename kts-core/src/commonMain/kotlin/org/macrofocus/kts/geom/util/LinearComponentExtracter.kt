@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryComponentFilter
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryComponentFilter
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
 import kotlin.jvm.JvmStatic
 
 /**

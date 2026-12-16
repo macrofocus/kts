@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding
+package org.macrofocus.kts.noding
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.legacy.map.TreeMap
-import org.locationtech.jts.util.Assert.isTrue
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.legacy.map.TreeMap
+import org.macrofocus.kts.util.Assert.isTrue
 
 /**
  * A list of the [SegmentNode]s present along a noded [SegmentString].

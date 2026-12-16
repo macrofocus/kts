@@ -10,12 +10,12 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.edgegraph;
+package org.macrofocus.kts.edgegraph;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.io.ParseException;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.io.ParseException;
 import test.jts.util.IOUtil;
 
 import java.util.Collection;

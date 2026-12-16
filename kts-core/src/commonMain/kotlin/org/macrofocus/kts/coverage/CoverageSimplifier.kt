@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import kotlin.jvm.JvmStatic
 
 /**

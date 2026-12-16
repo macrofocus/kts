@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
+import org.macrofocus.kts.util.Assert
 
 /**
  * A contiguous portion of 1D-space. Used internally by SIRtree.

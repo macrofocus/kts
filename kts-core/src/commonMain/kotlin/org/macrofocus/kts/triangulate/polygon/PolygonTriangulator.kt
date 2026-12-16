@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.util.PolygonExtracter
-import org.locationtech.jts.triangulate.tri.Tri
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.util.PolygonExtracter
+import org.macrofocus.kts.triangulate.tri.Tri
 import kotlin.jvm.JvmStatic
 
 /**

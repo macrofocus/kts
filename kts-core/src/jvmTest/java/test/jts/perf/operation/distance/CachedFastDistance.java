@@ -12,8 +12,8 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.operation.distance.IndexedFacetDistance;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.operation.distance.IndexedFacetDistance;
 
 public class CachedFastDistance 
 {

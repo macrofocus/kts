@@ -11,9 +11,9 @@
  */
 package test.jts.perf.index;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.index.strtree.STRtree;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.index.strtree.STRtree;
+import org.macrofocus.kts.util.Stopwatch;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

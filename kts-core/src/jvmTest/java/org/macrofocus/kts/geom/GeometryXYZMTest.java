@@ -1,7 +1,7 @@
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
 import test.jts.GeometryTestCase;
 
 /**

@@ -1,14 +1,14 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.algorithm.MinimumAreaRectangle
-import org.locationtech.jts.algorithm.MinimumBoundingCircle
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.construct.LargestEmptyCircle
-import org.locationtech.jts.algorithm.construct.MaximumInscribedCircle
-import org.locationtech.jts.algorithm.hull.ConcaveHull
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.distance.DistanceOp
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.algorithm.MinimumAreaRectangle
+import org.macrofocus.kts.algorithm.MinimumBoundingCircle
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.construct.LargestEmptyCircle
+import org.macrofocus.kts.algorithm.construct.MaximumInscribedCircle
+import org.macrofocus.kts.algorithm.hull.ConcaveHull
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.distance.DistanceOp
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals

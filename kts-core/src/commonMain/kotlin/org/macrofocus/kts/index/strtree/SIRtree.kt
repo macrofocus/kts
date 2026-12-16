@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
 import kotlin.jvm.JvmOverloads
 
 /**
@@ -86,5 +86,9 @@ class SIRtree
      */
     fun query(x1: Double, x2: Double): MutableList<Any?> {
         return super.query(Interval(min(x1, x2), max(x1, x2)))
+    }
+
+    companion object {
+        private const val serialVersionUID = -3268952855953298635L // JTS'
     }
 }

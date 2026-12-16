@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
-import org.locationtech.jts.legacy.Math.isInfinite
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Synchronized
-import org.locationtech.jts.legacy.format.DecimalFormat
-import org.locationtech.jts.legacy.format.DecimalFormatSymbols
+import org.macrofocus.kts.legacy.Math.isInfinite
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Synchronized
+import org.macrofocus.kts.legacy.format.DecimalFormat
+import org.macrofocus.kts.legacy.format.DecimalFormatSymbols
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 

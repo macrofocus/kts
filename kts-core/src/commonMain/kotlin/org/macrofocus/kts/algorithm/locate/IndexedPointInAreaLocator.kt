@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.locate
+package org.macrofocus.kts.algorithm.locate
 
-import org.locationtech.jts.algorithm.RayCrossingCounter
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.index.ArrayListVisitor
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.intervalrtree.SortedPackedIntervalRTree
+import org.macrofocus.kts.algorithm.RayCrossingCounter
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.index.ArrayListVisitor
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.intervalrtree.SortedPackedIntervalRTree
 import kotlin.concurrent.Volatile
-import org.locationtech.jts.legacy.Synchronized
+import org.macrofocus.kts.legacy.Synchronized
 import kotlin.math.max
 import kotlin.math.min
 

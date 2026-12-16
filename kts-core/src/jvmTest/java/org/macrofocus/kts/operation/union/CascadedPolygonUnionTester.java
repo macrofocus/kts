@@ -10,15 +10,15 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.operation.union;
+package org.macrofocus.kts.operation.union;
 
-import org.locationtech.jts.algorithm.match.AreaSimilarityMeasure;
-import org.locationtech.jts.algorithm.match.HausdorffSimilarityMeasure;
-import org.locationtech.jts.algorithm.match.SimilarityMeasureCombiner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.algorithm.match.AreaSimilarityMeasure;
+import org.macrofocus.kts.algorithm.match.HausdorffSimilarityMeasure;
+import org.macrofocus.kts.algorithm.match.SimilarityMeasureCombiner;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.io.WKTReader;
 
 import java.util.Collection;
 import java.util.Iterator;

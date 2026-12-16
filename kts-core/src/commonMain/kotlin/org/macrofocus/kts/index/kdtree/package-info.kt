@@ -11,4 +11,4 @@
 /**
  * Contains classes which implement a k-D tree index over 2-D point data.
  */
-package org.locationtech.jts.index.kdtree
+package org.macrofocus.kts.index.kdtree

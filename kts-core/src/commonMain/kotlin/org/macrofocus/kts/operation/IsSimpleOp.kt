@@ -8,18 +8,18 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation
+package org.macrofocus.kts.operation
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.geomgraph.Edge
-import org.locationtech.jts.geomgraph.EdgeIntersection
-import org.locationtech.jts.geomgraph.GeometryGraph
-import org.locationtech.jts.legacy.TreeSet
-import org.locationtech.jts.legacy.map.TreeMap
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.geomgraph.Edge
+import org.macrofocus.kts.geomgraph.EdgeIntersection
+import org.macrofocus.kts.geomgraph.GeometryGraph
+import org.macrofocus.kts.legacy.TreeSet
+import org.macrofocus.kts.legacy.map.TreeMap
 
 /**
  * Tests whether a `Geometry` is simple.
@@ -63,7 +63,7 @@ import org.locationtech.jts.legacy.map.TreeMap
  * @version 1.7
  *
  */
-@Deprecated("Replaced by org.locationtech.jts.operation.valid.IsSimpleOp")
+@Deprecated("Replaced by org.macrofocus.kts.operation.valid.IsSimpleOp")
 class IsSimpleOp {
     private var inputGeom: Geometry? = null
     private var isClosedEndpointsInInterior = true

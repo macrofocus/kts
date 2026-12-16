@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.util.Assert.isTrue
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.util.Assert.isTrue
 import kotlin.jvm.JvmStatic
 
 /**
@@ -199,7 +199,7 @@ class InteriorPointArea(g: Geometry) {
             // TODO: is there a better way to verify the crossings are correct?
             isTrue(0 == crossings.size % 2, "Interior Point robustness failure: odd number of scanline crossings")
             crossings.sortWith { d1: Double, d2: Double ->
-                org.locationtech.jts.legacy.Math.compare(
+                org.macrofocus.kts.legacy.Math.compare(
                     d1, d2
                 )
             }

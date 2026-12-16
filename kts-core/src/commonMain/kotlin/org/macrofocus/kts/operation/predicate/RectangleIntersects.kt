@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.predicate
+package org.macrofocus.kts.operation.predicate
 
-import org.locationtech.jts.algorithm.RectangleLineIntersector
-import org.locationtech.jts.algorithm.locate.SimplePointInAreaLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor
+import org.macrofocus.kts.algorithm.RectangleLineIntersector
+import org.macrofocus.kts.algorithm.locate.SimplePointInAreaLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.geom.util.ShortCircuitedGeometryVisitor
 import kotlin.jvm.JvmStatic
 
 /**

@@ -10,10 +10,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.quadedge
+package org.macrofocus.kts.triangulate.quadedge
 
-import org.locationtech.jts.algorithm.PointLocation.isInRing
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.algorithm.PointLocation.isInRing
+import org.macrofocus.kts.geom.*
 import kotlin.jvm.JvmStatic
 
 /**

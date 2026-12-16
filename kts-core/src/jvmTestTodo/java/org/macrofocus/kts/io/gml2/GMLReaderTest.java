@@ -1,12 +1,12 @@
-package org.locationtech.jts.io.gml2;
+package org.macrofocus.kts.io.gml2;
 
 import java.io.IOException;
 
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
 import org.xml.sax.SAXException;
 
 import junit.textui.TestRunner;

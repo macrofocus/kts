@@ -10,10 +10,10 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.geom.util;
+package org.macrofocus.kts.geom.util;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 
 /**

@@ -8,7 +8,7 @@ Macrofocus GmbH
 :unnumbered:
 :experimental:
 :source-highlighter: rouge
-:kts-version: 0.23.0
+:kts-version: 1.0.0
 :jts-version: 1.20.0
 :repository: https://maven.macrofocus.com/releases
 // The samples the guide includes: kts-samples and kts-samples-jvm of the kts repository (the website gives its own)
@@ -20,8 +20,9 @@ endif::[]
 
 KTS is a port of the JTS Topology Suite to Kotlin Multiplatform. JTS is the geometry library behind GeoTools,
 GeoServer and many other spatial applications. With KTS the same code runs on the JVM, in the browser (JavaScript and
-WebAssembly) and natively (macOS, Linux and Windows, and iOS from source). On the JVM it is a drop-in replacement for `jts-core`: it keeps
-its packages, classes and signatures, so that libraries compiled against JTS run on it unchanged.
+WebAssembly) and natively (macOS, Linux and Windows, and iOS from source). It keeps the subpackages, classes and signatures of JTS in
+`org.macrofocus.kts`: Java code written for JTS needs only its imports changed, and on the JVM libraries compiled
+against JTS run on it once `kts-remap` has moved their bytecode to KTS.
 
 This guide starts with installing KTS and a first program, then describes the geometry model, the operations of the
 core library, the Kotlin extensions of `kts-kotlin`, and how KTS is used from each platform and language. Every

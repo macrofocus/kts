@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.jvm.JvmStatic
 
 /**

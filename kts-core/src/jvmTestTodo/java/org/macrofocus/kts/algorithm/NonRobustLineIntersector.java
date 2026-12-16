@@ -9,8 +9,8 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm;
-import org.locationtech.jts.geom.Coordinate;
+package org.macrofocus.kts.algorithm;
+import org.macrofocus.kts.geom.Coordinate;
 
 /**
  *@version 1.7

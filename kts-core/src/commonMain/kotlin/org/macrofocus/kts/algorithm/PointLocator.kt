@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.algorithm.PointLocation.isOnLine
-import org.locationtech.jts.algorithm.PointLocation.locateInRing
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.algorithm.PointLocation.isOnLine
+import org.macrofocus.kts.algorithm.PointLocation.locateInRing
+import org.macrofocus.kts.geom.*
 
 /**
  * Computes the topological ([Location])

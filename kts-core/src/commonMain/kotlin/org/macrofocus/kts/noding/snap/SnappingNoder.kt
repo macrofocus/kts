@@ -8,15 +8,15 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snap
+package org.macrofocus.kts.noding.snap
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.math.MathUtil
-import org.locationtech.jts.noding.MCIndexNoder
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.Noder
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.math.MathUtil
+import org.macrofocus.kts.noding.MCIndexNoder
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.Noder
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Nodes a set of segment strings
@@ -38,7 +38,7 @@ import org.locationtech.jts.noding.SegmentString
  * given a small enough snap tolerance.
  *
  * The correctness of the output is not verified by this noder.
- * If required this can be done by [org.locationtech.jts.noding.ValidatingNoder].
+ * If required this can be done by [org.macrofocus.kts.noding.ValidatingNoder].
  *
  * @version 1.17
  */

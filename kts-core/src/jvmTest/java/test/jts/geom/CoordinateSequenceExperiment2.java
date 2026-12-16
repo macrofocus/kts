@@ -11,9 +11,9 @@
  */
 package test.jts.geom;
 
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.PrecisionModel;
 
 import java.io.IOException;
 

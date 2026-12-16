@@ -19,14 +19,14 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.TopologyException;
-import org.locationtech.jts.geom.util.PolygonExtracter;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKBHexFileReader;
-import org.locationtech.jts.io.WKBReader;
-import org.locationtech.jts.operation.overlayng.OverlayNG;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.TopologyException;
+import org.macrofocus.kts.geom.util.PolygonExtracter;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKBHexFileReader;
+import org.macrofocus.kts.io.WKBReader;
+import org.macrofocus.kts.operation.overlayng.OverlayNG;
 
 /**
  * A utility that reads a WKB file of geometries, 

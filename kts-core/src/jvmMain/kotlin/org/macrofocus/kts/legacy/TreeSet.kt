@@ -1,4 +1,4 @@
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 actual class TreeSet<E : Comparable<E>> actual constructor(
     val comparator: Comparator<E>,

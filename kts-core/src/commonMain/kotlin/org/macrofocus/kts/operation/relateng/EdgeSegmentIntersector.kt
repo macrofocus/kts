@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Tests segments of [RelateSegmentString]s

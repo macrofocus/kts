@@ -11,11 +11,11 @@
  */
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.CGAlgorithmsDD;
-import org.locationtech.jts.algorithm.Distance;
-import org.locationtech.jts.algorithm.Intersection;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.io.WKTWriter;
+import org.macrofocus.kts.algorithm.CGAlgorithmsDD;
+import org.macrofocus.kts.algorithm.Distance;
+import org.macrofocus.kts.algorithm.Intersection;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.io.WKTWriter;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,8 +32,8 @@ import java.util.Random;
  * <ul>
  * <li>DP - a basic double-precision (DP) implementation, with no attempt at reducing the effects of numerical round-off
  * <li>DP-Cond - a DP implementation in which the inputs are conditioned by translating them to around the origin
- * <li>DP-CB - a DP implementation using the {@link org.locationtech.jts.precision.CommonBitsRemover} functionality
- * <li>DD - an implementation using extended-precision {@link org.locationtech.jts.math.DD} arithmetic
+ * <li>DP-CB - a DP implementation using the {@link org.macrofocus.kts.precision.CommonBitsRemover} functionality
+ * <li>DD - an implementation using extended-precision {@link org.macrofocus.kts.math.DD} arithmetic
  * </ul>
  * <h2>Results</h2>
  * <ul>

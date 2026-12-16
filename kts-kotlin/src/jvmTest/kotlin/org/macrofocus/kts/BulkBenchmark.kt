@@ -3,10 +3,10 @@ package org.macrofocus.kts
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.prep.PreparedGeometry
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.prep.PreparedGeometry
+import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.random.Random
 import kotlin.test.Test
 

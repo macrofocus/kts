@@ -10,11 +10,11 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.operation.relateng;
+package org.macrofocus.kts.operation.relateng;
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.IntersectionMatrix;
+import org.macrofocus.kts.algorithm.BoundaryNodeRule;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.IntersectionMatrix;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

@@ -1,4 +1,4 @@
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
 /** Current UNIX time in millis */
 expect val systemTimeMillis: Long

@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geomgraph.DirectedEdgeStar
-import org.locationtech.jts.geomgraph.Node
-import org.locationtech.jts.geomgraph.NodeFactory
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geomgraph.DirectedEdgeStar
+import org.macrofocus.kts.geomgraph.Node
+import org.macrofocus.kts.geomgraph.NodeFactory
 
 /**
  * @version 1.7

@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.match;
+package org.macrofocus.kts.algorithm.match;
 
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 public class HausdorffSimilarityMeasureTest extends GeometryTestCase {

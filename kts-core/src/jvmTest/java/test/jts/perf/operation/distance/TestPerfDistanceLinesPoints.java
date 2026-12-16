@@ -12,13 +12,13 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.densify.Densifier;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.io.WKTFileReader;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.operation.distance.DistanceOp;
-import org.locationtech.jts.operation.distance.IndexedFacetDistance;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.densify.Densifier;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.io.WKTFileReader;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.operation.distance.DistanceOp;
+import org.macrofocus.kts.operation.distance.IndexedFacetDistance;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.List;
 

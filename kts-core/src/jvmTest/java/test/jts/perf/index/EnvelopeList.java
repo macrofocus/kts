@@ -11,7 +11,7 @@
  */
 package test.jts.perf.index;
 
-import org.locationtech.jts.geom.Envelope;
+import org.macrofocus.kts.geom.Envelope;
 
 import java.util.ArrayList;
 import java.util.Iterator;

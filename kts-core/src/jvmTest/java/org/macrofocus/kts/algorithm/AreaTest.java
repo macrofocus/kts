@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateSequence;
-import org.locationtech.jts.geom.LinearRing;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateSequence;
+import org.macrofocus.kts.geom.LinearRing;
 import test.jts.GeometryTestCase;
 
 public class AreaTest extends GeometryTestCase {

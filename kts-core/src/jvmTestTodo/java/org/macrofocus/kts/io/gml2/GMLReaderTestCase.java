@@ -9,23 +9,23 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io.gml2;
+package org.macrofocus.kts.io.gml2;
 
 import java.io.FileReader;
 import java.io.IOException;
 
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryCollection;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.MultiLineString;
-import org.locationtech.jts.geom.MultiPoint;
-import org.locationtech.jts.geom.MultiPolygon;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryCollection;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.MultiLineString;
+import org.macrofocus.kts.geom.MultiPoint;
+import org.macrofocus.kts.geom.MultiPolygon;
+import org.macrofocus.kts.geom.Point;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.PrecisionModel;
 import org.xml.sax.SAXException;
 
 import junit.framework.TestCase;

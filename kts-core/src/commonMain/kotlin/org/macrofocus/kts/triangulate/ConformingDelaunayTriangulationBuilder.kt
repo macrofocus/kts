@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.legacy.map.TreeMap
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.Vertex
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.legacy.map.TreeMap
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.Vertex
 
 /**
  * A utility class which creates Conforming Delaunay Triangulations

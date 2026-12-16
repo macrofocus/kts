@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.legacy.Math.max
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.legacy.Math.max
 
 /**
  * Locates a subgraph inside a set of subgraphs,

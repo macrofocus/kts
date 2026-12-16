@@ -1,4 +1,4 @@
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 /**
  * Maps to [kotlin.jvm.Synchronized] so annotated methods are really `synchronized` on the JVM.

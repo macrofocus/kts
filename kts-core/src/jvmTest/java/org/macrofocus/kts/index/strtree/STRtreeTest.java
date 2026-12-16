@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree;
+package org.macrofocus.kts.index.strtree;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.index.ItemVisitor;
-import org.locationtech.jts.index.SpatialIndexTester;
-import org.locationtech.jts.util.AssertionFailedException;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.index.ItemVisitor;
+import org.macrofocus.kts.index.SpatialIndexTester;
+import org.macrofocus.kts.util.AssertionFailedException;
 import test.jts.index.STRtreeDemo;
 import test.jts.util.SerializationUtil;
 

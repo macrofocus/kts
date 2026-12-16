@@ -10,19 +10,19 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.valid
+package org.macrofocus.kts.operation.valid
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.extract
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.noding.BasicSegmentString
-import org.locationtech.jts.noding.MCIndexNoder
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.extract
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.noding.BasicSegmentString
+import org.macrofocus.kts.noding.MCIndexNoder
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

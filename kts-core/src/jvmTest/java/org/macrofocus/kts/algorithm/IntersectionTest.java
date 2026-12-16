@@ -1,16 +1,16 @@
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.CoordinateSequence;
-import org.locationtech.jts.geom.CoordinateSequenceFactory;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.LinearRing;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateSequence;
+import org.macrofocus.kts.geom.CoordinateSequenceFactory;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.LinearRing;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.impl.CoordinateArraySequenceFactory;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.geom.Coordinate;
 
 public class IntersectionTest extends TestCase {
   private static final double MAX_ABS_ERROR = 1e-5;

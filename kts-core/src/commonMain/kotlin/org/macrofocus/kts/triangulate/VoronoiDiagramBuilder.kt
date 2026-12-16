@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 
-import org.locationtech.jts.geom.CoordinateArrays.toCoordinateArray
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.Vertex
+import org.macrofocus.kts.geom.CoordinateArrays.toCoordinateArray
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.Vertex
 
 /**
  * A utility class which creates Voronoi Diagrams

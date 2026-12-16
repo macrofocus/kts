@@ -11,4 +11,4 @@
 /**
  * Provides classes for computing the distance between geometries
  */
-package org.locationtech.jts.operation.distance
+package org.macrofocus.kts.operation.distance

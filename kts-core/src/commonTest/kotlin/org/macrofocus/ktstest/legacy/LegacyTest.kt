@@ -1,10 +1,10 @@
-package org.locationtech.kts.legacy
+package org.macrofocus.ktstest.legacy
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.legacy.Math
-import org.locationtech.jts.legacy.TreeSet
-import org.locationtech.jts.triangulate.polygon.PolygonTriangulator
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.legacy.Math
+import org.macrofocus.kts.legacy.TreeSet
+import org.macrofocus.kts.triangulate.polygon.PolygonTriangulator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

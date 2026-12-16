@@ -11,5 +11,5 @@
 /**
  * Contains classes to implement the Snap Rounding algorithm for noding linestrings.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 

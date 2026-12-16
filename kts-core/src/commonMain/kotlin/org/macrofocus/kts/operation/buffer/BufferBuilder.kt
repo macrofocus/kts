@@ -8,18 +8,18 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
 /**
  * @version 1.7
  */
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geomgraph.*
-import org.locationtech.jts.noding.*
-import org.locationtech.jts.operation.overlay.OverlayNodeFactory
-import org.locationtech.jts.operation.overlay.PolygonBuilder
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geomgraph.*
+import org.macrofocus.kts.noding.*
+import org.macrofocus.kts.operation.overlay.OverlayNodeFactory
+import org.macrofocus.kts.operation.overlay.PolygonBuilder
 
 /**
  * Builds the buffer geometry for a given input geometry and precision model.

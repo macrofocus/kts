@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.bintree;
+package org.macrofocus.kts.index.bintree;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.locationtech.jts.index.bintree.Bintree;
-import org.locationtech.jts.index.bintree.Interval;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.index.bintree.Bintree;
+import org.macrofocus.kts.index.bintree.Interval;
+import org.macrofocus.kts.util.Stopwatch;
 
 
 

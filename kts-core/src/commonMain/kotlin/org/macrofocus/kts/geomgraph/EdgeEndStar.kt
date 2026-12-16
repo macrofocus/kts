@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph
+package org.macrofocus.kts.geomgraph
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.locate.SimplePointInAreaLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geom.TopologyException
-import org.locationtech.jts.legacy.map.TreeMap
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.locate.SimplePointInAreaLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geom.TopologyException
+import org.macrofocus.kts.legacy.map.TreeMap
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmField
 
 /**

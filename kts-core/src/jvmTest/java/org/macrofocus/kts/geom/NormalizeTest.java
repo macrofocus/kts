@@ -11,11 +11,11 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.io.WKTReader;
 
 
 

@@ -1,10 +1,10 @@
 package org.macrofocus.kts.samples
 
 // tag::groovy[]
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.union.UnaryUnionOp
 
 class GroovyQuickStart {
     static void main(String[] args) {

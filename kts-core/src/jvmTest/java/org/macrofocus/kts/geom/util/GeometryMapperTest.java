@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util;
+package org.macrofocus.kts.geom.util;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.util.GeometryMapper.MapOp;
-import org.locationtech.jts.io.ParseException;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.Point;
+import org.macrofocus.kts.geom.util.GeometryMapper.MapOp;
+import org.macrofocus.kts.io.ParseException;
 import test.jts.GeometryTestCase;
 
 public class GeometryMapperTest extends GeometryTestCase {

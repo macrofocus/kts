@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
 
 /**
  * A visitor to [Geometry] components, which

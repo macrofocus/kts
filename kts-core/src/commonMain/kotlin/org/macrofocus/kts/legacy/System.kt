@@ -7,10 +7,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.util.systemTimeMillis
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.util.systemTimeMillis
 
 object System {
     /** Copies [size] elements of [src] starting at [srcPos] into [dst] at [dstPos]  */

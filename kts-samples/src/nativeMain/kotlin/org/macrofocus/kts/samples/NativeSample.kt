@@ -1,8 +1,8 @@
 package org.macrofocus.kts.samples
 
 // tag::native[]
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.io.WKTWriter
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.io.WKTWriter
 
 /**
  * A command-line tool compiled to a native executable (macOS, Linux, Windows): buffers the WKT it is given.

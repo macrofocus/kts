@@ -11,5 +11,5 @@
 /**
  * Classes which implement algorithms for simplifying or generalizing geometries.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 

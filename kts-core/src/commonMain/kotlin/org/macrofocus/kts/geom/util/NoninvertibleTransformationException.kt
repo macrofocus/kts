@@ -8,7 +8,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
 /**
  * Indicates that an [AffineTransformation]
@@ -20,4 +20,8 @@ package org.locationtech.jts.geom.util
 class NoninvertibleTransformationException : Exception {
     constructor() : super()
     constructor(msg: String?) : super(msg)
+
+    companion object {
+        private const val serialVersionUID = -1062777389825033804L // JTS'
+    }
 }

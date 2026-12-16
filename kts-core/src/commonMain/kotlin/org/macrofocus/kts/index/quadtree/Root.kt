@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.quadtree
+package org.macrofocus.kts.index.quadtree
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.util.Assert
 
 /**
  * QuadRoot is the root of a single Quadtree.  It is centred at the origin,
@@ -77,6 +77,7 @@ class Root : NodeBase() {
     }
 
     companion object {
+        private const val serialVersionUID = 5513109745521412781L // JTS'
         // the singleton root quad is centred at the origin.
         private val origin = Coordinate(0.0, 0.0)
     }

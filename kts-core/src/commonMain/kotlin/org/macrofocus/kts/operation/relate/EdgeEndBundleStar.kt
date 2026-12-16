@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relate
+package org.macrofocus.kts.operation.relate
 
-import org.locationtech.jts.geom.IntersectionMatrix
-import org.locationtech.jts.geomgraph.EdgeEnd
-import org.locationtech.jts.geomgraph.EdgeEndStar
+import org.macrofocus.kts.geom.IntersectionMatrix
+import org.macrofocus.kts.geomgraph.EdgeEnd
+import org.macrofocus.kts.geomgraph.EdgeEndStar
 
 /**
  * An ordered list of [EdgeEndBundle]s around a [RelateNode].

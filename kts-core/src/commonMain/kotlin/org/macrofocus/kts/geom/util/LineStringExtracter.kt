@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
 import kotlin.jvm.JvmStatic
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.GeometryFilter
-import org.locationtech.jts.geom.LineString
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.GeometryFilter
+import org.macrofocus.kts.geom.LineString
 
 /**
  * Extracts all the [LineString] elements from a [Geometry].

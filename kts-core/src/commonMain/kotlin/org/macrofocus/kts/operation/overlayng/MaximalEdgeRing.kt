@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.TopologyException
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.TopologyException
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.util.Assert
 
 internal class MaximalEdgeRing(e: OverlayEdge) {
     private val startEdge: OverlayEdge

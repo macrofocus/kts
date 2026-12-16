@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.atan2
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.sin
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.atan2
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.sin
 import kotlin.jvm.JvmStatic
 import kotlin.math.PI
 
@@ -38,10 +38,10 @@ object Angle {
     const val PI_OVER_4: Double = PI / 4.0
 
     /** Constant representing counterclockwise orientation  */
-    const val COUNTERCLOCKWISE: Int = org.locationtech.jts.algorithm.Orientation.COUNTERCLOCKWISE
+    const val COUNTERCLOCKWISE: Int = org.macrofocus.kts.algorithm.Orientation.COUNTERCLOCKWISE
 
     /** Constant representing clockwise orientation  */
-    const val CLOCKWISE: Int = org.locationtech.jts.algorithm.Orientation.CLOCKWISE
+    const val CLOCKWISE: Int = org.macrofocus.kts.algorithm.Orientation.CLOCKWISE
 
     /** Constant representing no orientation  */
     const val NONE: Int = Orientation.COLLINEAR

@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer;
+package org.macrofocus.kts.operation.buffer;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryCollection;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryCollection;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.PrecisionModel;
 
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 import test.jts.GeometryTestCase;
 
 

@@ -10,12 +10,12 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.linearref;
+package org.macrofocus.kts.linearref;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineSegment;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineSegment;
+import org.macrofocus.kts.io.WKTReader;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;

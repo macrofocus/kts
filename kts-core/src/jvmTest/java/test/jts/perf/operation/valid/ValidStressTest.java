@@ -12,10 +12,10 @@
 
 package test.jts.perf.operation.valid;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.AffineTransformation;
-import org.locationtech.jts.operation.valid.IsValidOp;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.AffineTransformation;
+import org.macrofocus.kts.operation.valid.IsValidOp;
+import org.macrofocus.kts.util.Stopwatch;
 
 /**
  * Stress-tests {@link IsValidOp} 

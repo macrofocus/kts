@@ -12,11 +12,11 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.util.Stopwatch;
 
 public class TestPerfDistanceGeomSet 
 {

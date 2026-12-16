@@ -1,4 +1,4 @@
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
 

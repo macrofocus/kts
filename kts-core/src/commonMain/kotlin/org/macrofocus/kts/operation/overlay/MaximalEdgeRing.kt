@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.geomgraph.DirectedEdgeStar
-import org.locationtech.jts.geomgraph.EdgeRing
-import org.locationtech.jts.geomgraph.Node
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.geomgraph.DirectedEdgeStar
+import org.macrofocus.kts.geomgraph.EdgeRing
+import org.macrofocus.kts.geomgraph.Node
 
 /**
  * A ring of [DirectedEdge]s which may contain nodes of degree &gt; 2.
@@ -32,7 +32,7 @@ import org.locationtech.jts.geomgraph.Node
  * [.buildMinimalRings] method.
  *
  * @version 1.7
- * @see org.locationtech.jts.operation.overlay.MinimalEdgeRing
+ * @see org.macrofocus.kts.operation.overlay.MinimalEdgeRing
  */
 class MaximalEdgeRing(start: DirectedEdge?, geometryFactory: GeometryFactory?) : EdgeRing(start, geometryFactory!!) {
     override fun getNext(de: DirectedEdge): DirectedEdge? {

@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.math.MathUtil.clamp
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.math.MathUtil.clamp
 import kotlin.jvm.JvmStatic
 
 /**

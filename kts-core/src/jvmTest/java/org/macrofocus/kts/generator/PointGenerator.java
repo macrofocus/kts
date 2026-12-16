@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.generator;
+package org.macrofocus.kts.generator;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.Point;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.Point;
 
 /**
  * 
@@ -25,7 +25,7 @@ import org.locationtech.jts.geom.Point;
 public class PointGenerator extends GeometryGenerator {
 
 	/**
-	 * @see org.locationtech.jts.generator.GeometryGenerator#create()
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#create()
 	 * @throws NullPointerException when either the Geometry Factory, or the Bounding Box are undefined.
 	 */
 	public Geometry create() {

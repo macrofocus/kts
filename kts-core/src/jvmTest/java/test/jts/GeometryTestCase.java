@@ -13,13 +13,13 @@
 package test.jts;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
-import org.locationtech.jts.io.Ordinate;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.impl.CoordinateArraySequenceFactory;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.io.Ordinate;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
 
 import java.util.ArrayList;
 import java.util.Collection;

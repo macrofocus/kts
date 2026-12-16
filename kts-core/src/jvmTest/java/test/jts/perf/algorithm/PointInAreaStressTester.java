@@ -11,10 +11,10 @@
  */
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator;
-import org.locationtech.jts.algorithm.locate.SimplePointInAreaLocator;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator;
+import org.macrofocus.kts.algorithm.locate.SimplePointInAreaLocator;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.util.Stopwatch;
 
 /**
  * Creates a perturbed, buffered grid and tests a set

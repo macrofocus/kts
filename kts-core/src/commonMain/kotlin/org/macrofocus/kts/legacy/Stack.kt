@@ -7,7 +7,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 /**
  * Stack as type alias of Mutable List

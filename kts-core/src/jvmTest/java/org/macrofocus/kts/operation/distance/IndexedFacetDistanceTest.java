@@ -1,8 +1,8 @@
-package org.locationtech.jts.operation.distance;
+package org.macrofocus.kts.operation.distance;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
 
 public class IndexedFacetDistanceTest extends BaseDistanceTest {
 

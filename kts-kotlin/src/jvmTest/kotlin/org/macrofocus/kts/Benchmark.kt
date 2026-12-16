@@ -1,11 +1,11 @@
 package org.macrofocus.kts
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.hprtree.HPRtree
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.hprtree.HPRtree
+import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

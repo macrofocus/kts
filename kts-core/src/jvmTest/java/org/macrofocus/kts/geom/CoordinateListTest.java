@@ -1,4 +1,4 @@
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;

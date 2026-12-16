@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.noding.*
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.noding.*
 
 /**
  * Uses Snap Rounding to compute a rounded,

@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.noding.BoundaryChainNoder
-import org.locationtech.jts.noding.Noder
-import org.locationtech.jts.noding.SegmentExtractingNoder
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.noding.BoundaryChainNoder
+import org.macrofocus.kts.noding.Noder
+import org.macrofocus.kts.noding.SegmentExtractingNoder
 import kotlin.jvm.JvmStatic
 
 /**
@@ -43,7 +43,7 @@ import kotlin.jvm.JvmStatic
  * which is much more expensive than the union phase.
  * If the input is not a valid coverage
  * then in some cases this will be detected during processing
- * and a [org.locationtech.jts.geom.TopologyException] is thrown.
+ * and a [org.macrofocus.kts.geom.TopologyException] is thrown.
  * Otherwise, the computation will produce output, but it will be invalid.
  *
  * Unioning a valid coverage implies that no new vertices are created.

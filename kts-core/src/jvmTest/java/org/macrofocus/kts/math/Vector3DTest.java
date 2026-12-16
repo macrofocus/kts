@@ -10,11 +10,11 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.math;
+package org.macrofocus.kts.math;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 public class Vector3DTest extends TestCase {
 

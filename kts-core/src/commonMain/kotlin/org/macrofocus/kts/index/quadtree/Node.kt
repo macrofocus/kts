@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.quadtree
+package org.macrofocus.kts.index.quadtree
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmStatic
 
 /**
@@ -140,6 +140,7 @@ class Node(val envelope: Envelope?, val level: Int) : NodeBase() {
     }
 
     companion object {
+        private const val serialVersionUID = 208780146572305064L // JTS'
         @JvmStatic
         fun createNode(env: Envelope): Node {
             val key: Key = Key(env)

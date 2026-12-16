@@ -11,5 +11,5 @@
 /**
  * Provides classes that implement various kinds of geometric constructions.
  */
-package org.locationtech.jts.algorithm.construct
+package org.macrofocus.kts.algorithm.construct
 

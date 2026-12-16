@@ -10,23 +10,23 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.PolygonNodeTopology
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.noding.BasicSegmentString
-import org.locationtech.jts.noding.MCIndexSegmentSetMutualIntersector
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentSetMutualIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.PolygonNodeTopology
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.noding.BasicSegmentString
+import org.macrofocus.kts.noding.MCIndexSegmentSetMutualIntersector
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentSetMutualIntersector
+import org.macrofocus.kts.noding.SegmentString
 import kotlin.jvm.JvmStatic
 
 /**

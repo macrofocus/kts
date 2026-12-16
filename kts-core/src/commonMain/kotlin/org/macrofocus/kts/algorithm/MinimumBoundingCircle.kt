@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Triangle
-import org.locationtech.jts.legacy.Math.sqrt
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Triangle
+import org.macrofocus.kts.legacy.Math.sqrt
+import org.macrofocus.kts.util.Assert
 
 /**
  * Computes the **Minimum Bounding Circle** (MBC)

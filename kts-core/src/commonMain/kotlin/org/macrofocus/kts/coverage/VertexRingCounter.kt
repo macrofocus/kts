@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.CoordinateSequenceFilter
-import org.locationtech.jts.geom.CoordinateSequences
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.CoordinateSequenceFilter
+import org.macrofocus.kts.geom.CoordinateSequences
+import org.macrofocus.kts.geom.Geometry
 import kotlin.jvm.JvmStatic
 
 /**

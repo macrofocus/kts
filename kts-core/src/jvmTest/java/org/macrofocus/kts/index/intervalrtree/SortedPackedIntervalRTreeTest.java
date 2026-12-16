@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.intervalrtree;
+package org.macrofocus.kts.index.intervalrtree;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.index.ArrayListVisitor;
+import org.macrofocus.kts.index.ArrayListVisitor;
 
 public class SortedPackedIntervalRTreeTest extends TestCase {
   

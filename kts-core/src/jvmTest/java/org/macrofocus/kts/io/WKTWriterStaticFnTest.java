@@ -1,11 +1,11 @@
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import junit.framework.TestSuite;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateSequence;
-import org.locationtech.jts.geom.CoordinateXY;
-import org.locationtech.jts.geom.LineString;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateSequence;
+import org.macrofocus.kts.geom.CoordinateXY;
+import org.macrofocus.kts.geom.LineString;
 import test.jts.GeometryTestCase;
 
 import java.util.Random;

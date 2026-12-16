@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.Envelope.Companion.intersects
-import org.locationtech.jts.io.ParseException
-import org.locationtech.jts.io.WKTReader
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.Envelope.Companion.intersects
+import org.macrofocus.kts.io.ParseException
+import org.macrofocus.kts.io.WKTReader
 import kotlin.jvm.JvmField
 import kotlin.test.Test
 import kotlin.test.assertEquals

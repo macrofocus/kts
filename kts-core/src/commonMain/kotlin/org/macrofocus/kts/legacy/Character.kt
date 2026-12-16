@@ -23,7 +23,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 import kotlin.jvm.JvmStatic
 

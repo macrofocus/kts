@@ -9,7 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import test.jts.GeometryTestCase;
 

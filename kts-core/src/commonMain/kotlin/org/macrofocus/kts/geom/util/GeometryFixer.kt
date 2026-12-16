@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.prep.PreparedGeometry
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory
-import org.locationtech.jts.operation.buffer.BufferOp
-import org.locationtech.jts.operation.overlayng.OverlayNG
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.prep.PreparedGeometry
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory
+import org.macrofocus.kts.operation.buffer.BufferOp
+import org.macrofocus.kts.operation.overlayng.OverlayNG
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

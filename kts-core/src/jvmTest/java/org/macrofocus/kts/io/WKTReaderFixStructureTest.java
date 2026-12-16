@@ -1,4 +1,4 @@
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

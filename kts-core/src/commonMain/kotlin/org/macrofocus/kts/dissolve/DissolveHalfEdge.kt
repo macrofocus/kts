@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.dissolve
+package org.macrofocus.kts.dissolve
 
-import org.locationtech.jts.edgegraph.MarkHalfEdge
-import org.locationtech.jts.geom.Coordinate
+import org.macrofocus.kts.edgegraph.MarkHalfEdge
+import org.macrofocus.kts.geom.Coordinate
 
 /**
  * A HalfEdge which carries information

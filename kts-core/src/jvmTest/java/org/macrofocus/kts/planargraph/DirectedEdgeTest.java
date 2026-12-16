@@ -1,8 +1,8 @@
-package org.locationtech.jts.planargraph;
+package org.macrofocus.kts.planargraph;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 import java.util.Arrays;
 import java.util.List;

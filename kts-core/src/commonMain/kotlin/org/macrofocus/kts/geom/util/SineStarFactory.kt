@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.floor
-import org.locationtech.jts.legacy.Math.sin
-import org.locationtech.jts.util.GeometricShapeFactory
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.floor
+import org.macrofocus.kts.legacy.Math.sin
+import org.macrofocus.kts.util.GeometricShapeFactory
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.math.PI

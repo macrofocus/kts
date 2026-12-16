@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relate
+package org.macrofocus.kts.operation.relate
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.IntersectionMatrix
-import org.locationtech.jts.geomgraph.EdgeEndStar
-import org.locationtech.jts.geomgraph.Node
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.IntersectionMatrix
+import org.macrofocus.kts.geomgraph.EdgeEndStar
+import org.macrofocus.kts.geomgraph.Node
 
 /**
  * Represents a node in the topological graph used to compute spatial relationships.

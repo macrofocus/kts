@@ -1,7 +1,7 @@
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Location
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Location
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -68,8 +68,8 @@ class PerformanceStructuresTest {
         }
         assertTrue(shape.isValid)
         val locator = shape.pointLocator()
-        val jts = org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator(shape)
-        val probe = org.locationtech.jts.geom.Coordinate()
+        val jts = org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator(shape)
+        val probe = org.macrofocus.kts.geom.Coordinate()
         repeat(20_000) {
             probe.x = random.nextDouble(-10.0, 140.0)
             probe.y = random.nextDouble(-10.0, 110.0)

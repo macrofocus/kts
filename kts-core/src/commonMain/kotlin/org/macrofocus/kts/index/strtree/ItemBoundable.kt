@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.legacy.Serializable
 
 /**
  * Boundable wrapper for a non-Boundable spatial object. Used internally by
@@ -18,4 +18,8 @@ import org.locationtech.jts.legacy.Serializable
  *
  * @version 1.7
  */
-class ItemBoundable(override val bounds: Any, val item: Any) : Boundable, Serializable
+class ItemBoundable(override val bounds: Any, val item: Any) : Boundable, Serializable {
+    companion object {
+        private const val serialVersionUID = -5476789078882979168L // JTS'
+    }
+}

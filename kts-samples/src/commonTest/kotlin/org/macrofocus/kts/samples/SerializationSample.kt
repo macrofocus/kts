@@ -2,7 +2,7 @@ package org.macrofocus.kts.samples
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.GeometryGeoJsonSerializer
 import org.macrofocus.kts.wkt
 import kotlin.test.Test

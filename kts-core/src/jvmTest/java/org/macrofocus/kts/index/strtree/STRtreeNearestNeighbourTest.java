@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree;
+package org.macrofocus.kts.index.strtree;
 
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 import test.jts.GeometryTestCase;
 
 import java.util.*;

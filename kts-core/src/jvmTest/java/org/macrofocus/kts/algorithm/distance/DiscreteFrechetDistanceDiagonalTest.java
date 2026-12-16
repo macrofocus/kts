@@ -1,4 +1,4 @@
-package org.locationtech.jts.algorithm.distance;
+package org.macrofocus.kts.algorithm.distance;
 
 import junit.framework.TestCase;
 

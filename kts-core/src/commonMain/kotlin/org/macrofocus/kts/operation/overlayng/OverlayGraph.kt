@@ -10,9 +10,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Coordinate
+import org.macrofocus.kts.geom.Coordinate
 
 /**
  * A planar graph of edges, representing

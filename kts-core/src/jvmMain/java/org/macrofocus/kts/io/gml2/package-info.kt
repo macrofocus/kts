@@ -12,5 +12,5 @@
  * Classes to read and write the GML2 geometry format.
  *
  */
-package org.locationtech.jts.io.gml2
+package org.macrofocus.kts.io.gml2
 

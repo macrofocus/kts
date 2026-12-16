@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance3d
+package org.macrofocus.kts.operation.distance3d
 
-import org.locationtech.jts.algorithm.CGAlgorithms3D.distance
-import org.locationtech.jts.algorithm.CGAlgorithms3D.distancePointSegment
-import org.locationtech.jts.algorithm.CGAlgorithms3D.distanceSegmentSegment
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.operation.distance.GeometryLocation
+import org.macrofocus.kts.algorithm.CGAlgorithms3D.distance
+import org.macrofocus.kts.algorithm.CGAlgorithms3D.distancePointSegment
+import org.macrofocus.kts.algorithm.CGAlgorithms3D.distanceSegmentSegment
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.operation.distance.GeometryLocation
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
@@ -279,13 +279,13 @@ class Distance3DOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val ter
      * @param geomIndex
      */
     private fun computeMinDistancePolygonPolygon(
-        poly0: org.locationtech.jts.operation.distance3d.PlanarPolygon3D, poly1: Polygon,
+        poly0: org.macrofocus.kts.operation.distance3d.PlanarPolygon3D, poly1: Polygon,
         flip: Boolean
     ) {
         computeMinDistancePolygonRings(poly0, poly1, flip)
         if (isDone) return
-        val polyPlane1: org.locationtech.jts.operation.distance3d.PlanarPolygon3D =
-            org.locationtech.jts.operation.distance3d.PlanarPolygon3D(poly1)
+        val polyPlane1: org.macrofocus.kts.operation.distance3d.PlanarPolygon3D =
+            org.macrofocus.kts.operation.distance3d.PlanarPolygon3D(poly1)
         computeMinDistancePolygonRings(polyPlane1, poly0.polygon, flip)
     }
 
@@ -297,7 +297,7 @@ class Distance3DOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val ter
      * @param geomIndex
      */
     private fun computeMinDistancePolygonRings(
-        poly: org.locationtech.jts.operation.distance3d.PlanarPolygon3D, ringPoly: Polygon,
+        poly: org.macrofocus.kts.operation.distance3d.PlanarPolygon3D, ringPoly: Polygon,
         flip: Boolean
     ) {
         // compute shell ring

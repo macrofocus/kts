@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance3d
+package org.macrofocus.kts.operation.distance3d
 
-import org.locationtech.jts.algorithm.RayCrossingCounter
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.math.Plane3D
-import org.locationtech.jts.math.Vector3D
+import org.macrofocus.kts.algorithm.RayCrossingCounter
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.math.Plane3D
+import org.macrofocus.kts.math.Vector3D
 import kotlin.jvm.JvmField
 
 /**
@@ -140,15 +140,15 @@ class PlanarPolygon3D(
     companion object {
         private fun project(seq: CoordinateSequence?, facingPlane: Int): CoordinateSequence {
             return when (facingPlane) {
-                Plane3D.XY_PLANE -> org.locationtech.jts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToXY(
+                Plane3D.XY_PLANE -> org.macrofocus.kts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToXY(
                     seq
                 )
 
-                Plane3D.XZ_PLANE -> org.locationtech.jts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToXZ(
+                Plane3D.XZ_PLANE -> org.macrofocus.kts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToXZ(
                     seq
                 )
 
-                else -> org.locationtech.jts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToYZ(seq)
+                else -> org.macrofocus.kts.operation.distance3d.AxisPlaneCoordinateSequence.Companion.projectToYZ(seq)
             }
         }
 

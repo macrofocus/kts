@@ -12,12 +12,12 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.operation.distance.DistanceOp;
-import org.locationtech.jts.operation.distance.IndexedFacetDistance;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.Point;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.operation.distance.DistanceOp;
+import org.macrofocus.kts.operation.distance.IndexedFacetDistance;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

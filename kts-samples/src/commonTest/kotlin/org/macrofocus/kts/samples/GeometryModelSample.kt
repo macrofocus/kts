@@ -1,14 +1,14 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateXYZM
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateXYZM
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

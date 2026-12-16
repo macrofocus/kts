@@ -10,14 +10,14 @@
  */
 package test.kts
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.GeometryFactory.Companion.toGeometryArray
-import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory.Companion.instance
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory
-import org.locationtech.jts.io.Ordinate
-import org.locationtech.jts.io.ParseException
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.legacy.*
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.GeometryFactory.Companion.toGeometryArray
+import org.macrofocus.kts.geom.impl.CoordinateArraySequenceFactory.Companion.instance
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory
+import org.macrofocus.kts.io.Ordinate
+import org.macrofocus.kts.io.ParseException
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.legacy.*
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 

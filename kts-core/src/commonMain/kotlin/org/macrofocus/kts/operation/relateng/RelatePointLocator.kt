@@ -9,21 +9,21 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.PointLocation
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.algorithm.locate.SimplePointInAreaLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.PointLocation
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.algorithm.locate.SimplePointInAreaLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
 
 /**
  * Locates a point on a geometry, including mixed-type collections.

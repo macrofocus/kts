@@ -12,9 +12,9 @@
 package test.jts.perf.algorithm;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.algorithm.Orientation;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.math.DD;
+import org.macrofocus.kts.algorithm.Orientation;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.math.DD;
 import test.jts.GeometryTestCase;
 
 /**

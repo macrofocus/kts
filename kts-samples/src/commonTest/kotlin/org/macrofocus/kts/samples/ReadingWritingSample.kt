@@ -1,9 +1,9 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.io.WKBReader
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.io.WKTWriter
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.io.WKBReader
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.io.WKTWriter
 import org.macrofocus.kts.Feature
 import org.macrofocus.kts.GeoJson
 import org.macrofocus.kts.toGeoJson

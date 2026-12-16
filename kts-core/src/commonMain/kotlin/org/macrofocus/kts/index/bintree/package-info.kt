@@ -11,5 +11,5 @@
 /**
  * Contains classes that implement a Binary Interval Tree index
  */
-package org.locationtech.jts.index.bintree
+package org.macrofocus.kts.index.bintree
 

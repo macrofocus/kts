@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape
+package org.macrofocus.kts.shape
 
-import org.locationtech.jts.algorithm.Angle
-import org.locationtech.jts.algorithm.Angle.angle
-import org.locationtech.jts.algorithm.Angle.angleBetweenOriented
-import org.locationtech.jts.algorithm.Angle.bisector
-import org.locationtech.jts.algorithm.Angle.project
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryMapper
-import org.locationtech.jts.geom.util.GeometryMapper.flatMap
-import org.locationtech.jts.legacy.Math
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
+import org.macrofocus.kts.algorithm.Angle
+import org.macrofocus.kts.algorithm.Angle.angle
+import org.macrofocus.kts.algorithm.Angle.angleBetweenOriented
+import org.macrofocus.kts.algorithm.Angle.bisector
+import org.macrofocus.kts.algorithm.Angle.project
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryMapper
+import org.macrofocus.kts.geom.util.GeometryMapper.flatMap
+import org.macrofocus.kts.legacy.Math
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
 import kotlin.jvm.JvmStatic
 
 /**

@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.hull
+package org.macrofocus.kts.algorithm.hull
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Triangle
-import org.locationtech.jts.legacy.pop
-import org.locationtech.jts.triangulate.tri.Tri
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Triangle
+import org.macrofocus.kts.legacy.pop
+import org.macrofocus.kts.triangulate.tri.Tri
 
 /**
  * Tris which are used to form a concave hull.

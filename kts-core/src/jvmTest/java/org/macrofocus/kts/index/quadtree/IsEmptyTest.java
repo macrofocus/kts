@@ -1,8 +1,8 @@
-package org.locationtech.jts.index.quadtree;
+package org.macrofocus.kts.index.quadtree;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Envelope;
+import org.macrofocus.kts.geom.Envelope;
 
 public class IsEmptyTest extends TestCase {
 

@@ -10,16 +10,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape.random
+package org.macrofocus.kts.shape.random
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.sin
-import org.locationtech.jts.legacy.Math.sqrt
-import org.locationtech.jts.math.MathUtil.clamp
-import org.locationtech.jts.shape.GeometricShapeBuilder
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.sin
+import org.macrofocus.kts.legacy.Math.sqrt
+import org.macrofocus.kts.math.MathUtil.clamp
+import org.macrofocus.kts.shape.GeometricShapeBuilder
 import kotlin.math.PI
 import kotlin.random.Random
 

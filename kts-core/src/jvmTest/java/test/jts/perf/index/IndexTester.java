@@ -11,9 +11,9 @@
  */
 package test.jts.perf.index;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.util.Assert;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.util.Assert;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.ArrayList;
 import java.util.Iterator;

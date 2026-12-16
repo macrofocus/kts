@@ -10,10 +10,10 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.simplify;
+package org.macrofocus.kts.simplify;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.util.Assert;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.util.Assert;
 
 /**
  * Test if two geometries have the same structure

@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph
+package org.macrofocus.kts.geomgraph
 
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geom.Position.opposite
-import org.locationtech.jts.geom.TopologyException
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geom.Position.opposite
+import org.macrofocus.kts.geom.TopologyException
 import kotlin.jvm.JvmStatic
 
 /**

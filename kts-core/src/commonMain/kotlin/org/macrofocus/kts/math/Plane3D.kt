@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.math
+package org.macrofocus.kts.math
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.isNaN
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.isNaN
 
 /**
  * Models a plane in 3-dimensional Cartesian space.

@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.prep
+package org.macrofocus.kts.geom.prep
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.Polygonal
-import org.locationtech.jts.noding.SegmentIntersectionDetector
-import org.locationtech.jts.noding.SegmentString
-import org.locationtech.jts.noding.SegmentStringUtil.extractSegmentStrings
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.Polygonal
+import org.macrofocus.kts.noding.SegmentIntersectionDetector
+import org.macrofocus.kts.noding.SegmentString
+import org.macrofocus.kts.noding.SegmentStringUtil.extractSegmentStrings
 
 /**
  * A base class containing the logic for computes the <tt>contains</tt>

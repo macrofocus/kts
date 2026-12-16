@@ -13,14 +13,14 @@ package test.jts.perf.operation.relateng;
 
 import static org.junit.Assert.assertEquals;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.prep.PreparedGeometry;
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.operation.relateng.RelateNG;
-import org.locationtech.jts.operation.relateng.RelatePredicate;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.prep.PreparedGeometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.operation.relateng.RelateNG;
+import org.macrofocus.kts.operation.relateng.RelatePredicate;
 
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;

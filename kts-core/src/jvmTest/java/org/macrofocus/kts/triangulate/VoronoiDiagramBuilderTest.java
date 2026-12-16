@@ -1,7 +1,7 @@
-package org.locationtech.jts.triangulate;
+package org.macrofocus.kts.triangulate;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 public class VoronoiDiagramBuilderTest extends GeometryTestCase {

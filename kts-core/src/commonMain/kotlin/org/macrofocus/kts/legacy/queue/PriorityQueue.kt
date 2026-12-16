@@ -23,7 +23,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package org.locationtech.jts.legacy.queue
+package org.macrofocus.kts.legacy.queue
 
 import kotlin.jvm.JvmOverloads
 

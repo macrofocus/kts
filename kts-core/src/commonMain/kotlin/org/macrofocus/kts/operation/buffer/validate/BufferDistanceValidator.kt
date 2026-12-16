@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer.validate
+package org.macrofocus.kts.operation.buffer.validate
 
-import org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistance
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.geom.util.PolygonExtracter
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.operation.distance.DistanceOp
-import org.locationtech.jts.util.Debug
+import org.macrofocus.kts.algorithm.distance.DiscreteHausdorffDistance
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.geom.util.PolygonExtracter
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.operation.distance.DistanceOp
+import org.macrofocus.kts.util.Debug
 
 /**
  * Validates that a given buffer curve lies an appropriate distance

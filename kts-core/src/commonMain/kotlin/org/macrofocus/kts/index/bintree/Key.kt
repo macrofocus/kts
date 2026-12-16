@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.bintree
+package org.macrofocus.kts.index.bintree
 
-import org.locationtech.jts.index.quadtree.DoubleBits
-import org.locationtech.jts.legacy.Math.floor
+import org.macrofocus.kts.index.quadtree.DoubleBits
+import org.macrofocus.kts.legacy.Math.floor
 import kotlin.jvm.JvmStatic
 
 /**

@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.longBitsToDouble
-import org.locationtech.jts.legacy.Math.toBinaryString
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.longBitsToDouble
+import org.macrofocus.kts.legacy.Math.toBinaryString
 import kotlin.jvm.JvmStatic
 
 /**

@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer;
+package org.macrofocus.kts.operation.buffer;
 
 import org.junit.Assert;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.operation.buffer.validate.BufferResultValidator;
-import org.locationtech.jts.util.StringUtil;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.operation.buffer.validate.BufferResultValidator;
+import org.macrofocus.kts.util.StringUtil;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -207,7 +207,7 @@ public class BufferValidator
           // 10/29/2003]
           buffer = wktReader.read("POINT EMPTY");
         } catch (ParseException e) {
-          org.locationtech.jts.util.Assert.shouldNeverReachHere();
+          org.macrofocus.kts.util.Assert.shouldNeverReachHere();
         }
       }
     }
@@ -220,7 +220,7 @@ public class BufferValidator
         if (getOriginal().getClass() == GeometryCollection.class) {
           return;
         }
-        org.locationtech.jts.util.Assert.isTrue(getOriginal().isValid());
+        org.macrofocus.kts.util.Assert.isTrue(getOriginal().isValid());
         if (bufferDistance > 0) {
           Assert.assertTrue(
             supplement("Expected buffer to contain original"),

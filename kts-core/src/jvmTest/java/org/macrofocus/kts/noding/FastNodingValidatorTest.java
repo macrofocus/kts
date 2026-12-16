@@ -1,8 +1,8 @@
-package org.locationtech.jts.noding;
+package org.macrofocus.kts.noding;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.CoordinateList;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.CoordinateList;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 import java.util.ArrayList;

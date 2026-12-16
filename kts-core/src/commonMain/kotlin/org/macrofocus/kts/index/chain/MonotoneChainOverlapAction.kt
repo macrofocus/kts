@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.chain
+package org.macrofocus.kts.index.chain
 
-import org.locationtech.jts.geom.LineSegment
+import org.macrofocus.kts.geom.LineSegment
 import kotlin.jvm.JvmField
 
 /**

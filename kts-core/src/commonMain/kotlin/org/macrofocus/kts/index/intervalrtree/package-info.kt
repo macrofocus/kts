@@ -11,4 +11,4 @@
 /**
  * Contains classes to implement an R-tree index for one-dimensional intervals.
  */
-package org.locationtech.jts.index.intervalrtree
+package org.macrofocus.kts.index.intervalrtree

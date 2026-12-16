@@ -13,10 +13,10 @@
  * Contains classes that perform vector overlay
  * to compute boolean set-theoretic spatial functions.
  * Overlay operations are used in spatial analysis for computing set-theoretic
- * operations (boolean combinations) of input [org.locationtech.jts.geom.Geometry]s.
+ * operations (boolean combinations) of input [org.macrofocus.kts.geom.Geometry]s.
  *
  *
- * The [org.locationtech.jts.operation.overlayng.OverlayNG] class provides the standard Simple Features
+ * The [org.macrofocus.kts.operation.overlayng.OverlayNG] class provides the standard Simple Features
  * boolean set-theoretic overlay operations.
  * These are:
  *
@@ -29,10 +29,10 @@
  *
  * Additional operations include:
  *
- *  * [org.locationtech.jts.operation.overlayng.UnaryUnionNG] unions collections of geometries in an efficient way
- *  * [org.locationtech.jts.operation.overlayng.CoverageUnion] provides enhanced performance for unioning
+ *  * [org.macrofocus.kts.operation.overlayng.UnaryUnionNG] unions collections of geometries in an efficient way
+ *  * [org.macrofocus.kts.operation.overlayng.CoverageUnion] provides enhanced performance for unioning
  * valid polygonal and lineal coverages
- *  * [org.locationtech.jts.operation.overlayng.PrecisionReducer] allows reducing the precision of a geometry
+ *  * [org.macrofocus.kts.operation.overlayng.PrecisionReducer] allows reducing the precision of a geometry
  * in a topologically-valid way
  *
  *
@@ -57,7 +57,7 @@
  *  * Repeated vertices are removed.
  *  * Linear results include all nodes (endpoints) present in the input.
  * In some cases more nodes will be present.
- * (If merged lines are required see [org.locationtech.jts.operation.linemerge.LineMerger].)
+ * (If merged lines are required see [org.macrofocus.kts.operation.linemerge.LineMerger].)
  *  * Polygon edges which undergo topology collapse to lines
  * (due to rounding or snapping) are included in the result.
  * This means that all operations may produce a heterogeneous result.
@@ -107,20 +107,20 @@
  *  * **Fast Coverage Union** - of valid polygonal and linear coverages
  *
  * <h3>Pluggable Noding</h3>
- * The noding phase of overlay uses a  [org.locationtech.jts.noding.Noder] subclass.
+ * The noding phase of overlay uses a  [org.macrofocus.kts.noding.Noder] subclass.
  * This is determine automatically based on the precision model of the input.
  * Or it can be provided explicity, which allows changing characteristics
  * of performance and robustness.
  * Examples of relevant noders include:
  *
- *  * [org.locationtech.jts.noding.MCIndexNoder] - a fast full-precision noder, which however may not produce
+ *  * [org.macrofocus.kts.noding.MCIndexNoder] - a fast full-precision noder, which however may not produce
  * a valid noding in some situations.
- * Should be combined with a [org.locationtech.jts.noding.ValidatingNoder] wrapper to detect
+ * Should be combined with a [org.macrofocus.kts.noding.ValidatingNoder] wrapper to detect
  * noding failures.
- *  * [org.locationtech.jts.noding.snap.SnappingNoder] - a robust full-precision noder
- *  * [org.locationtech.jts.noding.snapround.SnapRoundingNoder] - a noder which enforces a supplied fixed precision model
+ *  * [org.macrofocus.kts.noding.snap.SnappingNoder] - a robust full-precision noder
+ *  * [org.macrofocus.kts.noding.snapround.SnapRoundingNoder] - a noder which enforces a supplied fixed precision model
  * by snapping vertices and intersections to a grid
- *  * [org.locationtech.jts.noding.SegmentExtractingNoder] - a special-purpose noder that provides very fast noding
+ *  * [org.macrofocus.kts.noding.SegmentExtractingNoder] - a special-purpose noder that provides very fast noding
  * for valid polygonal coverages. Requires node-clean input to operate correctly.
  *
  * <h3>Topology Correction / Conversion</h3>
@@ -202,5 +202,5 @@
  * OpenGIS Simple Features Specification for SQL</A>
  *
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 

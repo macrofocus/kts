@@ -11,10 +11,10 @@
  */
 package test.jts.perf.index;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.index.hprtree.HPRtree;
-import org.locationtech.jts.index.quadtree.Quadtree;
-import org.locationtech.jts.index.strtree.STRtree;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.index.hprtree.HPRtree;
+import org.macrofocus.kts.index.quadtree.Quadtree;
+import org.macrofocus.kts.index.strtree.STRtree;
 
 import java.util.ArrayList;
 import java.util.List;

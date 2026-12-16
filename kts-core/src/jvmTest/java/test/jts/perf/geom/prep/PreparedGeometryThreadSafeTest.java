@@ -12,13 +12,13 @@
 
 package test.jts.perf.geom.prep;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.prep.PreparedGeometry;
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
-import org.locationtech.jts.geom.util.SineStarFactory;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.prep.PreparedGeometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory;
+import org.macrofocus.kts.geom.util.SineStarFactory;
 import test.jts.perf.ThreadTestCase;
 import test.jts.perf.ThreadTestRunner;
 

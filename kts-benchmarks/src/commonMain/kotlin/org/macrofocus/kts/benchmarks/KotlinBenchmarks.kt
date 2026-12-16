@@ -13,10 +13,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.operation.union.UnaryUnionOp
-import org.locationtech.jts.simplify.TopologyPreservingSimplifier
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.simplify.TopologyPreservingSimplifier
 import org.macrofocus.kts.RegionLocator
 
 /** [transform] applied to every element in chunks on [Dispatchers.Default]: all cores on the JVM and natively, one in JS. */

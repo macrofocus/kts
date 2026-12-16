@@ -9,19 +9,19 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.CoordinateSequenceFilter
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.prep.PreparedGeometry
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.CoordinateSequenceFilter
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.prep.PreparedGeometry
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory
 
 // --- Set operations -----------------------------------------------------------------------------------------------
 
@@ -178,7 +178,7 @@ fun Envelope.toGeometry(factory: GeometryFactory = DefaultGeometryFactory): Geom
  * The union of all these geometries, by cascaded union: much faster than `reduce { a, b -> a + b }`, which unions an
  * ever growing result with each geometry. Null when there are none.
  */
-fun Iterable<Geometry>.unionAll(): Geometry? = org.locationtech.jts.operation.union.UnaryUnionOp.union(toList())
+fun Iterable<Geometry>.unionAll(): Geometry? = org.macrofocus.kts.operation.union.UnaryUnionOp.union(toList())
 
 /** The most specific geometry holding these: a multi polygon for polygons, a collection when they are mixed. */
 fun Iterable<Geometry>.toGeometry(factory: GeometryFactory = DefaultGeometryFactory): Geometry =

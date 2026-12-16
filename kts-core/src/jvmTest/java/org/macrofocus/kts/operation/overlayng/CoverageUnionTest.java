@@ -1,7 +1,7 @@
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 public class CoverageUnionTest extends GeometryTestCase

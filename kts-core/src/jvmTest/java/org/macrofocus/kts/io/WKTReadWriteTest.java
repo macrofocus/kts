@@ -1,11 +1,11 @@
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.CoordinateSequenceFactory;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.geom.CoordinateSequenceFactory;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
 
 public class WKTReadWriteTest extends TestCase {
 

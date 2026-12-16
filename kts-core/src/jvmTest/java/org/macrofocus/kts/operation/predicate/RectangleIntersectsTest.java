@@ -1,12 +1,12 @@
-package org.locationtech.jts.operation.predicate;
+package org.macrofocus.kts.operation.predicate;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
 import test.jts.GeometryTestCase;
 
 public class RectangleIntersectsTest extends GeometryTestCase {

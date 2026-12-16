@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainBuilder.getChains
-import org.locationtech.jts.index.chain.MonotoneChainSelectAction
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainBuilder.getChains
+import org.macrofocus.kts.index.chain.MonotoneChainSelectAction
+import org.macrofocus.kts.index.strtree.STRtree
 
 /**
  * A spatial index over a segment sequence

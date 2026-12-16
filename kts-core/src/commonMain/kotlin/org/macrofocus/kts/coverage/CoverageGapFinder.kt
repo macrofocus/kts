@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.algorithm.construct.MaximumInscribedCircle
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.util.PolygonExtracter
+import org.macrofocus.kts.algorithm.construct.MaximumInscribedCircle
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.util.PolygonExtracter
 import kotlin.jvm.JvmStatic
 
 /**

@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.math
+package org.macrofocus.kts.math
 
-import org.locationtech.jts.legacy.Math.floor
-import org.locationtech.jts.legacy.Math.isInfinite
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Math.log
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.legacy.Math.floor
+import org.macrofocus.kts.legacy.Math.isInfinite
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Math.log
+import org.macrofocus.kts.legacy.Math.sqrt
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
@@ -198,7 +198,7 @@ object MathUtil {
     /**
      * Generates a randomly-shuffled list of the integers from [0..n-1].
      *
-     * One use is to randomize points inserted into a [org.locationtech.jts.index.kdtree.KdTree].
+     * One use is to randomize points inserted into a [org.macrofocus.kts.index.kdtree.KdTree].
      *
      * @param n the number of integers to shuffle
      * @return the shuffled array

@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io.gml2
+package org.macrofocus.kts.io.gml2
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.util.Assert
 
 /**
  * Writes [Geometry]s as XML fragments in GML2 format.

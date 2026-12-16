@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding
+package org.macrofocus.kts.noding
 
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainBuilder.getChains
-import org.locationtech.jts.index.chain.MonotoneChainOverlapAction
-import org.locationtech.jts.index.hprtree.HPRtree
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainBuilder.getChains
+import org.macrofocus.kts.index.chain.MonotoneChainOverlapAction
+import org.macrofocus.kts.index.hprtree.HPRtree
 
 /**
  * Nodes a set of [SegmentString]s using a index based

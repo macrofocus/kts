@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.quadedge
+package org.macrofocus.kts.triangulate.quadedge
 
-import org.locationtech.jts.algorithm.HCoordinate
-import org.locationtech.jts.algorithm.NotRepresentableException
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.pow
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.algorithm.HCoordinate
+import org.macrofocus.kts.algorithm.NotRepresentableException
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.pow
+import org.macrofocus.kts.legacy.Math.sqrt
 import kotlin.math.hypot
 import kotlin.jvm.JvmStatic
 

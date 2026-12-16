@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 
-import org.locationtech.jts.algorithm.Area.ofRing
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.ceil
-import org.locationtech.jts.math.MathUtil.clamp
+import org.macrofocus.kts.algorithm.Area.ofRing
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.ceil
+import org.macrofocus.kts.math.MathUtil.clamp
 import kotlin.jvm.JvmStatic
 
 /**

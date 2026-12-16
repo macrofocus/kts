@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.math
+package org.macrofocus.kts.math
 
-import org.locationtech.jts.legacy.Character
-import org.locationtech.jts.legacy.Cloneable
-import org.locationtech.jts.legacy.Math
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.legacy.Character
+import org.macrofocus.kts.legacy.Cloneable
+import org.macrofocus.kts.legacy.Math
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.Strictfp
 import kotlin.jvm.JvmField
@@ -1078,6 +1078,7 @@ class DD : Serializable, Comparable<DD>, Cloneable {
         }
 
     companion object {
+        private const val serialVersionUID = 1322926689605505634L // JTS'
         /**
          * The value nearest to the constant Pi.
          */

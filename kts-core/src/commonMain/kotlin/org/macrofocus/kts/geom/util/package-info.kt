@@ -11,4 +11,4 @@
 /**
  * Provides classes that parse and modify Geometry objects.
  */
-package org.locationtech.jts.geom.util
+package org.macrofocus.kts.geom.util

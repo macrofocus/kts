@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.TopologyException
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.TopologyException
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 
 internal class PolygonBuilder @JvmOverloads constructor(

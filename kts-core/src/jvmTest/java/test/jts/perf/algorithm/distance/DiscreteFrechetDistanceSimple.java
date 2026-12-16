@@ -1,7 +1,7 @@
 package test.jts.perf.algorithm.distance;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
 
 /**
  * Discrete Fréchet Distance computation

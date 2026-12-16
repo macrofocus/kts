@@ -12,7 +12,7 @@
 
 package test.jts.perf;
 
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;

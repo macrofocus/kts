@@ -24,7 +24,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
 import kotlin.experimental.and
 import kotlin.experimental.or

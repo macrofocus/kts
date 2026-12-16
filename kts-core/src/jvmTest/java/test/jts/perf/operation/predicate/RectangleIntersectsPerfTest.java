@@ -11,13 +11,13 @@
  */
 package test.jts.perf.operation.predicate;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.precision.GeometryPrecisionReducer;
-import org.locationtech.jts.util.GeometricShapeFactory;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.precision.GeometryPrecisionReducer;
+import org.macrofocus.kts.util.GeometricShapeFactory;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.ArrayList;
 import java.util.List;
