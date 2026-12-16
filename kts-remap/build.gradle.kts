@@ -64,6 +64,19 @@ tasks.test {
     useJUnitPlatform()
 }
 
+// The command line on its own (java -jar kts-remap-<version>-cli.jar in.jar out.jar): the jar with ASM inside, published
+// beside the library, whose ASM stays an ordinary dependency
+val cliJar by tasks.registering(Jar::class) {
+    archiveClassifier.set("cli")
+    manifest.from(tasks.jar.get().manifest)
+    from(sourceSets.main.map { it.output })
+    from(configurations.runtimeClasspath.map { classpath -> classpath.map { zipTree(it) } }) {
+        exclude("META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA", "META-INF/*.EC", "module-info.class", "META-INF/versions/*/module-info.class")
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+tasks.assemble { dependsOn(cliJar) }
+
 // From local.properties of the superproject, or else from the Gradle properties (~/.gradle/gradle.properties), as the
 // publications of kts-core and kts-kotlin
 val superprojectLocal = Properties().apply {
@@ -78,6 +91,9 @@ publishing {
                 password = superprojectLocal["reposilite.password"] as String? ?: providers.gradleProperty("reposilite.password").orNull
             }
         }
+    }
+    publications.withType<MavenPublication>().matching { it.name == "pluginMaven" }.configureEach {
+        artifact(cliJar)
     }
     publications.withType<MavenPublication>().configureEach {
         pom {

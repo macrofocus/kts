@@ -111,6 +111,24 @@ class JtsRemapperTest {
     }
 
     @Test
+    void classMarkedKeepJtsNamesKeepsItsStrings() {
+        ClassWriter cw = new ClassWriter(0);
+        new ClassReader(classBytes("test/Uses", GEOMETRY, "org.locationtech.jts.geom.Point")).accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            @Override
+            public void visitEnd() {
+                cw.visitAnnotation("Lcom/example/KeepJtsNames;", false).visitEnd();
+                super.visitEnd();
+            }
+        }, 0);
+        byte[] marked = cw.toByteArray();
+        assertTrue(JtsRemapper.keepsJtsNames(marked));
+        Map<String, Object> seen = inspect(JtsRemapper.jtsToKts().remapClass(marked));
+        assertEquals(KTS_GEOMETRY, seen.get("super"));
+        assertEquals("org.locationtech.jts.geom.Point", seen.get("ldc"));
+        assertFalse(JtsRemapper.keepsJtsNames(classBytes("test/Uses", GEOMETRY, "x")));
+    }
+
+    @Test
     void kotlinBinaryMetadataNamingJtsIsRefused() {
         ClassWriter cw = new ClassWriter(0);
         cw.visit(Opcodes.V17, Opcodes.ACC_PUBLIC, "test/K", null, GEOMETRY, null);

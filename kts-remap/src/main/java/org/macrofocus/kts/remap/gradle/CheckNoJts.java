@@ -85,7 +85,8 @@ public abstract class CheckNoJts extends DefaultTask {
     private static void check(JtsRemapper remapper, String origin, String entry, byte[] bytes, TreeSet<String> problems) {
         if (!remapper.mapInternalName(stripVersions(entry)).equals(stripVersions(entry))) {
             problems.add(origin + ": contains " + entry);
-        } else if (bytes != null && entry.endsWith(".class") && remapper.references(bytes)) {
+        } else if (bytes != null && entry.endsWith(".class") && remapper.references(bytes)
+                && !JtsRemapper.keepsJtsNames(bytes)) {
             problems.add(origin + ": " + entry + " names JTS");
         }
     }

@@ -205,13 +205,40 @@ public final class JtsRemapper {
         ClassReader reader = new ClassReader(bytes);
         // Without the reader: ClassWriter(reader, ...) copies the old constant pool, names of JTS included
         ClassWriter writer = new ClassWriter(0);
-        reader.accept(new Rewriter(writer, new NameRemapper(), reader.getClassName()), 0);
+        boolean strings = rewriteStrings && !keepsJtsNames(bytes);
+        reader.accept(new Rewriter(writer, new NameRemapper(strings), reader.getClassName()), 0);
         return writer.toByteArray();
     }
 
+    /**
+     * The simple name of the annotation that keeps the string constants of a class as they are: a class that names JTS
+     * on purpose (reading or writing the names of JTS' classes in serialized data) declares an annotation of this name,
+     * in any package and of any retention but SOURCE, so that it needs no dependency on kts-remap. Its types are
+     * still remapped.
+     */
+    public static final String KEEP_JTS_NAMES = "KeepJtsNames";
+
+    /** Whether the class file carries an annotation named {@link #KEEP_JTS_NAMES}. */
+    public static boolean keepsJtsNames(byte[] bytes) {
+        boolean[] found = {false};
+        new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+            @Override
+            public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
+                if (descriptor.equals("L" + KEEP_JTS_NAMES + ";") || descriptor.endsWith("/" + KEEP_JTS_NAMES + ";")) {
+                    found[0] = true;
+                }
+                return null;
+            }
+        }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        return found[0];
+    }
+
     private final class NameRemapper extends Remapper {
-        NameRemapper() {
+        private final boolean strings;
+
+        NameRemapper(boolean strings) {
             super(Opcodes.ASM9);
+            this.strings = strings;
         }
 
         @Override
@@ -231,7 +258,7 @@ public final class JtsRemapper {
 
         @Override
         public Object mapValue(Object value) {
-            if (rewriteStrings && value instanceof String s) {
+            if (strings && value instanceof String s) {
                 return mapString(s);
             }
             return super.mapValue(value);

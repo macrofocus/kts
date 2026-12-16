@@ -33,8 +33,10 @@ public class KtsRemapPlugin implements Plugin<Project> {
         project.getDependencies().getAttributesSchema().attribute(REMAPPED);
         // Every jar starts as not remapped, so that a configuration requesting REMAPPED=true goes through the transform
         // (a variant without the attribute would match the request as it is)
-        project.getDependencies().getArtifactTypes().maybeCreate(ArtifactTypeDefinition.JAR_TYPE)
-                .getAttributes().attribute(REMAPPED, false);
+        // The jar type is created by the JVM plugins (jvm-ecosystem), which may be applied after this one
+        project.getDependencies().getArtifactTypes()
+                .matching(type -> ArtifactTypeDefinition.JAR_TYPE.equals(type.getName()))
+                .configureEach(type -> type.getAttributes().attribute(REMAPPED, false));
         project.getDependencies().registerTransform(JtsToKtsTransform.class, spec -> {
             spec.getFrom().attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.JAR_TYPE)
                     .attribute(REMAPPED, false);
