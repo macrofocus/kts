@@ -288,9 +288,9 @@ val jtsCompatSource = configurations.create("jtsCompatSource") { isTransitive = 
 dependencies {
     jtsCompatJts("org.locationtech.jts:jts-core:$jtsVersion")
     jtsCompatJunit("junit:junit:4.13.2")
-    // The versions of JTS's modules/tests
-    jtsCompatXmlLibraries("org.jdom:jdom2:2.0.6")
-    jtsCompatXmlLibraries("org.apache.commons:commons-lang3:3.7")
+    // The libraries of JTS's modules/tests (JTS pins jdom2 2.0.6 and commons-lang3 3.7; later releases are compatible)
+    jtsCompatXmlLibraries("org.jdom:jdom2:2.0.6.1")
+    jtsCompatXmlLibraries("org.apache.commons:commons-lang3:3.22.0")
     jtsCompatUnitTests("org.locationtech.jts:jts-core:$jtsVersion:tests")
     jtsCompatSource("locationtech:jts:$jtsVersion@zip")
 }
