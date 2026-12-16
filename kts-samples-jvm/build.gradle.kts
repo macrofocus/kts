@@ -15,6 +15,8 @@ plugins {
     scala
     groovy
 }
+// No dependency on anything from Macrofocus but KTS (checkStandalone)
+apply(from = file("../gradle/standalone.gradle.kts"))
 repositories {
     mavenCentral()
 }

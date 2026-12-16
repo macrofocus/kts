@@ -13,6 +13,8 @@
 plugins {
     id("org.jetbrains.dokka")
 }
+// No dependency on anything from Macrofocus but KTS (checkStandalone)
+apply(from = file("../gradle/standalone.gradle.kts"))
 
 dependencies {
     dokka(project(":kts-core"))
