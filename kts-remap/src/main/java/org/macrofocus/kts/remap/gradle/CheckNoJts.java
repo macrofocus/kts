@@ -27,6 +27,7 @@ import org.gradle.api.GradleException;
 import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.provider.SetProperty;
+import org.gradle.api.tasks.CacheableTask;
 import org.gradle.api.tasks.Classpath;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.OutputFile;
@@ -37,6 +38,7 @@ import org.macrofocus.kts.remap.JtsRemapper;
  * Fails when a classpath, once remapped, still holds classes of JTS (a library that shades it, which substitution
  * cannot replace) or classes that name its packages (a jar the remapping did not reach).
  */
+@CacheableTask
 public abstract class CheckNoJts extends DefaultTask {
     @Classpath
     public abstract ConfigurableFileCollection getClasspath();

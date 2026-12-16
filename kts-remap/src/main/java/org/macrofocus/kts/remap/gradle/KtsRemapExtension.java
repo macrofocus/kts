@@ -63,7 +63,7 @@ public abstract class KtsRemapExtension {
 
     /**
      * Resolves jts-core (and jts-io-common) to KTS in every configuration: a project path ({@code :kts-core}) or module
-     * coordinates ({@code org.macrofocus:kts-core:1.0.0}).
+     * coordinates ({@code org.macrofocus:kts-core:0.30.0}).
      */
     public void substituteJts(String replacement) {
         project.getConfigurations().configureEach(c -> c.getResolutionStrategy().dependencySubstitution(s -> {

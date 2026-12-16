@@ -62,10 +62,10 @@ moved from `org.locationtech.jts` to `org.macrofocus.kts`. `kts-remap` does it:
   JTS when they are resolved:
 
   ```kotlin
-  plugins { id("org.macrofocus.kts-remap") version "1.0.0" }
+  plugins { id("org.macrofocus.kts-remap") version "0.30.0" }
   ktsRemap {
       remapJvmClasspaths()                               // the compile and runtime classpaths of the JVM
-      substituteJts("org.macrofocus:kts-core-jvm:1.0.0") // jts-core and jts-io-common resolve to KTS
+      substituteJts("org.macrofocus:kts-core-jvm:0.30.0") // jts-core and jts-io-common resolve to KTS
   }
   ```
 
@@ -73,7 +73,7 @@ moved from `org.locationtech.jts` to `org.macrofocus.kts`. `kts-remap` does it:
   alone. Code that names JTS on purpose, in strings (the class names of serialized data, say), marks its class with an
   annotation named `KeepJtsNames`, of its own and in any package: the transform keeps its strings and `checkNoJts`
   accepts them;
-- on a jar: `java -jar kts-remap-1.0.0-cli.jar library.jar library-kts.jar` (`--reverse` moves KTS back to JTS).
+- on a jar: `java -jar kts-remap-0.30.0-cli.jar library.jar library-kts.jar` (`--reverse` moves KTS back to JTS).
 
 `kts-remap` is a separate build (`kts-remap/`), in Java with ASM as its only dependency.
 

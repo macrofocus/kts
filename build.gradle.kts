@@ -5,7 +5,7 @@ plugins {
     id("io.github.ben-manes.versions")
 }
 group = "org.macrofocus"
-version = "1.0.0"
+version = "0.30.0"
 repositories {
     mavenCentral()
 }
