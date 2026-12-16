@@ -18,6 +18,8 @@ plugins {
     // Its part of the API reference, which kts-api-reference aggregates
     id("org.jetbrains.dokka")
 }
+// No dependency on anything from Macrofocus but KTS (checkStandalone)
+apply(from = file("../gradle/standalone.gradle.kts"))
 repositories {
     mavenCentral()
 }

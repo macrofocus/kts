@@ -7,6 +7,8 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
+import java.security.MessageDigest
+
 plugins {
     kotlin("multiplatform")
 //    id("com.android.kotlin.multiplatform.library")
@@ -14,7 +16,11 @@ plugins {
     id("maven-publish")
     // The API reference of kts.macrofocus.com, which kts-api-reference aggregates
     id("org.jetbrains.dokka")
+    // jtsCompat: JTS's tests remapped to KTS
+    id("org.macrofocus.kts-remap")
 }
+// No dependency on anything from Macrofocus but KTS (checkStandalone)
+apply(from = file("../gradle/standalone.gradle.kts"))
 val ktsTargetAndroid = (project.findProperty("ktsTargetAndroid") as String?)?.toBoolean() ?: false
 val ktsTargetiOS = (project.findProperty("ktsTargetiOS") as String?)?.toBoolean() ?: false
 repositories {
@@ -237,67 +243,212 @@ tasks.named<Test>("jvmTest") {
     exclude("test/jts/fail/**", "test/jts/perf/**")
 }
 
-// Binary compatibility check against JTS: the JTS Java tests are compiled against the official
-// jts-core jar and the resulting classes are run once against jts-core and once against kts-core.
-// Any test that fails only with kts-core (typically NoSuchMethodError, IncompatibleClassChangeError,
-// IllegalAccessError, ...) is reported. Run with: ./gradlew :kts-core:jtsCompat
+// Compatibility with JTS, checked with JTS's own tests, as JTS publishes them, unchanged. Each suite runs twice: as
+// compiled by JTS against jts-core $jtsVersion (the baseline), and remapped to KTS by kts-remap (the same artifact
+// transform that lets libraries compiled against JTS, such as GeoTools, run on KTS) against kts-core:
+// - the unit tests: org.locationtech.jts:jts-core:$jtsVersion:tests from Maven Central (JtsCompatRunner);
+// - the XML conformance suite, every file of modules/tests/src/test/resources/testxml, with JTS's runner
+//   (org.locationtech.jtstest, modules/tests/src/main/java), neither of them published: from the archive of the release
+//   tag on GitHub, checked against its SHA-256 (JtsXmlCompatRunner);
+// - the API: every public or protected class and member of jts-core, and the serialized form of its Serializable
+//   classes, compared with KTS's (JtsApiCompat).
+// A test that passes with jts-core and not with kts-core, or an API difference, fails jtsCompat unless
+// jtsCompat-known.txt lists it, with the reason. Run with: ./gradlew :kts-core:jtsCompat
 val jtsVersion = "1.20.0"
+val jtsSourceSha256 = "2262ccc4a08991b163e331af54916c69c6fb2bc847c9c3dd2f9847d377a40e48"
+// The package of KTS, which JTS's tests are remapped to
+val ktsPackage = "org.locationtech.jts"
+ktsRemap.targetPackage.set(ktsPackage)
+
+repositories {
+    // The archive of a tag of github.com/locationtech/jts, as the module locationtech:jts:<tag>@zip
+    exclusiveContent {
+        forRepository {
+            ivy("https://github.com/") {
+                name = "GitHub archives"
+                patternLayout { artifact("[organisation]/[module]/archive/refs/tags/[revision].[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup("locationtech") }
+    }
+}
+
 val jtsCompatJts = configurations.create("jtsCompatJts")
 val jtsCompatJunit = configurations.create("jtsCompatJunit")
+val jtsCompatXmlLibraries = configurations.create("jtsCompatXmlLibraries")
+val jtsCompatUnitTests = configurations.create("jtsCompatUnitTests") { isTransitive = false }
+val jtsCompatSource = configurations.create("jtsCompatSource") { isTransitive = false }
 dependencies {
     jtsCompatJts("org.locationtech.jts:jts-core:$jtsVersion")
     jtsCompatJunit("junit:junit:4.13.2")
+    // The versions of JTS's modules/tests
+    jtsCompatXmlLibraries("org.jdom:jdom2:2.0.6")
+    jtsCompatXmlLibraries("org.apache.commons:commons-lang3:3.7")
+    jtsCompatUnitTests("org.locationtech.jts:jts-core:$jtsVersion:tests")
+    jtsCompatSource("locationtech:jts:$jtsVersion@zip")
 }
+fun FileCollection.remappedToKts(): FileCollection = (this as Configuration).incoming.artifactView {
+    attributes { attribute(org.macrofocus.kts.remap.gradle.KtsRemapPlugin.REMAPPED, true) }
+}.files
+
 val jtsCompatDir = layout.buildDirectory.dir("jtsCompat")
 
-val compileJtsCompatTests = tasks.register<JavaCompile>("compileJtsCompatTests") {
-    description = "Compiles the Java tests against jts-core $jtsVersion"
-    // AffineTransformationTest has been adapted to KTS and no longer compiles against JTS
-    source(fileTree("src/jvmTest/java") { exclude("**/AffineTransformationTest.java") }, "src/jtsCompat/java")
-    classpath = jtsCompatJts + jtsCompatJunit
-    destinationDirectory.set(jtsCompatDir.map { it.dir("classes") })
+val extractJtsTests = tasks.register<Sync>("extractJtsTests") {
+    description = "Extracts JTS's XML test runner and suite from the sources of JTS $jtsVersion"
+    val archive: FileCollection = jtsCompatSource
+    val sha256 = jtsSourceSha256
+    inputs.files(archive)
+    from({ zipTree(archive.singleFile) }) {
+        include("*/modules/tests/src/main/java/**", "*/modules/tests/src/test/resources/testxml/**")
+        // jts-<version>/modules/tests/src/main/java/... -> main/java/...
+        eachFile { relativePath = RelativePath(true, *relativePath.segments.drop(4).toTypedArray()) }
+        includeEmptyDirs = false
+    }
+    into(jtsCompatDir.map { it.dir("jts-tests") })
+    doFirst {
+        val digest = MessageDigest.getInstance("SHA-256").digest(archive.singleFile.readBytes())
+        val actual = digest.joinToString("") { "%02x".format(it) }
+        if (actual != sha256) {
+            throw GradleException("${archive.singleFile} has SHA-256 $actual, not $sha256")
+        }
+    }
+}
+val jtsXmlSuiteDir = extractJtsTests.map { File(it.destinationDir, "test/resources/testxml") }
+
+// The runners, with JTS's XML test runner, compiled against jts-core
+val compileJtsCompat = tasks.register<JavaCompile>("compileJtsCompat") {
+    description = "Compiles the runners of jtsCompat and JTS's XML test runner against jts-core $jtsVersion"
+    source(extractJtsTests.map { File(it.destinationDir, "main/java") }, "src/jtsCompat/java")
+    classpath = jtsCompatJts + jtsCompatJunit + jtsCompatXmlLibraries
+    destinationDirectory.set(jtsCompatDir.map { it.dir("runner-classes") })
     options.encoding = "UTF-8"
     options.compilerArgs.add("-nowarn")
     options.release.set(17)
 }
+val jtsCompatRunnerJar = tasks.register<Jar>("jtsCompatRunnerJar") {
+    from(compileJtsCompat)
+    archiveFileName.set("jts-compat-runner.jar")
+    destinationDirectory.set(jtsCompatDir)
+}
+val jtsCompatRunner = configurations.create("jtsCompatRunner")
+dependencies { jtsCompatRunner(files(jtsCompatRunnerJar)) }
 
-fun registerJtsCompatRun(name: String, implementation: FileCollection) = tasks.register<JavaExec>(name) {
-    description = "Runs the JTS-compiled Java tests against $name"
-    val classesDir = compileJtsCompatTests.flatMap { it.destinationDirectory }
-    val results = jtsCompatDir.map { it.file("$name.txt") }
-    val log = jtsCompatDir.map { it.file("$name.log") }
-    inputs.files(classesDir, implementation)
-    outputs.files(results, log)
-    classpath = files(classesDir, "src/jvmTest/resources") + jtsCompatJunit + implementation
-    mainClass.set("JtsCompatRunner")
-    workingDir = projectDir
+// The unit tests unpacked: they read their data (testdata/*.wkt) as files
+fun registerUnpack(name: String, jars: FileCollection, dir: String) = tasks.register<Sync>(name) {
+    from({ jars.files.map { zipTree(it) } })
+    into(jtsCompatDir.map { it.dir(dir) })
+}
+val unpackJtsUnitTests = registerUnpack("unpackJtsUnitTests", jtsCompatUnitTests, "unit-tests-jts")
+val unpackKtsUnitTests = registerUnpack("unpackKtsUnitTests", jtsCompatUnitTests.remappedToKts(), "unit-tests-kts")
+
+val ktsImplementation = files(tasks.named("jvmJar")) + configurations["jvmRuntimeClasspath"]
+
+fun registerJtsCompatRun(name: String, main: String, input: Provider<File>, classpath: FileCollection, workingDirectory: Provider<File>? = null) =
+    tasks.register<JavaExec>(name) {
+        description = "Runs $main for jtsCompat"
+        val results = jtsCompatDir.map { it.file("$name.txt") }
+        val log = jtsCompatDir.map { it.file("$name.log") }
+        inputs.files(input, classpath)
+        outputs.files(results, log)
+        this.classpath = classpath
+        mainClass.set(main)
+        workingDir = (workingDirectory ?: input).get()
+        maxHeapSize = "2g"
+        argumentProviders.add(CommandLineArgumentProvider {
+            listOf(input.get().path, results.get().asFile.path, log.get().asFile.path)
+        })
+    }
+val runner = files(jtsCompatRunnerJar)
+val runnerKts = jtsCompatRunner.remappedToKts()
+val unitJts = registerJtsCompatRun("unit-jts", "JtsCompatRunner", unpackJtsUnitTests.map { it.destinationDir },
+    files(unpackJtsUnitTests) + runner + jtsCompatJunit + jtsCompatJts, provider { projectDir })
+val unitKts = registerJtsCompatRun("unit-kts", "JtsCompatRunner", unpackKtsUnitTests.map { it.destinationDir },
+    files(unpackKtsUnitTests) + runnerKts + jtsCompatJunit + ktsImplementation, provider { projectDir })
+val xmlJts = registerJtsCompatRun("xml-jts", "JtsXmlCompatRunner", jtsXmlSuiteDir,
+    runner + jtsCompatXmlLibraries + jtsCompatJts)
+val xmlKts = registerJtsCompatRun("xml-kts", "JtsXmlCompatRunner", jtsXmlSuiteDir,
+    runnerKts + jtsCompatXmlLibraries + ktsImplementation)
+val apiCompat = tasks.register<JavaExec>("api") {
+    description = "Compares the API and the serialized forms of jts-core $jtsVersion and kts-core"
+    val results = jtsCompatDir.map { it.file("api.txt") }
+    val jts: FileCollection = jtsCompatJts
+    inputs.files(jts, runner, ktsImplementation)
+    outputs.file(results)
+    classpath = runner + ktsImplementation
+    mainClass.set("JtsApiCompat")
     argumentProviders.add(CommandLineArgumentProvider {
-        listOf(classesDir.get().asFile.path, results.get().asFile.path, log.get().asFile.path)
+        listOf(jts.singleFile.path, ktsPackage, results.get().asFile.path)
     })
 }
-val jtsCompatRunJts = registerJtsCompatRun("jts", jtsCompatJts)
-val jtsCompatRunKts = registerJtsCompatRun("kts", files(tasks.named("jvmJar")) + configurations["jvmRuntimeClasspath"])
+listOf(unitJts, unitKts, xmlJts, xmlKts, apiCompat).forEach { task ->
+    task.configure { group = null; onlyIf("isProduction is not set") { !project.hasProperty("isProduction") } }
+}
 
 tasks.register("jtsCompat") {
     group = "verification"
-    description = "Checks that kts-core can replace jts-core $jtsVersion for code compiled against JTS"
-    dependsOn(jtsCompatRunJts, jtsCompatRunKts)
-    val jtsResults = jtsCompatDir.map { it.file("jts.txt").asFile }
-    val ktsResults = jtsCompatDir.map { it.file("kts.txt").asFile }
+    description = "Checks kts-core against JTS's own tests and API (jts-core $jtsVersion)"
+    dependsOn(unitJts, unitKts, xmlJts, xmlKts, apiCompat)
+    val dir = jtsCompatDir.map { it.asFile }
+    val knownFile = file("jtsCompat-known.txt")
+    val ktsPrefix = "$ktsPackage."
+    inputs.file(knownFile)
+    val skip = project.hasProperty("isProduction")
+    onlyIf("isProduction is not set") { !skip }
     doLast {
-        val jts = jtsResults.get().readLines()
-        val kts = ktsResults.get().readLines()
-        val onlyKts = kts.filter { !it.startsWith("TOTAL") } - jts.toSet()
-        val onlyJts = jts.filter { !it.startsWith("TOTAL") } - kts.toSet()
-        logger.lifecycle("jts-core: ${jts.first()}, ${jts.size - 1} failures; kts-core: ${kts.first()}, ${kts.size - 1} failures")
-        if (onlyJts.isNotEmpty()) {
-            logger.lifecycle("Failing only with jts-core:\n" + onlyJts.joinToString("\n"))
+        // suite -> globs of test ids or API differences that may fail with kts-core only, from jtsCompat-known.txt
+        val known = knownFile.readLines().map { it.substringBefore(" #").trim() }
+            .filter { it.isNotEmpty() && !it.startsWith("#") }
+            .map { it.substringBefore(' ') to it.substringAfter(' ').trim() }
+        fun globRegex(glob: String) = Regex(glob.split('*').joinToString(".*") { Regex.escape(it) })
+        val knownRegexes = known.map { (suite, glob) -> Triple(suite, glob, globRegex(glob)) }
+        fun isKnown(suite: String, id: String) = knownRegexes.any { it.first == suite && it.third.matches(id) }
+        val usedKnown = mutableSetOf<Pair<String, String>>()
+        fun markUsed(suite: String, id: String) = knownRegexes.filter { it.first == suite && it.third.matches(id) }
+            .forEach { usedKnown += it.first to it.second }
+
+        // test id -> outcome (PASS, FAIL, EXC, IGNORED), the classes of KTS named as those of JTS
+        fun outcomes(name: String): Map<String, String> = File(dir.get(), "$name.txt").readLines()
+            .filter { it.isNotBlank() }
+            .associate { line ->
+                val fields = line.split('\t')
+                fields[1].replace(ktsPrefix, "org.locationtech.jts.") to fields[0]
+            }
+        val unknown = mutableListOf<String>()
+        for (suite in listOf("unit", "xml")) {
+            val jts = outcomes("$suite-jts")
+            val kts = outcomes("$suite-kts")
+            val regressions = (jts.keys + kts.keys).filter { id ->
+                val k = kts[id]
+                val j = jts[id]
+                k != "PASS" && k != "IGNORED" && j != k && !(j == null && k == null)
+            }.sorted()
+            val improvements = kts.filter { (id, k) -> k == "PASS" && jts[id] != null && jts[id] != "PASS" }.keys.sorted()
+            logger.lifecycle("$suite: ${jts.size} tests, jts-core passes ${jts.values.count { it == "PASS" }}, " +
+                "kts-core passes ${kts.values.count { it == "PASS" }}; ${regressions.size} fail only with kts-core " +
+                "(${regressions.count { isKnown(suite, it) }} known), ${improvements.size} pass only with kts-core")
+            regressions.forEach { if (isKnown(suite, it)) markUsed(suite, it) else unknown += "$suite $it (jts-core: ${jts[it] ?: "absent"}, kts-core: ${kts[it] ?: "absent"})" }
+            if (improvements.isNotEmpty()) logger.info("Passing only with kts-core ($suite):\n" + improvements.joinToString("\n"))
         }
-        if (onlyKts.isNotEmpty() || jts.first() != kts.first()) {
-            throw GradleException("Failing only with kts-core (see build/jtsCompat/kts.log):\n" + onlyKts.joinToString("\n"))
+        val ktsSlashed = ktsPrefix.replace('.', '/')
+        val api = File(dir.get(), "api.txt").readLines().filter { it.isNotBlank() }
+            .map { it.replace('\t', ' ').replace(ktsPrefix, "org.locationtech.jts.").replace(ktsSlashed, "org/locationtech/jts/") }
+        logger.lifecycle("api: ${api.size} differences (${api.count { isKnown("api", it) }} known)")
+        api.forEach { if (isKnown("api", it)) markUsed("api", it) else unknown += "api $it" }
+
+        val stale = known.filter { it !in usedKnown }
+        if (stale.isNotEmpty()) {
+            logger.lifecycle("No longer needed in jtsCompat-known.txt (${stale.size}):\n" +
+                stale.joinToString("\n") { "${it.first} ${it.second}" })
+        }
+        if (unknown.isNotEmpty()) {
+            File(dir.get(), "unknown.txt").writeText(unknown.joinToString("\n", postfix = "\n"))
+            throw GradleException("${unknown.size} incompatibilities with JTS that jtsCompat-known.txt does not list " +
+                "(all in build/jtsCompat/unknown.txt, logs in build/jtsCompat/*.log):\n" + unknown.take(40).joinToString("\n"))
         }
     }
 }
+tasks.named("check") { dependsOn("jtsCompat") }
 
 // The description of the module in the API reference (kts-api-reference)
 dokka {

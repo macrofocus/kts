@@ -1,4 +1,6 @@
 pluginManagement {
+    // org.macrofocus.kts-remap, for jtsCompat of kts-core
+    includeBuild("kts-remap")
     repositories {
         mavenCentral()
         gradlePluginPortal()

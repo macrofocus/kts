@@ -7,16 +7,20 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import org.junit.runner.Description;
 import org.junit.runner.JUnitCore;
-import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
+import org.junit.runner.notification.RunListener;
 
 /**
- * Runs every *Test class found in a directory and records each failure as
- * {@code FAIL <test> <exception class>}, so that runs against different
- * implementations (jts-core vs kts-core) can be compared.
+ * Runs every *Test class found in a directory (JTS's unit tests, as JTS compiled them, or remapped to KTS) and records
+ * the outcome of each test as {@code PASS <test>}, {@code FAIL <test> <exception class>} or {@code IGNORED <test>},
+ * so that runs against different implementations (jts-core and kts-core) can be compared test by test. A class that
+ * cannot be loaded or run is recorded as {@code FAIL LOADFAIL(<class>)} or {@code FAIL RUNFAIL(<class>)}.
  * <p>
  * Usage: {@code JtsCompatRunner <classesDir> <resultsFile> <logFile>}
  */
@@ -32,39 +36,62 @@ public class JtsCompatRunner {
           .forEach(classNames::add);
     }
 
-    List<String> results = new ArrayList<>();
+    Map<String, String> results = new TreeMap<>();
     PrintStream out = System.out;
     try (PrintStream log = new PrintStream(new FileOutputStream(args[2]), true, "UTF-8")) {
       // The tests print a lot; keep it out of the build output
       System.setOut(log);
       System.setErr(log);
       JUnitCore core = new JUnitCore();
-      int total = 0;
+      core.addListener(new RunListener() {
+        @Override
+        public void testStarted(Description d) {
+          results.put(d.getDisplayName(), "PASS");
+        }
+
+        @Override
+        public void testFailure(Failure f) {
+          results.put(f.getDescription().getDisplayName(), "FAIL\t" + f.getException().getClass().getName());
+          log.println("FAIL " + f.getDescription().getDisplayName());
+          f.getException().printStackTrace(log);
+        }
+
+        @Override
+        public void testAssumptionFailure(Failure f) {
+          results.put(f.getDescription().getDisplayName(), "IGNORED");
+        }
+
+        @Override
+        public void testIgnored(Description d) {
+          results.put(d.getDisplayName(), "IGNORED");
+        }
+      });
       for (String name : classNames) {
         Class<?> c;
         try {
           c = Class.forName(name);
         } catch (Throwable t) {
-          results.add("LOADFAIL\t" + name + "\t" + t.getClass().getName());
+          results.put("LOADFAIL(" + name + ")", "FAIL\t" + t.getClass().getName());
+          t.printStackTrace(log);
           continue;
         }
         if (Modifier.isAbstract(c.getModifiers())) continue;
         try {
-          Result r = core.run(c);
-          total += r.getRunCount();
-          for (Failure f : r.getFailures()) {
-            results.add("FAIL\t" + f.getDescription().getDisplayName() + "\t" + f.getException().getClass().getName());
-          }
+          core.run(c);
         } catch (Throwable t) {
-          results.add("RUNFAIL\t" + name + "\t" + t.getClass().getName());
+          results.put("RUNFAIL(" + name + ")", "FAIL\t" + t.getClass().getName());
+          t.printStackTrace(log);
         }
       }
-      results.sort(null);
-      results.add(0, "TOTAL\t" + total);
     } finally {
       System.setOut(out);
     }
-    Files.write(new File(args[1]).toPath(), results);
+    List<String> lines = new ArrayList<>();
+    results.forEach((test, outcome) -> {
+      int tab = outcome.indexOf('\t');
+      lines.add(tab < 0 ? outcome + "\t" + test : outcome.substring(0, tab) + "\t" + test + outcome.substring(tab));
+    });
+    Files.write(new File(args[1]).toPath(), lines);
     // Some tests leave non-daemon threads behind
     System.exit(0);
   }
