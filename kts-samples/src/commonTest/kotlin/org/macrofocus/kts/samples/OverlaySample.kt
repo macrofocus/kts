@@ -1,11 +1,11 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.overlayng.OverlayNG
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust
-import org.locationtech.jts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.overlayng.OverlayNG
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust
+import org.macrofocus.kts.operation.union.UnaryUnionOp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

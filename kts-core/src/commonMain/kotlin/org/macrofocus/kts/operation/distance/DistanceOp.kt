@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance
+package org.macrofocus.kts.operation.distance
 
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.algorithm.Distance.segmentToSegment
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.geom.util.PointExtracter
-import org.locationtech.jts.geom.util.PolygonExtracter
-import org.locationtech.jts.operation.distance.ConnectedElementLocationFilter.Companion.getLocations
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.algorithm.Distance.segmentToSegment
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.geom.util.PointExtracter
+import org.macrofocus.kts.geom.util.PolygonExtracter
+import org.macrofocus.kts.operation.distance.ConnectedElementLocationFilter.Companion.getLocations
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

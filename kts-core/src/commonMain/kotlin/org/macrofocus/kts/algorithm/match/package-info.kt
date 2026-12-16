@@ -11,4 +11,4 @@
 /**
  * Classes to compute matching metrics between geometries.
  */
-package org.locationtech.jts.algorithm.match
+package org.macrofocus.kts.algorithm.match

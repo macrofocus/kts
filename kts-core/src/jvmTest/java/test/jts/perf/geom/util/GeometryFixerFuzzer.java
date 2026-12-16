@@ -11,8 +11,8 @@
  */
 package test.jts.perf.geom.util;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.GeometryFixer;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.GeometryFixer;
 
 public class GeometryFixerFuzzer {
 

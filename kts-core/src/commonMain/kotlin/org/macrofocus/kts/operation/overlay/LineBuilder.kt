@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.geomgraph.DirectedEdgeStar
-import org.locationtech.jts.geomgraph.Edge
-import org.locationtech.jts.geomgraph.Node
-import org.locationtech.jts.util.Assert.isTrue
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.geomgraph.DirectedEdgeStar
+import org.macrofocus.kts.geomgraph.Edge
+import org.macrofocus.kts.geomgraph.Node
+import org.macrofocus.kts.util.Assert.isTrue
 
 /**
  * Forms JTS LineStrings out of a the graph of [DirectedEdge]s

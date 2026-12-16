@@ -1,9 +1,9 @@
-package org.locationtech.jts.algorithm.construct;
+package org.macrofocus.kts.algorithm.construct;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
 import test.jts.GeometryTestCase;
 
 public class LargestEmptyCircleTest extends GeometryTestCase {

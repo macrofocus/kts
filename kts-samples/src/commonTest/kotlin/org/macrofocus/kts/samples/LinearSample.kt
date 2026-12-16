@@ -1,10 +1,10 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.linearref.LengthIndexedLine
-import org.locationtech.jts.operation.linemerge.LineMerger
-import org.locationtech.jts.operation.polygonize.Polygonizer
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.linearref.LengthIndexedLine
+import org.macrofocus.kts.operation.linemerge.LineMerger
+import org.macrofocus.kts.operation.polygonize.Polygonizer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

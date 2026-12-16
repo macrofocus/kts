@@ -11,10 +11,10 @@
  */
 package test.jts.geom;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.LinearRing;
-import org.locationtech.jts.geom.Polygon;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.LinearRing;
+import org.macrofocus.kts.geom.Polygon;
 
 
 /**

@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.geom.Envelope
+import org.macrofocus.kts.geom.Envelope
 
 /**
  * The API for strategy classes implementing
@@ -31,7 +31,7 @@ interface TopologyPredicate {
     /**
      * Reports whether this predicate requires self-noding for
      * geometries which contain crossing edges
-     * (for example, [org.locationtech.jts.geom.LineString]s, or [org.locationtech.jts.geom.GeometryCollection]s
+     * (for example, [org.macrofocus.kts.geom.LineString]s, or [org.macrofocus.kts.geom.GeometryCollection]s
      * containing lines or polygons which may self-intersect).
      * Self-noding ensures that intersections are computed consistently
      * in cases which contain self-crossings and mutual crossings.
@@ -105,7 +105,7 @@ interface TopologyPredicate {
      * @param dimA the dimension of geometry A
      * @param dimB the dimension of geometry B
      *
-     * @see org.locationtech.jts.geom.Dimension
+     * @see org.macrofocus.kts.geom.Dimension
      */
     fun init(dimA: Int, dimB: Int) {
         //-- default if dimensions provide no information
@@ -125,9 +125,9 @@ interface TopologyPredicate {
 
     /**
      * Updates the entry in the DE-9IM intersection matrix
-     * for given [org.locationtech.jts.geom.Location]s in the input geometries.
+     * for given [org.macrofocus.kts.geom.Location]s in the input geometries.
      *
-     * If this method is called with a [org.locationtech.jts.geom.Dimension] value
+     * If this method is called with a [org.macrofocus.kts.geom.Dimension] value
      * which is less than the current value for the matrix entry,
      * the implementing class should avoid changing the entry
      * if this would cause information loss.
@@ -136,8 +136,8 @@ interface TopologyPredicate {
      * @param locB the location on the B axis of the matrix
      * @param dimension the dimension value for the entry
      *
-     * @see org.locationtech.jts.geom.Dimension
-     * @see org.locationtech.jts.geom.Location
+     * @see org.macrofocus.kts.geom.Dimension
+     * @see org.macrofocus.kts.geom.Location
      */
     fun updateDimension(locA: Int, locB: Int, dimension: Int)
 

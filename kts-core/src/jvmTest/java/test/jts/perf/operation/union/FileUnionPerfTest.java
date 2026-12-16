@@ -12,11 +12,11 @@
 
 package test.jts.perf.operation.union;
 
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.io.WKTFileReader;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.io.WKTFileReader;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
 import test.jts.TestFiles;
 
 import java.util.List;

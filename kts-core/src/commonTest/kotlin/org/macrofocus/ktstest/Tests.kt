@@ -1,4 +1,4 @@
-package org.locationtech.kts
+package org.macrofocus.ktstest
 
 import kotlin.math.abs
 import kotlin.test.asserter

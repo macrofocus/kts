@@ -11,5 +11,5 @@
 /**
  * Classes which implement topological predicates optimized for particular kinds of geometries.
  */
-package org.locationtech.jts.operation.predicate
+package org.macrofocus.kts.operation.predicate
 

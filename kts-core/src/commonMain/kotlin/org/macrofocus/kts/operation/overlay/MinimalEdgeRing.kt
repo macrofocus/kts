@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.geomgraph.EdgeRing
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.geomgraph.EdgeRing
 
 /**
  * A ring of [Edge]s with the property that no node
@@ -20,7 +20,7 @@ import org.locationtech.jts.geomgraph.EdgeRing
  * to represent polygons under the OGC SFS spatial data model.
  *
  * @version 1.7
- * @see org.locationtech.jts.operation.overlay.MaximalEdgeRing
+ * @see org.macrofocus.kts.operation.overlay.MaximalEdgeRing
  */
 class MinimalEdgeRing(start: DirectedEdge?, geometryFactory: GeometryFactory?) : EdgeRing(start, geometryFactory!!) {
     override fun getNext(de: DirectedEdge): DirectedEdge? {

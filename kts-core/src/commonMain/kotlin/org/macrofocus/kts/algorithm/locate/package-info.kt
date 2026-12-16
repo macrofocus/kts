@@ -11,5 +11,5 @@
 /**
  * Classes to determine the topological location of points in geometries.
  */
-package org.locationtech.jts.algorithm.locate
+package org.macrofocus.kts.algorithm.locate
 

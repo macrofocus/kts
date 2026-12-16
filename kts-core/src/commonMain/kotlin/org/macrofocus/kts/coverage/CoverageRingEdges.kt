@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Polygon
 import kotlin.jvm.JvmStatic
 
 /**

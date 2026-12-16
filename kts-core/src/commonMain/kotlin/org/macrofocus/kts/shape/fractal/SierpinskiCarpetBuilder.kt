@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape.fractal
+package org.macrofocus.kts.shape.fractal
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.log
-import org.locationtech.jts.shape.GeometricShapeBuilder
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.log
+import org.macrofocus.kts.shape.GeometricShapeBuilder
 import kotlin.jvm.JvmStatic
 
 class SierpinskiCarpetBuilder(geomFactory: GeometryFactory) : GeometricShapeBuilder(geomFactory) {

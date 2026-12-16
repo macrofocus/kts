@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory
-import org.locationtech.jts.geom.util.GeometryEditor
-import org.locationtech.jts.legacy.Serializable
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.impl.CoordinateArraySequenceFactory
+import org.macrofocus.kts.geom.util.GeometryEditor
+import org.macrofocus.kts.legacy.Serializable
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.reflect.KClass

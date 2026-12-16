@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.copyDeep
-import org.locationtech.jts.geom.CoordinateArrays.toCoordinateArray
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.Vertex
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.copyDeep
+import org.macrofocus.kts.geom.CoordinateArrays.toCoordinateArray
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.Vertex
 import kotlin.jvm.JvmStatic
 
 /**

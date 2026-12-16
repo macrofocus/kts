@@ -12,13 +12,13 @@
 
 package test.jts.perf.dissolve;
 
-import org.locationtech.jts.dissolve.LineDissolver;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.util.LinearComponentExtracter;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.operation.linemerge.LineMerger;
-import org.locationtech.jts.util.Memory;
+import org.macrofocus.kts.dissolve.LineDissolver;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.util.LinearComponentExtracter;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.operation.linemerge.LineMerger;
+import org.macrofocus.kts.util.Memory;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 import test.jts.util.IOUtil;

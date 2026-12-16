@@ -33,16 +33,53 @@ The KTS Topology Suite is a Kotlin library of spatial predicates and functions f
 
 ### JVM
 
-Note: will also run all the Java tests located in `kts-core/src/jvmTest/java/org/locationtech/jts`.
+Note: will also run all the Java tests located in `kts-core/src/jvmTest/java/org/macrofocus/kts`.
 
 ` ./gradlew :kts-core:jvmTest`
 
-### Binary compatibility with JTS (JVM)
+### Compatibility with JTS (JVM)
 
-Compiles the Java tests against the official jts-core jar, runs the resulting classes once against jts-core and once
-against kts-core, and fails if any test fails only with kts-core (e.g. `NoSuchMethodError`).
+KTS declares its classes in `org.macrofocus.kts`, with the subpackages, class names and signatures of JTS
+(`org.locationtech.jts.geom.Geometry` is `org.macrofocus.kts.geom.Geometry`). `jtsCompat` runs JTS's own tests, as
+JTS publishes them, unchanged:
+
+- the unit tests (`org.locationtech.jts:jts-core:1.20.0:tests`, Maven Central);
+- the XML conformance suite, every file, with JTS's test runner (from the sources of the 1.20.0 tag, checked against
+  their SHA-256).
+
+Each suite runs once as compiled against jts-core, and once remapped to KTS by `kts-remap` against kts-core. The task
+also compares the API of jts-core with KTS's (classes, members, supertypes, finality, serialized forms). It fails if a
+test fails only with KTS, or on an API difference, unless `kts-core/jtsCompat-known.txt` lists it with the reason.
 
 ` ./gradlew :kts-core:jtsCompat`
+
+### Libraries compiled against JTS (kts-remap)
+
+A library compiled against JTS (GeoTools, Kotlin DataFrame's `dataframe-geo`, ...) runs on KTS once its bytecode is
+moved from `org.locationtech.jts` to `org.macrofocus.kts`. `kts-remap` does it:
+
+- in a Gradle build, with the plugin `org.macrofocus.kts-remap`, an artifact transform that rewrites the jars that name
+  JTS when they are resolved:
+
+  ```kotlin
+  plugins { id("org.macrofocus.kts-remap") version "1.0.0" }
+  ktsRemap {
+      remapJvmClasspaths()                               // the compile and runtime classpaths of the JVM
+      substituteJts("org.macrofocus:kts-core-jvm:1.0.0") // jts-core and jts-io-common resolve to KTS
+  }
+  ```
+
+  `checkNoJts` (part of `check`) then fails if a runtime classpath still holds or names JTS. Android variants are left
+  alone. Code that names JTS on purpose, in strings (the class names of serialized data, say), marks its class with an
+  annotation named `KeepJtsNames`, of its own and in any package: the transform keeps its strings and `checkNoJts`
+  accepts them;
+- on a jar: `java -jar kts-remap-1.0.0-cli.jar library.jar library-kts.jar` (`--reverse` moves KTS back to JTS).
+
+`kts-remap` is a separate build (`kts-remap/`), in Java with ASM as its only dependency.
+
+### Dependencies
+
+KTS depends on nothing from Macrofocus but itself: `checkStandalone` (part of `check`) fails otherwise.
 
 ### JavaScript
 

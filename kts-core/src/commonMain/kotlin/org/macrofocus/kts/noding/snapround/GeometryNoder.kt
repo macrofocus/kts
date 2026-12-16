@@ -9,17 +9,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.util.LinearComponentExtracter
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.Noder
-import org.locationtech.jts.noding.NodingValidator
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.util.LinearComponentExtracter
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.Noder
+import org.macrofocus.kts.noding.NodingValidator
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Nodes the linework in a list of [Geometry]s using Snap-Rounding

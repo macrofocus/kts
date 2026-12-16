@@ -1,6 +1,6 @@
 ;; tag::clojure[]
-(import '(org.locationtech.jts.geom GeometryFactory Coordinate)
-        '(org.locationtech.jts.io WKTReader))
+(import '(org.macrofocus.kts.geom GeometryFactory Coordinate)
+        '(org.macrofocus.kts.io WKTReader))
 
 (def factory (GeometryFactory.))
 (def reader (WKTReader. factory))

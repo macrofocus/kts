@@ -8,7 +8,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.kdtree
+package org.macrofocus.kts.index.kdtree
 
 /**
  * A visitor for [KdNode]s in a [KdTree] index.

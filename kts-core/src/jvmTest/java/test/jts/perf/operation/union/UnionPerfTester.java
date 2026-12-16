@@ -13,14 +13,14 @@
 package test.jts.perf.operation.union;
 
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.operation.union.CascadedPolygonUnion;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.operation.union.CascadedPolygonUnion;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.Iterator;
 import java.util.List;

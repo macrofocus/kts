@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.impl
+package org.macrofocus.kts.geom.impl
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateSequences.toString
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Serializable
-import org.locationtech.jts.legacy.SoftReference
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateSequences.toString
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Serializable
+import org.macrofocus.kts.legacy.SoftReference
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.Transient
 import kotlin.jvm.JvmField

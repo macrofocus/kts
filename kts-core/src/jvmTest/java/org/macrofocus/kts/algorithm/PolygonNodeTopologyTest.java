@@ -1,7 +1,7 @@
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.LineString;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.LineString;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

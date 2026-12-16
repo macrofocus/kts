@@ -1,9 +1,9 @@
-package org.locationtech.jts.operation.overlay;
+package org.macrofocus.kts.operation.overlay;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.io.WKTReader;
 import test.jts.GeometryTestCase;
 
 import java.util.Arrays;

@@ -1,8 +1,8 @@
-package org.locationtech.jts.awt;
+package org.macrofocus.kts.awt;
 
 import java.awt.Shape;
 
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

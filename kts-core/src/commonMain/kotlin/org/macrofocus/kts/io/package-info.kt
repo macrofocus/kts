@@ -21,5 +21,5 @@
  * OpenGIS Simple Features Specification for SQL</A>
  *
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 

@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.hprtree
+package org.macrofocus.kts.index.hprtree
 
-import org.locationtech.jts.geom.Envelope
+import org.macrofocus.kts.geom.Envelope
 
 class Item(val envelope: Envelope, val item: Any) {
 

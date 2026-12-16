@@ -12,10 +12,10 @@
 
 package test.jts.util;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTFileReader;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTFileReader;
+import org.macrofocus.kts.io.WKTReader;
 
 import java.io.IOException;
 import java.io.Reader;

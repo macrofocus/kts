@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape;
+package org.macrofocus.kts.shape;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 import test.jts.GeometryTestCase;
 
 /**

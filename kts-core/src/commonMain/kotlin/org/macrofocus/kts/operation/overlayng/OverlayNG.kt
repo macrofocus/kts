@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.noding.Noder
-import org.locationtech.jts.noding.snap.SnappingNoder
-import org.locationtech.jts.noding.snapround.SnapRoundingNoder
-import org.locationtech.jts.operation.overlay.OverlayOp
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.noding.Noder
+import org.macrofocus.kts.noding.snap.SnappingNoder
+import org.macrofocus.kts.noding.snapround.SnapRoundingNoder
+import org.macrofocus.kts.operation.overlay.OverlayOp
 import kotlin.jvm.JvmStatic
 
 /**

@@ -1,4 +1,4 @@
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 /**
  * Marks the JVM method generated from the annotated function as `synchronized`, meaning that the method

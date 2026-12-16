@@ -1,14 +1,14 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.index.hprtree.HPRtree
-import org.locationtech.jts.index.kdtree.KdTree
-import org.locationtech.jts.index.quadtree.Quadtree
-import org.locationtech.jts.index.strtree.GeometryItemDistance
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.index.hprtree.HPRtree
+import org.macrofocus.kts.index.kdtree.KdTree
+import org.macrofocus.kts.index.quadtree.Quadtree
+import org.macrofocus.kts.index.strtree.GeometryItemDistance
+import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals

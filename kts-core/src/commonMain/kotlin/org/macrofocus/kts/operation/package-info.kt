@@ -11,5 +11,5 @@
 /**
  * Provides classes for implementing operations on geometries
  */
-package org.locationtech.jts.operation
+package org.macrofocus.kts.operation
 

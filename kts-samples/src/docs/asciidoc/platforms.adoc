@@ -3,30 +3,43 @@
 
 [[jvm]]
 [.split]
-== The JVM: a drop-in replacement for JTS
+== The JVM: JTS in the packages of KTS
 
 [[binary-compatibility]]
-=== Binary compatibility
+=== Compatibility with JTS
 
-On the JVM, `kts-core` declares the same classes as `jts-core` {jts-version}, in the same packages, with the same
-fields, methods and constructors, static where JTS has them static (`@JvmStatic`, `@JvmField`, `@JvmOverloads` in the
-Kotlin source). A class compiled against JTS therefore links against KTS. The build of KTS checks it with the Gradle task
-`jtsCompat`: it compiles the Java test suite of JTS against the official `jts-core` jar, runs the class files once
-against `jts-core` and once against `kts-core`, and fails if any test fails only with KTS.
+On the JVM, `kts-core` declares the classes of `jts-core` {jts-version} in `org.macrofocus.kts`, with JTS' subpackages
+and class names (`org.locationtech.jts.geom.Geometry` is `org.macrofocus.kts.geom.Geometry`), and the same fields,
+methods and constructors, static where JTS has them static (`@JvmStatic`, `@JvmField`, `@JvmOverloads` in the Kotlin
+source). Only the package differs, so bytecode compiled against JTS links against KTS once its references are moved
+from `org.locationtech.jts` to `org.macrofocus.kts`, which `kts-remap` does (<<installation>>).
+
+The build of KTS checks this with the Gradle task `jtsCompat`, on JTS' own tests as JTS publishes them, unchanged: its
+unit tests (`jts-core:{jts-version}:tests`) and its XML conformance suite with its test runner, every file. Each runs once
+as compiled against `jts-core` and once remapped by `kts-remap` against `kts-core`, and the two are compared test by
+test. `jtsCompat` also compares the API of `jts-core` with KTS' (classes, members, supertypes, finality and serialized
+forms). What differs is listed, with the reason, in `kts-core/jtsCompat-known.txt`, and anything else fails the build.
 
 What this gives:
 
-* Java code written for JTS compiles and runs on KTS unchanged, imports included (<<languages>>).
-* Libraries compiled against JTS run on KTS without being recompiled: replace `jts-core` by `kts-core-jvm` with a
-  dependency substitution or an exclusion (<<installation>>), so that only KTS is on the classpath. This is how the
-  products of Macrofocus run GeoTools' referencing and Kotlin DataFrame's `dataframe-geo` on KTS.
-* `jts-io-common` (GeoJSON, WKB in other dialects) and other JTS modules compiled against `jts-core` run on KTS too.
+* Java code written for JTS compiles and runs on KTS with its imports changed (<<languages>>).
+* Libraries compiled against JTS run on KTS without being recompiled: the Gradle plugin `org.macrofocus.kts-remap`
+  rewrites them when Gradle resolves them and resolves `jts-core` to `kts-core-jvm` (<<installation>>), so that only KTS
+  is on the classpath. This is how the products of Macrofocus run GeoTools' referencing and Kotlin DataFrame's
+  `dataframe-geo` on KTS.
+* `jts-io-common` (GeoJSON, WKB in other dialects) and other JTS modules compiled against `jts-core` run on KTS the
+  same way.
 
 What it does not give:
 
 * **Kotlin code compiled against KTS does not run against `jts-core`.** Kotlin calls a static method of KTS through its
   companion object (`WKBReader.Companion.hexToBytes`), and a constructor with default arguments through a synthetic
-  constructor, neither of which JTS has. Compatibility goes one way: from JTS to KTS.
+  constructor, neither of which JTS has.
+* **Subclasses.** Many classes and methods that JTS leaves open are final in KTS (Kotlin's default), and some of JTS'
+  protected fields are Kotlin properties: a library that extends those classes does not load on KTS.
+  `jtsCompat-known.txt` lists them.
+* **Java serialization.** Some serialized forms differ from JTS' (`serialVersionUID`, field names): objects that JTS
+  serialized cannot always be read by KTS.
 * The classes of JTS that depend on AWT (`org.locationtech.jts.awt`: `ShapeWriter`, `ShapeReader`) are not part of KTS.
   `kts-kotlin`'s `emitPath` draws to any API instead (<<paths>>).
 
@@ -134,7 +147,7 @@ Properties:: Getters without arguments are Kotlin properties: `area`, `length`, 
 Statics:: Static methods are functions of companion objects: `WKBReader.hexToBytes(…)`,
   `PreparedGeometryFactory.prepare(…)`, `GeometryFixer.fix(…)` read the same in Kotlin and Java.
 Platform classes:: Off the JVM, KTS has its own `Reader`, `Writer`, `IOException` and `ParseException` in
-  `org.locationtech.jts.io`; on the JVM they are the classes of `java.io`. `WKBWriter`, GML 2, KML, `WKTFileReader`
+  `org.macrofocus.kts.io`; on the JVM they are the classes of `java.io`. `WKBWriter`, GML 2, KML, `WKTFileReader`
   and `OctagonalEnvelope` are on the JVM only. `clone()` is replaced by `copy()` off the JVM.
 Floating point:: Results are the same on every platform, as the arithmetic is IEEE 754 everywhere. Where JTS iterates
   a hash map, the order of iteration can differ between the JVM and the other platforms, and so can a result that

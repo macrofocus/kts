@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.geom.Dimension.toDimensionSymbol
-import org.locationtech.jts.geom.Dimension.toDimensionValue
+import org.macrofocus.kts.geom.Dimension.toDimensionSymbol
+import org.macrofocus.kts.geom.Dimension.toDimensionValue
 import kotlin.jvm.JvmStatic
 
 /**

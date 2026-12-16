@@ -10,7 +10,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io;
+package org.macrofocus.kts.io;
 
 import java.io.IOException;
 import java.io.OutputStream;

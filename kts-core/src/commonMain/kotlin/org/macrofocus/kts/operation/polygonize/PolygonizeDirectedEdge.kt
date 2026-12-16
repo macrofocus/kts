@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.planargraph.DirectedEdge
-import org.locationtech.jts.planargraph.Node
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.planargraph.DirectedEdge
+import org.macrofocus.kts.planargraph.Node
 
 /**
  * A [DirectedEdge] of a [PolygonizeGraph], which represents

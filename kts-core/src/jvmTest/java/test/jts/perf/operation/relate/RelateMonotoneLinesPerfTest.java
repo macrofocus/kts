@@ -12,10 +12,10 @@
 
 package test.jts.perf.operation.relate;
 
-import org.locationtech.jts.densify.Densifier;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.operation.relate.RelateOp;
+import org.macrofocus.kts.densify.Densifier;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.operation.relate.RelateOp;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 import test.jts.util.IOUtil;

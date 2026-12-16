@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.construct
+package org.macrofocus.kts.algorithm.construct
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.util.PolygonalExtracter
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.util.PolygonalExtracter
+import org.macrofocus.kts.index.strtree.STRtree
 
 /**
  * Determines the location of a point in the polygonal elements of a geometry.

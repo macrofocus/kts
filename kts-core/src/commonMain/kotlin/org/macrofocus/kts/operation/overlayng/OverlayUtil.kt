@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
+import org.macrofocus.kts.util.Assert
 
 /**
  * Utility methods for overlay processing.

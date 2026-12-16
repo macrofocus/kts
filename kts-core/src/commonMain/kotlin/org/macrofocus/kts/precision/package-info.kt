@@ -12,5 +12,5 @@
  * Provides classes for analyzing and
  * manipulating the precision of Geometries.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 

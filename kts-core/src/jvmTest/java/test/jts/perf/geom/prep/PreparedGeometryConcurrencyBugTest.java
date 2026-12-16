@@ -2,13 +2,13 @@ package test.jts.perf.geom.prep;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.prep.PreparedGeometry;
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Point;
+import org.macrofocus.kts.geom.prep.PreparedGeometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory;
+import org.macrofocus.kts.io.WKTReader;
 
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * Tests race condition in {@link org.locationtech.jts.index.intervalrtree.SortedPackedIntervalRTree}.
+ * Tests race condition in {@link org.macrofocus.kts.index.intervalrtree.SortedPackedIntervalRTree}.
  * See https://github.com/locationtech/jts/pull/746
  * 
  * To achieve maximum reproducibility

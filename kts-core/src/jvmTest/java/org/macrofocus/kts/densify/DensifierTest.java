@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.densify;
+package org.macrofocus.kts.densify;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 import test.jts.GeometryTestCase;
 
 public class DensifierTest extends GeometryTestCase {

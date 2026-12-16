@@ -1,7 +1,7 @@
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math
 import test.kts.GeometryTestCase
 import test.kts.GeometryTestData
 import kotlin.test.Test

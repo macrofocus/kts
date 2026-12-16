@@ -29,7 +29,7 @@ repositories {
     mavenCentral()
 }
 group = "org.macrofocus"
-version = "0.25.0"
+version = "1.0.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -230,6 +230,12 @@ if(ktsTargetAndroid) {
 //}
 //tasks.getByName("build").dependsOn(packForXcode)
 
+// The module name of the JVM jar, for the module path (kts-kotlin also declares the package org.macrofocus.kts: the two
+// jars cannot both be named modules there, only on the class path)
+tasks.named<Jar>("jvmJar") {
+    manifest { attributes("Automatic-Module-Name" to "org.macrofocus.kts") }
+}
+
 tasks.getByName("jvmTest") {
     val skipTestsProvider = project.hasProperty("isProduction")
     onlyIf("mySkipTests property is not set") {
@@ -257,7 +263,7 @@ tasks.named<Test>("jvmTest") {
 val jtsVersion = "1.20.0"
 val jtsSourceSha256 = "2262ccc4a08991b163e331af54916c69c6fb2bc847c9c3dd2f9847d377a40e48"
 // The package of KTS, which JTS's tests are remapped to
-val ktsPackage = "org.locationtech.jts"
+val ktsPackage = "org.macrofocus.kts"
 ktsRemap.targetPackage.set(ktsPackage)
 
 repositories {

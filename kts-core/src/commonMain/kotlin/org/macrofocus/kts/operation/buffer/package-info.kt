@@ -11,5 +11,5 @@
 /**
  * Provides classes for computing buffers of geometries
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 

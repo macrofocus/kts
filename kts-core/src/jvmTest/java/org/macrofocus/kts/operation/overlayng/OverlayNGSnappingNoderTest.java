@@ -9,20 +9,20 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.DIFFERENCE;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.INTERSECTION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.UNION;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.noding.Noder;
-import org.locationtech.jts.noding.ValidatingNoder;
-import org.locationtech.jts.noding.snap.SnappingNoder;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.noding.Noder;
+import org.macrofocus.kts.noding.ValidatingNoder;
+import org.macrofocus.kts.noding.snap.SnappingNoder;
 import test.jts.GeometryTestCase;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.UNION;
 
 /**
  * Tests {@link OverlayNG} using the {@link SnappingNoder}.

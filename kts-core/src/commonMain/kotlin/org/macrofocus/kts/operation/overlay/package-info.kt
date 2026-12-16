@@ -12,7 +12,7 @@
  * Contains classes that perform a topological overlay to compute boolean spatial functions.
  * <P>
  * The Overlay Algorithm is used in spatial analysis methods for computing set-theoretic
- * operations (boolean combinations) of input [org.locationtech.jts.geom.Geometry]s. The algorithm for
+ * operations (boolean combinations) of input [org.macrofocus.kts.geom.Geometry]s. The algorithm for
  * computing the overlay uses the intersection operations supported by topology graphs.
  * To compute an overlay it is necessary to explicitly compute the resultant graph formed
  * by the computed intersections.
@@ -37,5 +37,5 @@
  * OpenGIS Simple Features Specification for SQL</A>
  *
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 

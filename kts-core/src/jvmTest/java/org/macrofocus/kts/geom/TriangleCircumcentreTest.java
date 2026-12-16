@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.io.WKTWriter;
+import org.macrofocus.kts.io.WKTWriter;
 import test.jts.GeometryTestCase;
 
 public class TriangleCircumcentreTest extends GeometryTestCase {

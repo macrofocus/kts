@@ -11,4 +11,4 @@
 /**
  * Implementations of interfaces for geometric structures.
  */
-package org.locationtech.jts.geom.impl
+package org.macrofocus.kts.geom.impl

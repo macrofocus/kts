@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relate
+package org.macrofocus.kts.operation.relate
 
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geomgraph.*
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geomgraph.*
 
 /**
  * @version 1.7

@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.GeometryFactory.Companion.toPointArray
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.GeometryFactory.Companion.toPointArray
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.legacy.Math
 import kotlin.jvm.JvmField
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -127,8 +127,8 @@ class MiscellaneousTest {
         list.add(geometryFactory.createPoint(Coordinate(0.0, 10.0)))
         list.add(geometryFactory.createPoint(Coordinate(0.0, 0.0)))
         val points = toPointArray(list)
-        org.locationtech.kts.assertEquals(10.0, points[1].x, 1E-1)
-        org.locationtech.kts.assertEquals(0.0, points[1].y, 1E-1)
+        org.macrofocus.ktstest.assertEquals(10.0, points[1].x, 1E-1)
+        org.macrofocus.ktstest.assertEquals(0.0, points[1].y, 1E-1)
     }
 
     @Throws(Exception::class)
@@ -455,8 +455,8 @@ class MiscellaneousTest {
         assertTrue(!Math.isNaN(c1.y))
         assertTrue(Math.isNaN(c1.z))
         val c2 = Coordinate(3.0, 4.0)
-        org.locationtech.kts.assertEquals(3.0, c2.x, 1E-10)
-        org.locationtech.kts.assertEquals(4.0, c2.y, 1E-10)
+        org.macrofocus.ktstest.assertEquals(3.0, c2.x, 1E-10)
+        org.macrofocus.ktstest.assertEquals(4.0, c2.y, 1E-10)
         assertTrue(Math.isNaN(c2.z))
         assertEquals(c1, c1)
         assertEquals(c2, c2)

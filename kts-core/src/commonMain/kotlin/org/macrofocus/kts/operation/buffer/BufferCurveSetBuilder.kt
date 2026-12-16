@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.algorithm.Distance.pointToSegmentString
-import org.locationtech.jts.algorithm.Orientation.isCCWArea
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.isRing
-import org.locationtech.jts.geom.CoordinateArrays.removeRepeatedOrInvalidPoints
-import org.locationtech.jts.geom.Position.opposite
-import org.locationtech.jts.geomgraph.Label
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.min
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.algorithm.Distance.pointToSegmentString
+import org.macrofocus.kts.algorithm.Orientation.isCCWArea
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.isRing
+import org.macrofocus.kts.geom.CoordinateArrays.removeRepeatedOrInvalidPoints
+import org.macrofocus.kts.geom.Position.opposite
+import org.macrofocus.kts.geomgraph.Label
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.min
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * @version 1.7

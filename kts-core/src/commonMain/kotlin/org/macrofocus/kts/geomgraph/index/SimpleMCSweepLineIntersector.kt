@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph.index
+package org.macrofocus.kts.geomgraph.index
 
 /**
  * @version 1.7
  */
-import org.locationtech.jts.geomgraph.Edge
+import org.macrofocus.kts.geomgraph.Edge
 
 /**
  * Finds all intersections in one or two sets of edges,

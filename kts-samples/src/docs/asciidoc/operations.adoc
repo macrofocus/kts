@@ -44,7 +44,7 @@ include::{kotlin}/PredicatesSample.kt[tag=prepared,indent=0]
 [[relate-ng]]
 === RelateNG
 
-`RelateNG` (`org.locationtech.jts.operation.relateng`) is the newer engine of predicates of JTS 1.20: it evaluates a
+`RelateNG` (`org.macrofocus.kts.operation.relateng`) is the newer engine of predicates of JTS 1.20: it evaluates a
 predicate without computing the whole matrix, stops as soon as the answer is known, supports
 `GeometryCollection` arguments, and can be prepared:
 
@@ -124,7 +124,7 @@ A negative distance shrinks a polygon, as a setback from the edges of a plot; na
 include::{kotlin}/BufferSample.kt[tag=negative,indent=0]
 ----
 
-The buffer of a line is a polygon, of a point a circle. `OffsetCurve` (`org.locationtech.jts.operation.buffer`) gives
+The buffer of a line is a polygon, of a point a circle. `OffsetCurve` (`org.macrofocus.kts.operation.buffer`) gives
 a line at a distance from another instead of an area, and `VariableBuffer` a buffer whose distance changes along a
 line. In `kts-kotlin`, `geometry.buffer(d) { endCap = EndCap.Flat }` names the parameters (<<operators>>) and
 `bufferMeters` buffers longitude and latitude by meters (<<geography>>).
@@ -151,7 +151,7 @@ The centroid of a concave polygon can fall outside it; the interior point is alw
 include::{kotlin}/MeasuresSample.kt[tag=distance,indent=0]
 ----
 
-`DiscreteHausdorffDistance` and `DiscreteFrechetDistance` (`org.locationtech.jts.algorithm.distance`) measure how far
+`DiscreteHausdorffDistance` and `DiscreteFrechetDistance` (`org.macrofocus.kts.algorithm.distance`) measure how far
 apart two shapes are, e.g. to compare a simplified line to its original.
 
 [[hulls]]
@@ -254,7 +254,7 @@ include::{kotlin}/TriangulationSample.kt[tag=delaunay,indent=0]
 include::{kotlin}/TriangulationSample.kt[tag=polygon-triangulation,indent=0]
 ----
 
-`ConstrainedDelaunayTriangulator` (`org.locationtech.jts.triangulate.polygon`) triangulates polygons with better
+`ConstrainedDelaunayTriangulator` (`org.macrofocus.kts.triangulate.polygon`) triangulates polygons with better
 shaped triangles.
 
 [[lines]]
@@ -285,7 +285,7 @@ every intersection.
 == Polygonal coverages
 
 A coverage is a set of polygons that share their edges exactly, with neither gaps nor overlaps: administrative
-regions, cadastral parcels, land use. The `org.locationtech.jts.coverage` package validates coverages, simplifies them
+regions, cadastral parcels, land use. The `org.macrofocus.kts.coverage` package validates coverages, simplifies them
 while keeping their edges shared, and unions them far faster than a general union:
 
 [source,kotlin]

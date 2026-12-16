@@ -8,17 +8,17 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.LinkedList
-import org.locationtech.jts.legacy.TreeSet
-import org.locationtech.jts.planargraph.DirectedEdge
-import org.locationtech.jts.planargraph.GraphComponent
-import org.locationtech.jts.planargraph.Node
-import org.locationtech.jts.planargraph.Subgraph
-import org.locationtech.jts.planargraph.algorithm.ConnectedSubgraphFinder
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.LinkedList
+import org.macrofocus.kts.legacy.TreeSet
+import org.macrofocus.kts.planargraph.DirectedEdge
+import org.macrofocus.kts.planargraph.GraphComponent
+import org.macrofocus.kts.planargraph.Node
+import org.macrofocus.kts.planargraph.Subgraph
+import org.macrofocus.kts.planargraph.algorithm.ConnectedSubgraphFinder
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmStatic
 
 /**

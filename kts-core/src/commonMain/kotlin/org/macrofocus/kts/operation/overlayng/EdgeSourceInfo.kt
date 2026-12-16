@@ -10,9 +10,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Dimension
+import org.macrofocus.kts.geom.Dimension
 
 /**
  * Records topological information about an

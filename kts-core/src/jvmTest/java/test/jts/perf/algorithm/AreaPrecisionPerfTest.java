@@ -12,7 +12,7 @@
 
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 
 public class AreaPrecisionPerfTest
 {

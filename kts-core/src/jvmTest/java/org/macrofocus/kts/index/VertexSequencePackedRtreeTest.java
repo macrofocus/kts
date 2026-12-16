@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index;
+package org.macrofocus.kts.index;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Envelope;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Envelope;
 
 public class VertexSequencePackedRtreeTest extends TestCase {
   public static void main(String args[]) {

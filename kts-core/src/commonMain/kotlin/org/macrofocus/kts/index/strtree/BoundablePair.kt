@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.strtree.EnvelopeDistance.maximumDistance
-import org.locationtech.jts.legacy.queue.PriorityQueue
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.strtree.EnvelopeDistance.maximumDistance
+import org.macrofocus.kts.legacy.queue.PriorityQueue
 
 /**
  * A pair of [Boundable]s, whose leaf items

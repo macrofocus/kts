@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate;
+package org.macrofocus.kts.triangulate;
 
-import org.locationtech.jts.algorithm.ConvexHull;
+import org.macrofocus.kts.algorithm.ConvexHull;
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.operation.overlayng.CoverageUnion;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.operation.overlayng.CoverageUnion;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

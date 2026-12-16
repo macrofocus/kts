@@ -9,7 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree;
+package org.macrofocus.kts.index.strtree;
 import java.util.List;
 
 import junit.framework.TestCase;

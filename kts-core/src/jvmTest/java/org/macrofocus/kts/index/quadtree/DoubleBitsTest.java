@@ -9,7 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.quadtree;
+package org.macrofocus.kts.index.quadtree;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;

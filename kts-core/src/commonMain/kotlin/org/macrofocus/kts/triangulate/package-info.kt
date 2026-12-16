@@ -11,5 +11,5 @@
 /**
  * Classes to compute Delaunay triangulations.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 

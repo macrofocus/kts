@@ -1,8 +1,8 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.buffer.BufferOp
-import org.locationtech.jts.operation.buffer.BufferParameters
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.buffer.BufferOp
+import org.macrofocus.kts.operation.buffer.BufferParameters
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals

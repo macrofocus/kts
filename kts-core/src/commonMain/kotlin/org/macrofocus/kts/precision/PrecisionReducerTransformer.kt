@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryTransformer
-import org.locationtech.jts.operation.overlayng.PrecisionReducer.reducePrecision
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryTransformer
+import org.macrofocus.kts.operation.overlayng.PrecisionReducer.reducePrecision
 
 /**
  * A transformer to reduce the precision of geometry in a

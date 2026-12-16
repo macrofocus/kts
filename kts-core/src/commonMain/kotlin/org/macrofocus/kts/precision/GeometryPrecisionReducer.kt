@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.util.GeometryEditor
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.util.GeometryEditor
 import kotlin.jvm.JvmStatic
 
 /**

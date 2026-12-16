@@ -1,12 +1,12 @@
-package org.locationtech.kts.io
+package org.macrofocus.ktstest.io
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.io.Ordinate
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.legacy.EnumSet
-import org.locationtech.jts.legacy.contains
-import org.locationtech.jts.legacy.size
-import org.locationtech.kts.assertEquals
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.io.Ordinate
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.legacy.EnumSet
+import org.macrofocus.kts.legacy.contains
+import org.macrofocus.kts.legacy.size
+import org.macrofocus.ktstest.assertEquals
 import test.kts.GeometryTestCase
 import kotlin.test.Test
 import kotlin.test.assertTrue

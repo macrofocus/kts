@@ -8,15 +8,15 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryComponentFilter
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.planargraph.GraphComponent
-import org.locationtech.jts.planargraph.Node
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryComponentFilter
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.planargraph.GraphComponent
+import org.macrofocus.kts.planargraph.Node
+import org.macrofocus.kts.util.Assert
 
 /**
  * Merges a collection of linear components to form maximal-length linestrings.

@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.coverage
+package org.macrofocus.kts.coverage
 
-import org.locationtech.jts.algorithm.PolygonNodeTopology
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.PolygonNodeTopology
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Detects invalid coverage topology where ring segments interact.

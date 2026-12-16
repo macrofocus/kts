@@ -1,4 +1,4 @@
-package org.locationtech.jts.legacy
+package org.macrofocus.kts.legacy
 
 @PublishedApi
 internal actual val Long.bitCount: Int

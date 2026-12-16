@@ -131,7 +131,7 @@ public class JtsApiCompat {
       if (!isApi(m) || m.isSynthetic() || m.isBridge()) continue;
       String params = params(m.getParameterTypes());
       String id = name + "#" + m.getName() + "(" + params + ")";
-      Method match = findMethod(k, m.getName(), params);
+      Method match = findMethod(k, m.getName(), params, map(typeName(m.getReturnType())));
       if (match == null) {
         results.add("MISSING-METHOD\t" + id);
         continue;
@@ -237,12 +237,22 @@ public class JtsApiCompat {
     return sb.toString();
   }
 
-  /** The method as the JVM resolves it: declared in the class, its superclasses, or its interfaces. */
-  private static Method findMethod(Class<?> c, String name, String params) {
+  /**
+   * The method as the JVM resolves it: declared in the class, its superclasses, or its interfaces. A class may declare
+   * several methods with the name and parameters, differing in their return types (a Kotlin property's getter beside
+   * the method of JTS): the one returning {@code returnType} is taken, else the first, so that the result does not
+   * depend on the unspecified order of getDeclaredMethods.
+   */
+  private static Method findMethod(Class<?> c, String name, String params, String returnType) {
     for (Class<?> o = c; o != null; o = o.getSuperclass()) {
+      Method first = null;
       for (Method m : o.getDeclaredMethods()) {
-        if (m.getName().equals(name) && !m.isBridge() && params(m.getParameterTypes()).equals(params)) return m;
+        if (m.getName().equals(name) && !m.isBridge() && params(m.getParameterTypes()).equals(params)) {
+          if (typeName(m.getReturnType()).equals(returnType)) return m;
+          if (first == null || m.toString().compareTo(first.toString()) < 0) first = m;
+        }
       }
+      if (first != null) return first;
     }
     for (Class<?> i : allInterfaces(c)) {
       for (Method m : i.getDeclaredMethods()) {

@@ -12,10 +12,10 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.MultiPoint;
-import org.locationtech.jts.index.strtree.EnvelopeDistance;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.MultiPoint;
+import org.macrofocus.kts.index.strtree.EnvelopeDistance;
 
 public class TestStressEnvelopeMinMaxDistance 
 {

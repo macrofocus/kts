@@ -10,11 +10,11 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.simplify;
+package org.macrofocus.kts.simplify;
 
 import org.junit.Assert;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.WKTReader;
 
 
 /**

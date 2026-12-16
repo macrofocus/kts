@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.quadedge
+package org.macrofocus.kts.triangulate.quadedge
 
-import org.locationtech.jts.legacy.LinkedList
-import org.locationtech.jts.legacy.addLast
+import org.macrofocus.kts.legacy.LinkedList
+import org.macrofocus.kts.legacy.addLast
 
 /**
  * A framework to visit sets of edge-connected [QuadEdgeTriangle]s in breadth-first order

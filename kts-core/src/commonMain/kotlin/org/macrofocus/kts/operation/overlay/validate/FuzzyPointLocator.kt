@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay.validate
+package org.macrofocus.kts.operation.overlay.validate
 
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.geom.*
 
 /**
  * Finds the most likely [Location] of a point relative to

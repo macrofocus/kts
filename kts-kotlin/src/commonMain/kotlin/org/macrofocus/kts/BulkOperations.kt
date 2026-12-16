@@ -19,9 +19,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.launch
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.prep.PreparedGeometry
-import org.locationtech.jts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.prep.PreparedGeometry
+import org.macrofocus.kts.operation.union.UnaryUnionOp
 
 // --- Spatial join -------------------------------------------------------------------------------------------------
 

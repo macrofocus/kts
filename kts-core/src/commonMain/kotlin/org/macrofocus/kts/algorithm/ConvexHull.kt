@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.*
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.*
+import org.macrofocus.kts.util.Assert
 
 /**
  * Computes the convex hull of a [Geometry].

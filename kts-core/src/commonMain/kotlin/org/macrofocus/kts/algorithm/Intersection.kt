@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.algorithm.Distance.pointToLinePerpendicular
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.algorithm.Distance.pointToLinePerpendicular
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math
 import kotlin.jvm.JvmStatic
 
 /**

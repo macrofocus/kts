@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.io.OrdinateFormat
-import org.locationtech.jts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.io.OrdinateFormat
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
 
 /**
  * A key for sorting and comparing edges in a noded arrangement.

@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryComponentFilter
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.util.GeometryTransformer
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryComponentFilter
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.util.GeometryTransformer
 import kotlin.jvm.JvmStatic
 
 /**

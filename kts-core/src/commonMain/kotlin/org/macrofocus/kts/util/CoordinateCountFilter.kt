@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.util
+package org.macrofocus.kts.util
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateFilter
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateFilter
 
 /**
  * A [CoordinateFilter] that counts the total number of coordinates

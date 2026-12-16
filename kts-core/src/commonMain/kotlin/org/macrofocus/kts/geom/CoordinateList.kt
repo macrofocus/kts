@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.legacy.Cloneable
+import org.macrofocus.kts.legacy.Cloneable
 
 /**
  * A list of [Coordinate]s, which may

@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.LineSegment
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.LineSegment
 
 /**
  * Simplifies a TaggedLineString, preserving topology

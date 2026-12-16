@@ -1,11 +1,11 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.relateng.RelateNG
-import org.locationtech.jts.operation.relateng.RelatePredicate
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.relateng.RelateNG
+import org.macrofocus.kts.operation.relateng.RelatePredicate
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals

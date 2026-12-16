@@ -9,13 +9,13 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.hprtree.HPRtree
-import org.locationtech.jts.index.quadtree.Quadtree
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.hprtree.HPRtree
+import org.macrofocus.kts.index.quadtree.Quadtree
+import org.macrofocus.kts.index.strtree.STRtree
 
 /**
  * A typed view of one of JTS' spatial indexes, which hold `Any?`: [strTree], [hprTree] or [quadtree]. For a static

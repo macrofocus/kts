@@ -9,7 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding
+package org.macrofocus.kts.noding
 
 /**
  * A wrapper for [Noder]s which validates
@@ -17,7 +17,7 @@ package org.locationtech.jts.noding
  * An arrangement of line segments is fully noded if
  * there is no line segment
  * which has another segment intersecting its interior.
- * If the noding is not correct, a [org.locationtech.jts.geom.TopologyException] is thrown
+ * If the noding is not correct, a [org.macrofocus.kts.geom.TopologyException] is thrown
  * with details of the first invalid location found.
  *
  * @author mdavis
@@ -41,7 +41,7 @@ class ValidatingNoder(noder: Noder) : Noder {
      * Checks whether the output of the wrapped noder is fully noded.
      * Throws an exception if it is not.
      *
-     * @throws org.locationtech.jts.geom.TopologyException
+     * @throws org.macrofocus.kts.geom.TopologyException
      */
     override fun computeNodes(segStrings: Collection<SegmentString>) {
         noder.computeNodes(segStrings)

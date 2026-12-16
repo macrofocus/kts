@@ -11,5 +11,5 @@
 /**
  * Contains classes that implement Monotone Chains
  */
-package org.locationtech.jts.index.chain
+package org.macrofocus.kts.index.chain
 

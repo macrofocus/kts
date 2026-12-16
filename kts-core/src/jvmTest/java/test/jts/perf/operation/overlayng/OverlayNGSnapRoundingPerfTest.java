@@ -12,12 +12,12 @@
 
 package test.jts.perf.operation.overlayng;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.operation.overlayng.OverlayNG;
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.operation.overlayng.OverlayNG;
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

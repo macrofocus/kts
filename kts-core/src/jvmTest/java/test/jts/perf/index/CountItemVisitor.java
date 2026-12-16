@@ -11,7 +11,7 @@
  */
 package test.jts.perf.index;
 
-import org.locationtech.jts.index.ItemVisitor;
+import org.macrofocus.kts.index.ItemVisitor;
 
 class CountItemVisitor implements ItemVisitor {
   public int count = 0;

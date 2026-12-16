@@ -1,9 +1,9 @@
-package org.locationtech.jts.shape.fractal;
+package org.macrofocus.kts.shape.fractal;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
-import static org.locationtech.jts.shape.fractal.MortonCode.*;
+import static org.macrofocus.kts.shape.fractal.MortonCode.*;
 
 public class MortonCodeTest 
 extends TestCase

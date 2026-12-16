@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.geom.Polygon
 import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 

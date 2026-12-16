@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.PolygonNodeTopology
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Dimension
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.io.WKTWriter
+import org.macrofocus.kts.algorithm.PolygonNodeTopology
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Dimension
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.io.WKTWriter
 import kotlin.jvm.JvmStatic
 
 /**

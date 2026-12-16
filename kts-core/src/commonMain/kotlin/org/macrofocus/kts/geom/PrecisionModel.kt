@@ -8,17 +8,17 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.legacy.Math
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.ceil
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Math.log
-import org.locationtech.jts.legacy.Math.round
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.legacy.Math
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.ceil
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Math.log
+import org.macrofocus.kts.legacy.Math.round
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 

@@ -1,4 +1,4 @@
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import test.jts.GeometryTestCase;
 import test.jts.GeometryTestData;

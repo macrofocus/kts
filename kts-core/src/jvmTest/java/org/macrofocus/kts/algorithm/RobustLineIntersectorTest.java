@@ -11,13 +11,13 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.algorithm;
+package org.macrofocus.kts.algorithm;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Point;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.Point;
 
 
 

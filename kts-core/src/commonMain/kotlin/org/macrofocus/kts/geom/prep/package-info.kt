@@ -11,4 +11,4 @@
 /**
  * Classes to perform optimized geometric operations on suitably prepared geometries.
  */
-package org.locationtech.jts.geom.prep
+package org.macrofocus.kts.geom.prep

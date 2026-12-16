@@ -9,8 +9,8 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
 import kotlin.math.floor
 
 /**

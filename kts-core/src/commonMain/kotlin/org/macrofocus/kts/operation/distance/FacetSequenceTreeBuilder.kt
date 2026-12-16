@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance
+package org.macrofocus.kts.operation.distance
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.jvm.JvmStatic
 
 object FacetSequenceTreeBuilder {

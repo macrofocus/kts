@@ -1,8 +1,8 @@
-package org.locationtech.jts.triangulate.tri;
+package org.macrofocus.kts.triangulate.tri;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.algorithm.Orientation;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.algorithm.Orientation;
+import org.macrofocus.kts.geom.Coordinate;
 import test.jts.GeometryTestCase;
 
 import java.util.ArrayList;

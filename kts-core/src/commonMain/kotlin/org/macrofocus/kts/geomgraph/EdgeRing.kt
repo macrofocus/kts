@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph
+package org.macrofocus.kts.geomgraph
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.PointLocation
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.PointLocation
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmField
 
 /**

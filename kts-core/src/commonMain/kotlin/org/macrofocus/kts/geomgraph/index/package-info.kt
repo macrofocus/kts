@@ -11,5 +11,5 @@
 /**
  * Contains classes that implement indexes for performing noding on geometry graph edges.
  */
-package org.locationtech.jts.geomgraph.index
+package org.macrofocus.kts.geomgraph.index
 

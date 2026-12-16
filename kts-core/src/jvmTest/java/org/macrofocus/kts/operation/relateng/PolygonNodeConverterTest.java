@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng;
+package org.macrofocus.kts.operation.relateng;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Dimension;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Dimension;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

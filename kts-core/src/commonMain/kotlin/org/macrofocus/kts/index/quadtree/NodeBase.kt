@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.quadtree
+package org.macrofocus.kts.index.quadtree
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmField
 
@@ -184,6 +184,7 @@ abstract class NodeBase : Serializable {
         }
 
     companion object {
+        private const val serialVersionUID = -4509947280588716294L // JTS'
         //DEBUG private static int itemCount = 0;  // debugging
         /**
          * Gets the index of the subquad that wholly contains the given envelope.

@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index
+package org.macrofocus.kts.index
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.math.MathUtil
-import org.locationtech.jts.util.IntArrayList
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.math.MathUtil
+import org.macrofocus.kts.util.IntArrayList
 
 /**
  * A semi-static spatial index for points which occur

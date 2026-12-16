@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Location
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Location
 
 /**
  * Finds and builds overlay result lines from the overlay graph.

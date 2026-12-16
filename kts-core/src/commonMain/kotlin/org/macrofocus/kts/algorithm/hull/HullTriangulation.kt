@@ -10,17 +10,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.hull
+package org.macrofocus.kts.algorithm.hull
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.operation.overlayng.CoverageUnion
-import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder
-import org.locationtech.jts.triangulate.quadedge.QuadEdge
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.TriangleVisitor
-import org.locationtech.jts.triangulate.tri.Tri
-import org.locationtech.jts.triangulate.tri.TriangulationBuilder
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.operation.overlayng.CoverageUnion
+import org.macrofocus.kts.triangulate.DelaunayTriangulationBuilder
+import org.macrofocus.kts.triangulate.quadedge.QuadEdge
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.TriangleVisitor
+import org.macrofocus.kts.triangulate.tri.Tri
+import org.macrofocus.kts.triangulate.tri.TriangulationBuilder
+import org.macrofocus.kts.util.Assert
 
 /**
  * Functions to operate on triangulations represented as

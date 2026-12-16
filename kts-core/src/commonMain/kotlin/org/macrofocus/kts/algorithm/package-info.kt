@@ -41,5 +41,5 @@
  * OpenGIS Simple Features Specification for SQL</A>
  *
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 

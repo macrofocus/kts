@@ -13,9 +13,9 @@
 
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.LineIntersector;
-import org.locationtech.jts.algorithm.RobustLineIntersector;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.algorithm.LineIntersector;
+import org.macrofocus.kts.algorithm.RobustLineIntersector;
+import org.macrofocus.kts.geom.Coordinate;
 
 import java.util.Date;
 

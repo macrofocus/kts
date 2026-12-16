@@ -10,12 +10,12 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.geom;
+package org.macrofocus.kts.geom;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.CoordinateArrays.BidirectionalComparator;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.CoordinateArrays.BidirectionalComparator;
+import org.macrofocus.kts.io.WKTReader;
 
 import java.util.Comparator;
 

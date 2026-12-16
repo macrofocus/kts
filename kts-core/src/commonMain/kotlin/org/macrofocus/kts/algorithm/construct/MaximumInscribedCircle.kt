@@ -8,14 +8,14 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.construct
+package org.macrofocus.kts.algorithm.construct
 
-import org.locationtech.jts.algorithm.InteriorPoint
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.queue.PriorityQueue
-import org.locationtech.jts.operation.distance.IndexedFacetDistance
+import org.macrofocus.kts.algorithm.InteriorPoint
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.queue.PriorityQueue
+import org.macrofocus.kts.operation.distance.IndexedFacetDistance
 import kotlin.jvm.JvmStatic
 
 /**

@@ -15,5 +15,5 @@
  * near-Delaunay triangulations of polygonal geometry.
  * The [PolygonTriangulator] produces lower-quality but faster triangulations.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 

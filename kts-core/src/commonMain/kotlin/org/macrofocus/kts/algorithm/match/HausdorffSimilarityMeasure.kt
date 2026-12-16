@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.match
+package org.macrofocus.kts.algorithm.match
 
-import org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistance
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.algorithm.distance.DiscreteHausdorffDistance
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.legacy.Math.sqrt
 import kotlin.jvm.JvmStatic
 
 /**

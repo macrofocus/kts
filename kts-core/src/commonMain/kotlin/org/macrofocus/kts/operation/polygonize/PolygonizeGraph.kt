@@ -8,17 +8,17 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.legacy.Stack
-import org.locationtech.jts.legacy.pop
-import org.locationtech.jts.legacy.push
-import org.locationtech.jts.planargraph.*
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.legacy.Stack
+import org.macrofocus.kts.legacy.pop
+import org.macrofocus.kts.legacy.push
+import org.macrofocus.kts.planargraph.*
+import org.macrofocus.kts.util.Assert
 
 /**
  * Represents a planar graph of edges that can be used to compute a

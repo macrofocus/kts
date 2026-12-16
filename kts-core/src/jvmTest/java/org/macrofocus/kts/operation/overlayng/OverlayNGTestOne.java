@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
 import test.jts.GeometryTestCase;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
-import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.INTERSECTION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.UNION;
 
 public class OverlayNGTestOne extends GeometryTestCase {
 

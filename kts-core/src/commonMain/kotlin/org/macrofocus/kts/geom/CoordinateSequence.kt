@@ -10,10 +10,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory
-import org.locationtech.jts.legacy.Cloneable
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory
+import org.macrofocus.kts.legacy.Cloneable
 
 /**
  * The internal representation of a list of coordinates inside a Geometry.

@@ -13,11 +13,11 @@
 package test.jts.perf.operation.overlay;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.operation.overlay.snap.SnapIfNeededOverlayOp;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.operation.overlay.snap.SnapIfNeededOverlayOp;
 
 import java.util.Random;
 

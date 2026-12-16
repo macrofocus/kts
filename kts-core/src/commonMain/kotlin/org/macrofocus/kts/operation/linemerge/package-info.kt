@@ -11,5 +11,5 @@
 /**
  * Classes to perform line merging.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 

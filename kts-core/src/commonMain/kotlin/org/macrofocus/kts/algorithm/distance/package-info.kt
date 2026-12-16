@@ -11,4 +11,4 @@
 /**
  * Classes to compute distance metrics between geometries.
  */
-package org.locationtech.jts.algorithm.distance
+package org.macrofocus.kts.algorithm.distance

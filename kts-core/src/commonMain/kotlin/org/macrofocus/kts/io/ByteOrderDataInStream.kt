@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
-import org.locationtech.jts.io.ByteOrderValues.getDouble
-import org.locationtech.jts.io.ByteOrderValues.getInt
-import org.locationtech.jts.io.ByteOrderValues.getLong
+import org.macrofocus.kts.io.ByteOrderValues.getDouble
+import org.macrofocus.kts.io.ByteOrderValues.getInt
+import org.macrofocus.kts.io.ByteOrderValues.getLong
 
 /**
  * Allows reading a stream of Java primitive datatypes from an underlying

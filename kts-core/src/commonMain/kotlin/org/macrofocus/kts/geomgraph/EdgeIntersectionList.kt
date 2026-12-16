@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph
+package org.macrofocus.kts.geomgraph
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.map.TreeMap
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.map.TreeMap
 
 /**
  * A list of edge intersections along an [Edge].

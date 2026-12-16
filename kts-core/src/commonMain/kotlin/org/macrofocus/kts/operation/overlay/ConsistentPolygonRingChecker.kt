@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay
+package org.macrofocus.kts.operation.overlay
 
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geom.TopologyException
-import org.locationtech.jts.geomgraph.*
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geom.TopologyException
+import org.macrofocus.kts.geomgraph.*
 
 /**
  * Tests whether the polygon rings in a [GeometryGraph]

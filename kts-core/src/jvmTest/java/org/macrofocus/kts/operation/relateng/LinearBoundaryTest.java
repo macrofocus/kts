@@ -9,17 +9,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng;
+package org.macrofocus.kts.operation.relateng;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.util.LineStringExtracter;
+import org.macrofocus.kts.algorithm.BoundaryNodeRule;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.util.LineStringExtracter;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

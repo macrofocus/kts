@@ -9,7 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng;
+package org.macrofocus.kts.operation.relateng;
 
 import junit.textui.TestRunner;
 

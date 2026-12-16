@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.operation.overlayng.OverlayNG.Companion.UNION
-import org.locationtech.jts.operation.overlayng.OverlayNG.Companion.overlay
-import org.locationtech.jts.operation.union.UnaryUnionOp
-import org.locationtech.jts.operation.union.UnionStrategy
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.operation.overlayng.OverlayNG.Companion.UNION
+import org.macrofocus.kts.operation.overlayng.OverlayNG.Companion.overlay
+import org.macrofocus.kts.operation.union.UnaryUnionOp
+import org.macrofocus.kts.operation.union.UnionStrategy
 import kotlin.jvm.JvmStatic
 
 /**

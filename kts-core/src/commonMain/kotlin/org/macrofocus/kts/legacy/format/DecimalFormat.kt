@@ -23,9 +23,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package org.locationtech.jts.legacy.format
+package org.macrofocus.kts.legacy.format
 
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.legacy.Math
 
 class DecimalFormat(s: String, val symbols: DecimalFormatSymbols) {
     // The multiplier for use in percent, per mille, etc.

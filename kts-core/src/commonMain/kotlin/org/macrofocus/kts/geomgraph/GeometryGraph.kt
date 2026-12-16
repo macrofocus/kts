@@ -8,19 +8,19 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geomgraph
+package org.macrofocus.kts.geomgraph
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geomgraph.index.EdgeSetIntersector
-import org.locationtech.jts.geomgraph.index.SegmentIntersector
-import org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geomgraph.index.EdgeSetIntersector
+import org.macrofocus.kts.geomgraph.index.SegmentIntersector
+import org.macrofocus.kts.geomgraph.index.SimpleMCSweepLineIntersector
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

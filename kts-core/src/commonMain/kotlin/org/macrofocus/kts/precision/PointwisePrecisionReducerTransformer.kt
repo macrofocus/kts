@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.precision
+package org.macrofocus.kts.precision
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.geom.util.GeometryTransformer
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.geom.util.GeometryTransformer
 
 /**
  * A transformer to reduce the precision of a geometry pointwise.

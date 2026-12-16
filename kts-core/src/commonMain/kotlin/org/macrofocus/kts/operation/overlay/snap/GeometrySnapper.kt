@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay.snap
+package org.macrofocus.kts.operation.overlay.snap
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryTransformer
-import org.locationtech.jts.legacy.Math
-import org.locationtech.jts.legacy.TreeSet
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryTransformer
+import org.macrofocus.kts.legacy.Math
+import org.macrofocus.kts.legacy.TreeSet
 import kotlin.jvm.JvmStatic
 
 

@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.geom.*
 import kotlin.math.abs
 import kotlin.jvm.JvmStatic
 
@@ -38,9 +38,9 @@ import kotlin.jvm.JvmStatic
  *
  * @see InteriorPoint
  *
- * @see org.locationtech.jts.algorithm.construct.MaximumInscribedCircle
+ * @see org.macrofocus.kts.algorithm.construct.MaximumInscribedCircle
  *
- * @see org.locationtech.jts.algorithm.construct.LargestEmptyCircle
+ * @see org.macrofocus.kts.algorithm.construct.LargestEmptyCircle
  *
  * @version 1.7
  */

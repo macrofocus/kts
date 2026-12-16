@@ -1,8 +1,8 @@
 package test.jts.perf.index;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.index.kdtree.KdTree;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.index.kdtree.KdTree;
 
 /**
  * Tests an issue where deep KdTrees caused a {@link StackOverflowError}

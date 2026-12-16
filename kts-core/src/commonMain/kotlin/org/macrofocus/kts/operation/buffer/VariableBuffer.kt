@@ -10,17 +10,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.algorithm.Angle.angle
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.atan2
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Math.sin
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.algorithm.Angle.angle
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.atan2
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Math.sin
+import org.macrofocus.kts.legacy.Math.sqrt
 import kotlin.jvm.JvmStatic
 import kotlin.math.PI
 import kotlin.math.asin

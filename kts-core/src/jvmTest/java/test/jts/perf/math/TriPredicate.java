@@ -12,11 +12,11 @@
 
 package test.jts.perf.math;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Triangle;
-import org.locationtech.jts.geom.impl.CoordinateArraySequence;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.math.DD;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Triangle;
+import org.macrofocus.kts.geom.impl.CoordinateArraySequence;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.math.DD;
 
 /**
  * Algorithms for computing values and predicates

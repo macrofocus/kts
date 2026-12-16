@@ -9,13 +9,13 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.asin
@@ -152,7 +152,7 @@ fun Geometry.splitAtAntimeridian(): Geometry {
     if (!crossesAntimeridian(this) && envelopeInternal.minX >= -180 && envelopeInternal.maxX <= 180) return this
     val parts = flatten().map { part ->
         when (part) {
-            is Point -> factory.createPoint(org.locationtech.jts.geom.Coordinate(normalizeLongitude(part.x), part.y))
+            is Point -> factory.createPoint(org.macrofocus.kts.geom.Coordinate(normalizeLongitude(part.x), part.y))
             is LineString, is Polygon -> cutAt180(unwrap(part))
             else -> part
         }

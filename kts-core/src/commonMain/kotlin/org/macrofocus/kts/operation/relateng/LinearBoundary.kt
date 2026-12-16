@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.LineString
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.LineString
 
 /**
  * Determines the boundary points of a linear geometry,

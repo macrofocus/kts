@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.isInfinite
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.math.DD
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.isInfinite
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.math.DD
 import kotlin.jvm.JvmStatic
 
 /**

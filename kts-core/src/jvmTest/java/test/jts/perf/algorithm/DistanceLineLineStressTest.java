@@ -13,8 +13,8 @@ package test.jts.perf.algorithm;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.algorithm.Distance;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.algorithm.Distance;
+import org.macrofocus.kts.geom.Coordinate;
 
 import java.util.Random;
 

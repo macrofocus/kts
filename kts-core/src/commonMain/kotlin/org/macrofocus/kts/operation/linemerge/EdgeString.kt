@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays.reverse
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.LineString
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays.reverse
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.LineString
 
 /**
  * A sequence of [LineMergeDirectedEdge]s forming one of the lines that will

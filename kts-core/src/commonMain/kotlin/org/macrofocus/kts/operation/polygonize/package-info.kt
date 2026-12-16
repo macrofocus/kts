@@ -11,5 +11,5 @@
 /**
  * An API for polygonizing sets of lines.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 

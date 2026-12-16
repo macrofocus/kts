@@ -11,9 +11,9 @@
  */
 package test.jts.perf.simplify;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.simplify.TopologyPreservingSimplifier;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.simplify.TopologyPreservingSimplifier;
 
 /**
  * Tests if TopologyPreservingSimplifier results are stable

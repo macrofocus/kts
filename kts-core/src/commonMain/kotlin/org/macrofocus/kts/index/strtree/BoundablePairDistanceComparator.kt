@@ -9,9 +9,9 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.legacy.Serializable
 
 /**
  * The Class BoundablePairDistanceComparator. It implements Java comparator and is used
@@ -48,5 +48,9 @@ class BoundablePairDistanceComparator
             }
             1
         }
+    }
+
+    companion object {
+        private const val serialVersionUID = -3302444772326364628L // JTS'
     }
 }

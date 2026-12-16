@@ -1,7 +1,7 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.PackedRTree
 import org.macrofocus.kts.PointLocator
 import org.macrofocus.kts.RegionLocator

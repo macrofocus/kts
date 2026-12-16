@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.hprtree
+package org.macrofocus.kts.index.hprtree
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.legacy.Math.pow
-import org.locationtech.jts.shape.fractal.HilbertCode.encode
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.legacy.Math.pow
+import org.macrofocus.kts.shape.fractal.HilbertCode.encode
 
 class HilbertEncoder(private val level: Int, extent: Envelope) {
     private val minx: Double

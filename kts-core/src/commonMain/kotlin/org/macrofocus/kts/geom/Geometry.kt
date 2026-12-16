@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.algorithm.Centroid
-import org.locationtech.jts.algorithm.ConvexHull
-import org.locationtech.jts.algorithm.InteriorPoint
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.legacy.Cloneable
-import org.locationtech.jts.legacy.Serializable
-import org.locationtech.jts.operation.buffer.BufferOp
-import org.locationtech.jts.operation.distance.DistanceOp
-import org.locationtech.jts.operation.predicate.RectangleContains
-import org.locationtech.jts.operation.predicate.RectangleIntersects
-import org.locationtech.jts.operation.valid.IsSimpleOp
-import org.locationtech.jts.operation.valid.IsValidOp
+import org.macrofocus.kts.algorithm.Centroid
+import org.macrofocus.kts.algorithm.ConvexHull
+import org.macrofocus.kts.algorithm.InteriorPoint
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.legacy.Cloneable
+import org.macrofocus.kts.legacy.Serializable
+import org.macrofocus.kts.operation.buffer.BufferOp
+import org.macrofocus.kts.operation.distance.DistanceOp
+import org.macrofocus.kts.operation.predicate.RectangleContains
+import org.macrofocus.kts.operation.predicate.RectangleIntersects
+import org.macrofocus.kts.operation.valid.IsSimpleOp
+import org.macrofocus.kts.operation.valid.IsValidOp
 import kotlin.jvm.JvmStatic
 
 /**

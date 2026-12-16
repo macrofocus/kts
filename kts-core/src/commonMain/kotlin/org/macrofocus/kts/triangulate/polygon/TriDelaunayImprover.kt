@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.polygon
+package org.macrofocus.kts.triangulate.polygon
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.triangulate.quadedge.TrianglePredicate
-import org.locationtech.jts.triangulate.tri.Tri
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.triangulate.quadedge.TrianglePredicate
+import org.macrofocus.kts.triangulate.tri.Tri
 
 /**
  * Improves the quality of a triangulation of [Tri]s via

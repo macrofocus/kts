@@ -23,9 +23,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package org.locationtech.jts.legacy.map
+package org.macrofocus.kts.legacy.map
 
-import org.locationtech.jts.legacy.SortedSet
+import org.macrofocus.kts.legacy.SortedSet
 
 /**
  * A `SortedSet` with more flexible queries.

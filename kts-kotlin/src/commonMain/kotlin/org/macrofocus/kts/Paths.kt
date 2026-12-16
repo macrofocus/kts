@@ -14,13 +14,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
 import kotlin.math.abs
 
 /**

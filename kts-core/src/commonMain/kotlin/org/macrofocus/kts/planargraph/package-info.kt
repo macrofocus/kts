@@ -11,5 +11,5 @@
 /**
  * Contains classes to implement a planar graph data structure.
  */
-package org.locationtech.jts.planargraph
+package org.macrofocus.kts.planargraph
 

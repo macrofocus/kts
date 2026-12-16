@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.locate
+package org.macrofocus.kts.algorithm.locate
 
-import org.locationtech.jts.geom.Coordinate
+import org.macrofocus.kts.geom.Coordinate
 
 /**
  * An interface for classes which determine the [Location] of

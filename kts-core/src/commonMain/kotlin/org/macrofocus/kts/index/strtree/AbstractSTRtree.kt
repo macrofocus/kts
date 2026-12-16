@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.legacy.Serializable
-import org.locationtech.jts.legacy.Synchronized
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.legacy.Serializable
+import org.macrofocus.kts.legacy.Synchronized
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

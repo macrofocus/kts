@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate;
+package org.macrofocus.kts.triangulate;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.math.DD;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.math.DD;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision;
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision;
 import test.jts.GeometryTestCase;
 
 /**

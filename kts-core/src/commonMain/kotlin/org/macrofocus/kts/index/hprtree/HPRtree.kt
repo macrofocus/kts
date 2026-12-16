@@ -8,15 +8,15 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.index.hprtree
+package org.macrofocus.kts.index.hprtree
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.ArrayListVisitor
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.strtree.STRtree
-import org.locationtech.jts.legacy.Synchronized
-import org.locationtech.jts.util.IntArrayList
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.ArrayListVisitor
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.strtree.STRtree
+import org.macrofocus.kts.legacy.Synchronized
+import org.macrofocus.kts.util.IntArrayList
 import kotlin.concurrent.Volatile
 import kotlin.jvm.JvmOverloads
 

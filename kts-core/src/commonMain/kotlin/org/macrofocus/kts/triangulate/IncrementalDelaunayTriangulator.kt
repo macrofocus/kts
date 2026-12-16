@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.triangulate.quadedge.QuadEdge
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.Vertex
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.triangulate.quadedge.QuadEdge
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.Vertex
 
 /**
  * Computes a Delaunay Triangulation of a set of [Vertex]es, using an

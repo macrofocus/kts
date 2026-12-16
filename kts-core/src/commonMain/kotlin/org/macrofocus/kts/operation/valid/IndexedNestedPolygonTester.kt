@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.valid
+package org.macrofocus.kts.operation.valid
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.strtree.STRtree
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.strtree.STRtree
 
 /**
  * Tests whether a MultiPolygon has any element polygon

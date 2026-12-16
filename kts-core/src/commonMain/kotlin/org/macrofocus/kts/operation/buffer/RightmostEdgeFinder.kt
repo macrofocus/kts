@@ -8,18 +8,18 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
 /**
  * @version 1.7
  */
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geomgraph.DirectedEdge
-import org.locationtech.jts.geomgraph.DirectedEdgeStar
-import org.locationtech.jts.geomgraph.Node
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geomgraph.DirectedEdge
+import org.macrofocus.kts.geomgraph.DirectedEdgeStar
+import org.macrofocus.kts.geomgraph.Node
+import org.macrofocus.kts.util.Assert
 
 /**
  * A RightmostEdgeFinder find the DirectedEdge in a list which has the highest coordinate,

@@ -10,16 +10,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snap
+package org.macrofocus.kts.noding.snap
 
-import org.locationtech.jts.algorithm.Distance
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.algorithm.Distance
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Finds intersections between line segments which are being snapped,

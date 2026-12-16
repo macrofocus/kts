@@ -1,6 +1,6 @@
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.MultiPolygon
+import org.macrofocus.kts.geom.MultiPolygon
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.test.Test

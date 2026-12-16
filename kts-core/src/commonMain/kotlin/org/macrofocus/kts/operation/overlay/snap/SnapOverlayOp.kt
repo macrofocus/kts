@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlay.snap
+package org.macrofocus.kts.operation.overlay.snap
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.operation.overlay.OverlayOp
-import org.locationtech.jts.precision.CommonBitsRemover
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.operation.overlay.OverlayOp
+import org.macrofocus.kts.precision.CommonBitsRemover
 import kotlin.jvm.JvmStatic
 
 /**

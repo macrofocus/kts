@@ -1,7 +1,7 @@
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.legacy.Math
 import kotlin.math.PI
 import kotlin.test.Test
 import kotlin.test.assertEquals

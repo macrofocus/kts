@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.polygonize
+package org.macrofocus.kts.operation.polygonize
 
 import kotlin.jvm.JvmField
 
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.geom.*
 import kotlin.jvm.JvmOverloads
 
 /**
@@ -144,7 +144,7 @@ class Polygonizer
 
     /**
      * Gets a geometry representing the polygons formed by the polygonization.
-     * If a valid polygonal geometry was extracted the result is a [org.locationtech.jts.geom.Polygonal] geometry.
+     * If a valid polygonal geometry was extracted the result is a [org.macrofocus.kts.geom.Polygonal] geometry.
      *
      * @return a geometry containing the polygons
      */

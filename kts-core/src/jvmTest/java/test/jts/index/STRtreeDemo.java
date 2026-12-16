@@ -11,10 +11,10 @@
  */
 package test.jts.index;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.index.strtree.AbstractNode;
-import org.locationtech.jts.index.strtree.Boundable;
-import org.locationtech.jts.index.strtree.STRtree;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.index.strtree.AbstractNode;
+import org.macrofocus.kts.index.strtree.Boundable;
+import org.macrofocus.kts.index.strtree.STRtree;
 
 import java.io.PrintStream;
 import java.util.ArrayList;

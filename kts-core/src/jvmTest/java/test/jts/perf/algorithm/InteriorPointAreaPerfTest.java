@@ -12,12 +12,12 @@
 
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.InteriorPointArea;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.precision.GeometryPrecisionReducer;
+import org.macrofocus.kts.algorithm.InteriorPointArea;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.precision.GeometryPrecisionReducer;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

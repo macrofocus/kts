@@ -1,6 +1,6 @@
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import test.kts.GeometryTestCase
 import test.kts.GeometryTestData
 import kotlin.test.Test

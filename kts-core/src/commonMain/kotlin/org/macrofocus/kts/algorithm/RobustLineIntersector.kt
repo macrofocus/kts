@@ -9,16 +9,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Coordinates
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Envelope.Companion.intersects
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Math.sqrt
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Coordinates
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Envelope.Companion.intersects
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Math.sqrt
 
 /**
  * @version 1.7

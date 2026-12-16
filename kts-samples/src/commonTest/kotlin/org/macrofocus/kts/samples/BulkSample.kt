@@ -2,8 +2,8 @@ package org.macrofocus.kts.samples
 
 import kotlinx.coroutines.flow.count
 import kotlinx.coroutines.test.runTest
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Point
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Point
 import org.macrofocus.kts.RegionLocator
 import org.macrofocus.kts.SpatialPredicate
 import org.macrofocus.kts.geometry

@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.tri
+package org.macrofocus.kts.triangulate.tri
 
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmField
 

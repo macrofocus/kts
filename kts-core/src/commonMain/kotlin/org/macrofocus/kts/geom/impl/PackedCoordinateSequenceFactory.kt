@@ -8,17 +8,17 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.impl
+package org.macrofocus.kts.geom.impl
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays.dimension
-import org.locationtech.jts.geom.CoordinateArrays.measures
-import org.locationtech.jts.geom.CoordinateSequence
-import org.locationtech.jts.geom.CoordinateSequenceFactory
-import org.locationtech.jts.geom.Coordinates.dimension
-import org.locationtech.jts.geom.Coordinates.measures
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Serializable
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays.dimension
+import org.macrofocus.kts.geom.CoordinateArrays.measures
+import org.macrofocus.kts.geom.CoordinateSequence
+import org.macrofocus.kts.geom.CoordinateSequenceFactory
+import org.macrofocus.kts.geom.Coordinates.dimension
+import org.macrofocus.kts.geom.Coordinates.measures
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Serializable
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmOverloads
 
@@ -121,7 +121,7 @@ open class PackedCoordinateSequenceFactory @JvmOverloads constructor(open val ty
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequenceFactory.create
+     * @see org.macrofocus.kts.geom.CoordinateSequenceFactory.create
      */
     override fun create(size: Int, dimension: Int): CoordinateSequence {
         return if (type == DOUBLE) {
@@ -146,7 +146,7 @@ open class PackedCoordinateSequenceFactory @JvmOverloads constructor(open val ty
     }
 
     /**
-     * @see org.locationtech.jts.geom.CoordinateSequenceFactory.create
+     * @see org.macrofocus.kts.geom.CoordinateSequenceFactory.create
      */
     override fun create(size: Int, dimension: Int, measures: Int): CoordinateSequence {
         return if (type == DOUBLE) {

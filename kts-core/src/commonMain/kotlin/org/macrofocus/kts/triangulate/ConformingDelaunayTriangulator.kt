@@ -8,20 +8,20 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate
+package org.macrofocus.kts.triangulate
 
-import org.locationtech.jts.algorithm.ConvexHull
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.index.kdtree.KdNode
-import org.locationtech.jts.index.kdtree.KdTree
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.triangulate.quadedge.LastFoundQuadEdgeLocator
-import org.locationtech.jts.triangulate.quadedge.QuadEdgeSubdivision
-import org.locationtech.jts.triangulate.quadedge.Vertex
-import org.locationtech.jts.util.Debug
+import org.macrofocus.kts.algorithm.ConvexHull
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.index.kdtree.KdNode
+import org.macrofocus.kts.index.kdtree.KdTree
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.triangulate.quadedge.LastFoundQuadEdgeLocator
+import org.macrofocus.kts.triangulate.quadedge.QuadEdgeSubdivision
+import org.macrofocus.kts.triangulate.quadedge.Vertex
+import org.macrofocus.kts.util.Debug
 
 /**
  * Computes a Conforming Delaunay Triangulation over a set of sites and a set of

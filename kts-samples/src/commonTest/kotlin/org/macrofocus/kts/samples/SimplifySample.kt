@@ -1,10 +1,10 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.densify.Densifier
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.simplify.DouglasPeuckerSimplifier
-import org.locationtech.jts.simplify.TopologyPreservingSimplifier
-import org.locationtech.jts.simplify.VWSimplifier
+import org.macrofocus.kts.densify.Densifier
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.simplify.DouglasPeuckerSimplifier
+import org.macrofocus.kts.simplify.TopologyPreservingSimplifier
+import org.macrofocus.kts.simplify.VWSimplifier
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

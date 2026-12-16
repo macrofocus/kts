@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance;
+package org.macrofocus.kts.operation.distance;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.io.ParseException;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.io.ParseException;
 import test.jts.GeometryTestCase;
 
 public abstract class BaseDistanceTest extends GeometryTestCase {

@@ -10,12 +10,12 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.noding.snapround;
+package org.macrofocus.kts.noding.snapround;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.noding.Noder;
-import org.locationtech.jts.noding.NodingTestUtil;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.noding.Noder;
+import org.macrofocus.kts.noding.NodingTestUtil;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

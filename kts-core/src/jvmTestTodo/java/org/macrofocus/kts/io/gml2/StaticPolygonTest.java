@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.io.gml2;
+package org.macrofocus.kts.io.gml2;
 
 import java.io.IOException;
 
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.locationtech.jts.generator.PolygonGenerator;
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Polygon;
+import org.macrofocus.kts.generator.PolygonGenerator;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Polygon;
 import org.xml.sax.SAXException;
 
 

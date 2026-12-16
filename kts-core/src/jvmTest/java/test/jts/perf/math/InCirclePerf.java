@@ -12,8 +12,8 @@
 
 package test.jts.perf.math;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.util.Stopwatch;
 
 
 /**

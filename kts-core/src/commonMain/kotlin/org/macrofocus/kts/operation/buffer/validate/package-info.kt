@@ -11,4 +11,4 @@
 /**
  * Classes to perform validation of the results of buffer operations.
  */
-package org.locationtech.jts.operation.buffer.validate
+package org.macrofocus.kts.operation.buffer.validate

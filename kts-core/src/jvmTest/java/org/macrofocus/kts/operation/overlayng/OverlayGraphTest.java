@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.edgegraph.HalfEdge;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.edgegraph.HalfEdge;
+import org.macrofocus.kts.geom.Coordinate;
 import test.jts.GeometryTestCase;
 
 import java.util.Collection;

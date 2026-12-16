@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainBuilder
-import org.locationtech.jts.index.chain.MonotoneChainOverlapAction
-import org.locationtech.jts.index.hprtree.HPRtree
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainBuilder
+import org.macrofocus.kts.index.chain.MonotoneChainOverlapAction
+import org.macrofocus.kts.index.hprtree.HPRtree
+import org.macrofocus.kts.noding.SegmentString
 
 class EdgeSetIntersector(
     edgesA: List<RelateSegmentString>,

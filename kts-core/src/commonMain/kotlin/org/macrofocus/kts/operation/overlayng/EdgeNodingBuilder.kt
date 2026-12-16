@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.Orientation.isCCW
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.removeRepeatedPoints
-import org.locationtech.jts.noding.*
-import org.locationtech.jts.noding.snapround.SnapRoundingNoder
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation.isCCW
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.removeRepeatedPoints
+import org.macrofocus.kts.noding.*
+import org.macrofocus.kts.noding.snapround.SnapRoundingNoder
 
 /**
  * Builds a set of noded, unique, labelled Edges from

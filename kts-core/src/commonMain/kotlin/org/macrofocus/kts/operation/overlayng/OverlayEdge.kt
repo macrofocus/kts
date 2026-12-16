@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.edgegraph.HalfEdge
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays.reverse
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.io.WKTWriter
+import org.macrofocus.kts.edgegraph.HalfEdge
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays.reverse
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.io.WKTWriter
 
 internal class OverlayEdge(
     orig: Coordinate?,

@@ -2,9 +2,9 @@ package test.jts.fail.overlayng;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.operation.overlayng.OverlayNG;
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.operation.overlayng.OverlayNG;
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust;
 
 /**
  * Intersection produces point geometry instead of polygonal.

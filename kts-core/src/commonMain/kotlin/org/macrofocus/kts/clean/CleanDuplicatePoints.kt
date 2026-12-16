@@ -1,6 +1,6 @@
-package org.locationtech.jts.clean
+package org.macrofocus.kts.clean
 
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.geom.*
 
 fun removeDuplicatePoints(coord: Array<Coordinate>): Array<Coordinate> {
     val uniqueCoords: MutableList<Coordinate> = ArrayList()

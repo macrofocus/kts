@@ -1,6 +1,6 @@
-package org.locationtech.jts.geom.prep;
+package org.macrofocus.kts.geom.prep;
 
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Geometry;
 
 import junit.textui.TestRunner;
 import test.jts.GeometryTestCase;

@@ -11,17 +11,17 @@
  */
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.RayCrossingCounter;
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator;
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.LinearComponentExtracter;
-import org.locationtech.jts.index.SpatialIndex;
-import org.locationtech.jts.index.chain.MonotoneChain;
-import org.locationtech.jts.index.chain.MonotoneChainBuilder;
-import org.locationtech.jts.index.chain.MonotoneChainSelectAction;
-import org.locationtech.jts.index.strtree.STRtree;
-import org.locationtech.jts.noding.BasicSegmentString;
-import org.locationtech.jts.noding.SegmentString;
+import org.macrofocus.kts.algorithm.RayCrossingCounter;
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.LinearComponentExtracter;
+import org.macrofocus.kts.index.SpatialIndex;
+import org.macrofocus.kts.index.chain.MonotoneChain;
+import org.macrofocus.kts.index.chain.MonotoneChainBuilder;
+import org.macrofocus.kts.index.chain.MonotoneChainSelectAction;
+import org.macrofocus.kts.index.strtree.STRtree;
+import org.macrofocus.kts.noding.BasicSegmentString;
+import org.macrofocus.kts.noding.SegmentString;
 
 import java.util.Iterator;
 import java.util.List;

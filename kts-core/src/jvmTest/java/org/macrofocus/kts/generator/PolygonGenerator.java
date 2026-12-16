@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.generator;
+package org.macrofocus.kts.generator;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.operation.valid.IsValidOp;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.operation.valid.IsValidOp;
 
 /**
  * 
@@ -53,7 +53,7 @@ public class PolygonGenerator extends GeometryGenerator {
 	 * @see #BOX
 	 * @see #ARC
 	 * 
-	 * @see org.locationtech.jts.generator.GeometryGenerator#create()
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#create()
 	 * 
 	 * @throws IllegalStateException When the alg is not valid or the number of points is invalid
 	 * @throws NullPointerException when either the Geometry Factory, or the Bounding Box are undefined.

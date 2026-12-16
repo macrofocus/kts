@@ -10,26 +10,26 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.algorithm.Angle
-import org.locationtech.jts.algorithm.Angle.angle
-import org.locationtech.jts.algorithm.Angle.angleBetweenOriented
-import org.locationtech.jts.algorithm.Angle.normalize
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.algorithm.Intersection.intersection
-import org.locationtech.jts.algorithm.Intersection.lineSegment
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.LineSegment
-import org.locationtech.jts.geom.Position
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.atan2
-import org.locationtech.jts.legacy.Math.cos
+import org.macrofocus.kts.algorithm.Angle
+import org.macrofocus.kts.algorithm.Angle.angle
+import org.macrofocus.kts.algorithm.Angle.angleBetweenOriented
+import org.macrofocus.kts.algorithm.Angle.normalize
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.algorithm.Intersection.intersection
+import org.macrofocus.kts.algorithm.Intersection.lineSegment
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.LineSegment
+import org.macrofocus.kts.geom.Position
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.atan2
+import org.macrofocus.kts.legacy.Math.cos
 import kotlin.math.hypot
 import kotlin.math.PI
 

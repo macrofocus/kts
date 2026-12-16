@@ -9,17 +9,17 @@
  */
 package org.macrofocus.kts
 
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.util.AffineTransformation
-import org.locationtech.jts.geom.util.GeometryFixer
-import org.locationtech.jts.io.WKBReader
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.operation.buffer.BufferOp
-import org.locationtech.jts.operation.buffer.BufferParameters
-import org.locationtech.jts.simplify.DouglasPeuckerSimplifier
-import org.locationtech.jts.simplify.TopologyPreservingSimplifier
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.util.AffineTransformation
+import org.macrofocus.kts.geom.util.GeometryFixer
+import org.macrofocus.kts.io.WKBReader
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.operation.buffer.BufferOp
+import org.macrofocus.kts.operation.buffer.BufferParameters
+import org.macrofocus.kts.simplify.DouglasPeuckerSimplifier
+import org.macrofocus.kts.simplify.TopologyPreservingSimplifier
 
 // --- Buffer -------------------------------------------------------------------------------------------------------
 

@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.index.ItemVisitor
-import org.locationtech.jts.index.SpatialIndex
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainSelectAction
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.index.ItemVisitor
+import org.macrofocus.kts.index.SpatialIndex
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainSelectAction
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.SegmentString
 import kotlin.jvm.JvmOverloads
 
 /**

@@ -8,7 +8,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
 /**
  * Indicates an invalid or inconsistent topological situation encountered during processing
@@ -25,6 +25,7 @@ class TopologyException : RuntimeException {
     }
 
     companion object {
+        private const val serialVersionUID = -1713043097266896885L // JTS'
         private fun msgWithCoord(msg: String, pt: Coordinate?): String {
             return if (pt != null) "$msg [ $pt ]" else msg
         }

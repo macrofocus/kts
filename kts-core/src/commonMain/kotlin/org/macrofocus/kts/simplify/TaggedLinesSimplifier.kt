@@ -10,7 +10,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.simplify
+package org.macrofocus.kts.simplify
 
 /**
  * Simplifies a collection of TaggedLineStrings, preserving topology

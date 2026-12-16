@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.GeometryFactory
-import org.locationtech.jts.geom.PrecisionModel
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.GeometryFactory
+import org.macrofocus.kts.geom.PrecisionModel
 
 /**
  * A dynamic list of the vertices in a constructed offset curve.

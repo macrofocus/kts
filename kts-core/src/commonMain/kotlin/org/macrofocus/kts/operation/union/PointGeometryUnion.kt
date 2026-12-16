@@ -8,13 +8,13 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.union
+package org.macrofocus.kts.operation.union
 
-import org.locationtech.jts.algorithm.PointLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.CoordinateArrays.toCoordinateArray
-import org.locationtech.jts.geom.util.GeometryCombiner
-import org.locationtech.jts.legacy.TreeSet
+import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.CoordinateArrays.toCoordinateArray
+import org.macrofocus.kts.geom.util.GeometryCombiner
+import org.macrofocus.kts.legacy.TreeSet
 import kotlin.jvm.JvmStatic
 
 

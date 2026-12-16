@@ -8,11 +8,11 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.distance
+package org.macrofocus.kts.operation.distance
 
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.algorithm.Distance.segmentToSegment
-import org.locationtech.jts.geom.*
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.algorithm.Distance.segmentToSegment
+import org.macrofocus.kts.geom.*
 
 /**
  * Represents a sequence of facets (points or line segments)

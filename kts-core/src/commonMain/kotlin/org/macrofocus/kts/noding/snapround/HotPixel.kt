@@ -8,16 +8,16 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.algorithm.CGAlgorithmsDD.orientationIndex
-import org.locationtech.jts.algorithm.LineIntersector
-import org.locationtech.jts.algorithm.RobustLineIntersector
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.io.WKTWriter
-import org.locationtech.jts.legacy.Math.max
-import org.locationtech.jts.legacy.Math.min
-import org.locationtech.jts.legacy.Math.round
+import org.macrofocus.kts.algorithm.CGAlgorithmsDD.orientationIndex
+import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.RobustLineIntersector
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.legacy.Math.max
+import org.macrofocus.kts.legacy.Math.min
+import org.macrofocus.kts.legacy.Math.round
 
 /**
  * Implements a "hot pixel" as used in the Snap Rounding algorithm.

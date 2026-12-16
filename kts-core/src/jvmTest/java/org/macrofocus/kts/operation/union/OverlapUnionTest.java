@@ -1,11 +1,11 @@
-package org.locationtech.jts.operation.union;
+package org.macrofocus.kts.operation.union;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.TopologyException;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.TopologyException;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
 import test.jts.GeometryTestCase;
 
 public class OverlapUnionTest extends GeometryTestCase {

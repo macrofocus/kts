@@ -10,12 +10,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.shape.random
+package org.macrofocus.kts.shape.random
 
-import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.shape.GeometricShapeBuilder
+import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.shape.GeometricShapeBuilder
 import kotlin.random.Random
 import kotlin.jvm.JvmField
 

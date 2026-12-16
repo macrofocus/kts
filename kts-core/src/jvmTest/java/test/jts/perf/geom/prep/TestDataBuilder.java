@@ -11,12 +11,12 @@
  */
 package test.jts.perf.geom.prep;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.util.GeometricShapeFactory;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.util.GeometricShapeFactory;
 
 import java.util.ArrayList;
 import java.util.List;

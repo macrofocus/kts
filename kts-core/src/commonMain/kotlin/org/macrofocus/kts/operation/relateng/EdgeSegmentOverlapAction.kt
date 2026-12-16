@@ -9,12 +9,12 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainOverlapAction
-import org.locationtech.jts.noding.SegmentIntersector
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainOverlapAction
+import org.macrofocus.kts.noding.SegmentIntersector
+import org.macrofocus.kts.noding.SegmentString
 
 class EdgeSegmentOverlapAction(private val si: SegmentIntersector) : MonotoneChainOverlapAction() {
     override fun overlap(mc1: MonotoneChain, start1: Int, mc2: MonotoneChain, start2: Int) {

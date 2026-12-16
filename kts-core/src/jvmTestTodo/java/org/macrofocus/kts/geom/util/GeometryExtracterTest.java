@@ -1,10 +1,10 @@
-package org.locationtech.jts.geom.util;
+package org.macrofocus.kts.geom.util;
 
 import java.util.List;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
 
 import junit.framework.TestCase;
 

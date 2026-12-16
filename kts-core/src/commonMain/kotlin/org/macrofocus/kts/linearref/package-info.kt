@@ -32,4 +32,4 @@
  * OpenGIS Simple Features Specification for SQL</A>
  *
  */
-package org.locationtech.jts.linearref
+package org.macrofocus.kts.linearref

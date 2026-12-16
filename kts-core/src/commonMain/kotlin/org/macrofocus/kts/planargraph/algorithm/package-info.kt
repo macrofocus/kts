@@ -11,4 +11,4 @@
 /**
  * Classes which implement graph algorithms on planar graphs.
  */
-package org.locationtech.jts.planargraph.algorithm
+package org.macrofocus.kts.planargraph.algorithm

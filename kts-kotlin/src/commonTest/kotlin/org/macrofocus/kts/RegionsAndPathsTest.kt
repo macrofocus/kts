@@ -3,7 +3,7 @@ package org.macrofocus.kts
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals

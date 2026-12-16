@@ -1,10 +1,10 @@
 package test.jts.perf.operation.overlayng;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.shape.random.RandomPointsBuilder;
-import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.shape.random.RandomPointsBuilder;
+import org.macrofocus.kts.triangulate.VoronoiDiagramBuilder;
 
 import java.util.ArrayList;
 import java.util.List;

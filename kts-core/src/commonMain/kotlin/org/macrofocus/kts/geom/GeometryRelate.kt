@@ -9,11 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
-import org.locationtech.jts.operation.relate.RelateOp
-import org.locationtech.jts.operation.relateng.RelateNG
-import org.locationtech.jts.operation.relateng.RelatePredicate
+import org.macrofocus.kts.operation.relate.RelateOp
+import org.macrofocus.kts.operation.relateng.RelateNG
+import org.macrofocus.kts.operation.relateng.RelatePredicate
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 

@@ -12,17 +12,17 @@
 
 package test.jts.perf.precision;
 
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.precision.GeometryPrecisionReducer;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.precision.GeometryPrecisionReducer;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 
 /**
- * This test revealed a scaling issue with the {@link org.locationtech.jts.noding.snapround.SnapRoundingNoder}:
- * the {@link org.locationtech.jts.noding.snapround.HotPixelIndex} could not handle very large numbers
+ * This test revealed a scaling issue with the {@link org.macrofocus.kts.noding.snapround.SnapRoundingNoder}:
+ * the {@link org.macrofocus.kts.noding.snapround.HotPixelIndex} could not handle very large numbers
  * of points due to kdTree becoming unbalanced.
  * 
  * @author Martin Davis

@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.prep
+package org.macrofocus.kts.geom.prep
 
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator
-import org.locationtech.jts.algorithm.locate.SimplePointInAreaLocator
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.util.ComponentCoordinateExtracter
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
+import org.macrofocus.kts.algorithm.locate.SimplePointInAreaLocator
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.util.ComponentCoordinateExtracter
 
 /**
  * A base class for predicate operations on [PreparedPolygon]s.

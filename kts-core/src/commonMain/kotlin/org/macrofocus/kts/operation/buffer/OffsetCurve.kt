@@ -10,16 +10,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.buffer
+package org.macrofocus.kts.operation.buffer
 
-import org.locationtech.jts.algorithm.Distance.pointToSegment
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryMapper
-import org.locationtech.jts.geom.util.GeometryMapper.flatMap
-import org.locationtech.jts.index.chain.MonotoneChain
-import org.locationtech.jts.index.chain.MonotoneChainSelectAction
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.util.Assert
+import org.macrofocus.kts.algorithm.Distance.pointToSegment
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryMapper
+import org.macrofocus.kts.geom.util.GeometryMapper.flatMap
+import org.macrofocus.kts.index.chain.MonotoneChain
+import org.macrofocus.kts.index.chain.MonotoneChainSelectAction
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

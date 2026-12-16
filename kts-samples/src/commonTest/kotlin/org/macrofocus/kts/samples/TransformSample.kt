@@ -1,7 +1,7 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.util.AffineTransformation
-import org.locationtech.jts.io.WKTReader
+import org.macrofocus.kts.geom.util.AffineTransformation
+import org.macrofocus.kts.io.WKTReader
 import kotlin.math.PI
 import kotlin.test.Test
 import kotlin.test.assertEquals

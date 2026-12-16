@@ -13,9 +13,9 @@ package test.jts.perf.algorithm;
 
 import junit.framework.TestCase;
 import junit.textui.TestRunner;
-import org.locationtech.jts.algorithm.RayCrossingCounter;
-import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator;
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.algorithm.RayCrossingCounter;
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator;
+import org.macrofocus.kts.geom.*;
 
 
 

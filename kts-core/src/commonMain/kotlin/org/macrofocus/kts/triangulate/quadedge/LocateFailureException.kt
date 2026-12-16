@@ -8,9 +8,9 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.triangulate.quadedge
+package org.macrofocus.kts.triangulate.quadedge
 
-import org.locationtech.jts.geom.LineSegment
+import org.macrofocus.kts.geom.LineSegment
 
 class LocateFailureException : RuntimeException {
     var segment: LineSegment? = null
@@ -30,6 +30,7 @@ class LocateFailureException : RuntimeException {
     }
 
     companion object {
+        private const val serialVersionUID = 5015341118593346104L // JTS'
         private fun msgWithSpatial(msg: String, seg: LineSegment?): String {
             return if (seg != null) "$msg [ $seg ]" else msg
         }

@@ -10,10 +10,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.union
+package org.macrofocus.kts.operation.union
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.util.GeometryCombiner
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.util.GeometryCombiner
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 

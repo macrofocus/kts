@@ -10,11 +10,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm
+package org.macrofocus.kts.algorithm
 
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Quadrant
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Quadrant
 import kotlin.jvm.JvmStatic
 
 /**

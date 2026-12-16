@@ -10,15 +10,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory.Companion.instance
-import org.locationtech.jts.geom.impl.PackedCoordinateSequenceFactory
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.legacy.Math.cos
-import org.locationtech.jts.legacy.Math.pow
-import org.locationtech.jts.legacy.Math.sin
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.geom.impl.CoordinateArraySequenceFactory.Companion.instance
+import org.macrofocus.kts.geom.impl.PackedCoordinateSequenceFactory
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.legacy.Math.pow
+import org.macrofocus.kts.legacy.Math.sin
 import kotlin.math.PI
 import kotlin.random.Random
 import kotlin.test.Test

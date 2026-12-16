@@ -2,7 +2,7 @@ package org.macrofocus.kts.samples
 
 // tag::canvas[]
 import kotlinx.browser.document
-import org.locationtech.jts.geom.Geometry
+import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.PathSink
 import org.macrofocus.kts.ScaleTranslate
 import org.macrofocus.kts.emitPath

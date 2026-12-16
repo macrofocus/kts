@@ -12,7 +12,7 @@
 
 package test.jts.perf.operation.buffer;
 
-import org.locationtech.jts.geom.LineSegment;
+import org.macrofocus.kts.geom.LineSegment;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

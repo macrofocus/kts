@@ -11,22 +11,22 @@
  */
 package test.jts.perf.operation.overlayng;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geom.TopologyException;
-import org.locationtech.jts.geom.util.AffineTransformation;
-import org.locationtech.jts.geom.util.PolygonExtracter;
-import org.locationtech.jts.noding.Noder;
-import org.locationtech.jts.noding.ValidatingNoder;
-import org.locationtech.jts.noding.snap.SnappingNoder;
-import org.locationtech.jts.operation.overlay.OverlayOp;
-import org.locationtech.jts.operation.overlayng.OverlayNG;
-import org.locationtech.jts.operation.overlayng.OverlayNGRobust;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.geom.TopologyException;
+import org.macrofocus.kts.geom.util.AffineTransformation;
+import org.macrofocus.kts.geom.util.PolygonExtracter;
+import org.macrofocus.kts.noding.Noder;
+import org.macrofocus.kts.noding.ValidatingNoder;
+import org.macrofocus.kts.noding.snap.SnappingNoder;
+import org.macrofocus.kts.operation.overlay.OverlayOp;
+import org.macrofocus.kts.operation.overlayng.OverlayNG;
+import org.macrofocus.kts.operation.overlayng.OverlayNGRobust;
 
 import java.util.List;
 
-import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
+import static org.macrofocus.kts.operation.overlayng.OverlayNG.UNION;
 
 /**
  * Runs overlay operations on pairs of random polygonal geometries

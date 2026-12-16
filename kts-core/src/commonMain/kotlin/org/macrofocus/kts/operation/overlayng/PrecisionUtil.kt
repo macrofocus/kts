@@ -10,14 +10,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.overlayng
+package org.macrofocus.kts.operation.overlayng
 
-import org.locationtech.jts.geom.*
-import org.locationtech.jts.io.OrdinateFormat
-import org.locationtech.jts.legacy.Math.abs
-import org.locationtech.jts.legacy.Math.log
-import org.locationtech.jts.legacy.Math.pow
-import org.locationtech.jts.math.MathUtil.max
+import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.io.OrdinateFormat
+import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.legacy.Math.log
+import org.macrofocus.kts.legacy.Math.pow
+import org.macrofocus.kts.math.MathUtil.max
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmField
 
@@ -110,7 +110,7 @@ object PrecisionUtil {
         if (b != null) {
             val maxBndB =
                 maxBoundMagnitude(b.envelopeInternal)
-            maxBnd = org.locationtech.jts.legacy.Math.max(maxBnd, maxBndB)
+            maxBnd = org.macrofocus.kts.legacy.Math.max(maxBnd, maxBndB)
         }
         return safeScale(maxBnd)
     }
@@ -224,7 +224,7 @@ object PrecisionUtil {
         var scale = inherentScale(a)
         if (b != null) {
             val scaleB = inherentScale(b)
-            scale = org.locationtech.jts.legacy.Math.max(scale, scaleB)
+            scale = org.macrofocus.kts.legacy.Math.max(scale, scaleB)
         }
         return scale
     }

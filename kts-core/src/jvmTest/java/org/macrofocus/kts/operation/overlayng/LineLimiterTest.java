@@ -1,7 +1,7 @@
-package org.locationtech.jts.operation.overlayng;
+package org.macrofocus.kts.operation.overlayng;
 
 import junit.textui.TestRunner;
-import org.locationtech.jts.geom.*;
+import org.macrofocus.kts.geom.*;
 import test.jts.GeometryTestCase;
 
 import java.util.List;

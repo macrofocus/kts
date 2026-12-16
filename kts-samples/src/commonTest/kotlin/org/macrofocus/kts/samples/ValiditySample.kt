@@ -1,8 +1,8 @@
 package org.macrofocus.kts.samples
 
-import org.locationtech.jts.geom.util.GeometryFixer
-import org.locationtech.jts.io.WKTReader
-import org.locationtech.jts.operation.valid.IsValidOp
+import org.macrofocus.kts.geom.util.GeometryFixer
+import org.macrofocus.kts.io.WKTReader
+import org.macrofocus.kts.operation.valid.IsValidOp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

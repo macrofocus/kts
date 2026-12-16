@@ -1,9 +1,9 @@
-package org.locationtech.jts.linearref;
+package org.macrofocus.kts.linearref;
 
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Lineal;
-import org.locationtech.jts.geom.MultiLineString;
-import org.locationtech.jts.geom.Point;
+import org.macrofocus.kts.geom.LineString;
+import org.macrofocus.kts.geom.Lineal;
+import org.macrofocus.kts.geom.MultiLineString;
+import org.macrofocus.kts.geom.Point;
 import test.jts.GeometryTestCase;
 
 public class LengthLocationMapTest extends GeometryTestCase {

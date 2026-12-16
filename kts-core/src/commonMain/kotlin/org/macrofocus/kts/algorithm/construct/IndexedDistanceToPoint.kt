@@ -9,13 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.algorithm.construct
+package org.macrofocus.kts.algorithm.construct
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.Location
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.operation.distance.IndexedFacetDistance
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.Location
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.operation.distance.IndexedFacetDistance
 
 /**
  * Computes the distance between a point and a geometry

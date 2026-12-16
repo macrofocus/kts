@@ -10,10 +10,10 @@
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-package org.locationtech.jts.noding;
+package org.macrofocus.kts.noding;
 
 import junit.framework.TestCase;
-import org.locationtech.jts.geom.Coordinate;
+import org.macrofocus.kts.geom.Coordinate;
 
 /**
  * Test IntersectionSegment#compareNodePosition

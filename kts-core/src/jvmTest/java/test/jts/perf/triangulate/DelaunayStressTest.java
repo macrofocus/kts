@@ -14,18 +14,18 @@ package test.jts.perf.triangulate;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.locationtech.jts.algorithm.ConvexHull;
-import org.locationtech.jts.algorithm.Orientation;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.operation.overlayng.CoverageUnion;
-import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
-import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
-import org.locationtech.jts.util.Memory;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.algorithm.ConvexHull;
+import org.macrofocus.kts.algorithm.Orientation;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Polygon;
+import org.macrofocus.kts.geom.PrecisionModel;
+import org.macrofocus.kts.operation.overlayng.CoverageUnion;
+import org.macrofocus.kts.triangulate.DelaunayTriangulationBuilder;
+import org.macrofocus.kts.triangulate.VoronoiDiagramBuilder;
+import org.macrofocus.kts.util.Memory;
+import org.macrofocus.kts.util.Stopwatch;
 
 /**
  * Test correctness of Delaunay computation with 

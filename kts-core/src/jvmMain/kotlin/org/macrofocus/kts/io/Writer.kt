@@ -23,7 +23,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.locationtech.jts.io
+package org.macrofocus.kts.io
 
 // Alias the java.io classes so that JVM signatures (e.g. WKTWriter.write(Geometry, java.io.Writer))
 // match JTS.

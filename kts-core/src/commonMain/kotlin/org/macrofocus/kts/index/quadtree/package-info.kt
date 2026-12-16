@@ -11,5 +11,5 @@
 /**
  * Contains classes that implement a Quadtree spatial index
  */
-package org.locationtech.jts.index.quadtree
+package org.macrofocus.kts.index.quadtree
 

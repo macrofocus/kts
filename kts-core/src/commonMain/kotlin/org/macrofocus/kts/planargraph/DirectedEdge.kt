@@ -8,12 +8,12 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.planargraph
+package org.macrofocus.kts.planargraph
 
-import org.locationtech.jts.algorithm.Orientation.index
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.Quadrant.quadrant
-import org.locationtech.jts.legacy.Math.atan2
+import org.macrofocus.kts.algorithm.Orientation.index
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.Quadrant.quadrant
+import org.macrofocus.kts.legacy.Math.atan2
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmField
 

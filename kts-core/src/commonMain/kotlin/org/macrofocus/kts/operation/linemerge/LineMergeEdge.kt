@@ -8,10 +8,10 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.linemerge
+package org.macrofocus.kts.operation.linemerge
 
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.planargraph.Edge
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.planargraph.Edge
 
 /**
  * An edge of a [LineMergeGraph]. The `marked` field indicates

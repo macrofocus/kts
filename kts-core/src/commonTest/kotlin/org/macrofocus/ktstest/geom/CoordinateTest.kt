@@ -10,13 +10,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.kts.geom
+package org.macrofocus.ktstest.geom
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateXY
-import org.locationtech.jts.geom.CoordinateXYM
-import org.locationtech.jts.geom.CoordinateXYZM
-import org.locationtech.jts.legacy.Math
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateXY
+import org.macrofocus.kts.geom.CoordinateXYM
+import org.macrofocus.kts.geom.CoordinateXYZM
+import org.macrofocus.kts.legacy.Math
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -161,7 +161,7 @@ class CoordinateTest {
         val coord1 = Coordinate(0.0, 0.0, 0.0)
         val coord2 = Coordinate(100.0, 200.0, 50.0)
         val distance = coord1.distance(coord2)
-        org.locationtech.kts.assertEquals(distance, 223.60679774997897, 0.00001)
+        org.macrofocus.ktstest.assertEquals(distance, 223.60679774997897, 0.00001)
     }
 
     @Test
@@ -169,7 +169,7 @@ class CoordinateTest {
         val coord1 = Coordinate(0.0, 0.0, 0.0)
         val coord2 = Coordinate(100.0, 200.0, 50.0)
         val distance = coord1.distance3D(coord2)
-        org.locationtech.kts.assertEquals(distance, 229.128784747792, 0.000001)
+        org.macrofocus.ktstest.assertEquals(distance, 229.128784747792, 0.000001)
     }
 
     @Test

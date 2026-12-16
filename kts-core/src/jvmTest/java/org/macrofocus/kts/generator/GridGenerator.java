@@ -9,10 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.generator;
+package org.macrofocus.kts.generator;
 
-import org.locationtech.jts.geom.Envelope;
-import org.locationtech.jts.geom.Geometry;
+import org.macrofocus.kts.geom.Envelope;
+import org.macrofocus.kts.geom.Geometry;
 
 import java.util.NoSuchElementException;
 
@@ -44,7 +44,7 @@ public class GridGenerator extends GeometryGenerator {
 	
 	/**
 	 * 
-	 * @see org.locationtech.jts.generator.GeometryGenerator#create()
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#create()
 	 * 
 	 * @throws NoSuchElementException when all the grids have been created (@see #create())
 	 * @throws NullPointerException when either the Geometry Factory, or the Bounding Box are undefined.
@@ -56,7 +56,7 @@ public class GridGenerator extends GeometryGenerator {
 	 * 
 	 * @return Envelope 
 	 * 
-	 * @see org.locationtech.jts.generator.GeometryGenerator#create()
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#create()
 	 * 
 	 * @throws NoSuchElementException when all the grids have been created (@see #create())
 	 * @throws NullPointerException when either the Geometry Factory, or the Bounding Box are undefined.
@@ -113,7 +113,7 @@ public class GridGenerator extends GeometryGenerator {
 	}
 
 	/**
-	 * @see org.locationtech.jts.generator.GeometryGenerator#setDimensions(int)
+	 * @see org.macrofocus.kts.generator.GeometryGenerator#setDimensions(int)
 	 */
 	public void setDimensions(int dimensions) {
 		if(dimensions!=2)

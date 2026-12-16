@@ -11,5 +11,5 @@
 /**
  * Contains 2-D and 1-D versions of the Sort-Tile-Recursive (STR) tree, a query-only R-tree.
  */
-package org.locationtech.jts.index.strtree
+package org.macrofocus.kts.index.strtree
 

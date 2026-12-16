@@ -1,7 +1,7 @@
 package test.jts.perf.operation.polygonize;
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.operation.polygonize.Polygonizer;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.operation.polygonize.Polygonizer;
 import test.jts.perf.PerformanceTestCase;
 import test.jts.perf.PerformanceTestRunner;
 

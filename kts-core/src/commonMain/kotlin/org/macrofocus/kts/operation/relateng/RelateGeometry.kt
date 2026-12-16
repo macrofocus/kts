@@ -9,26 +9,26 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.operation.relateng
+package org.macrofocus.kts.operation.relateng
 
-import org.locationtech.jts.algorithm.BoundaryNodeRule
-import org.locationtech.jts.algorithm.Orientation
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateArrays
-import org.locationtech.jts.geom.Dimension
-import org.locationtech.jts.geom.Envelope
-import org.locationtech.jts.geom.Geometry
-import org.locationtech.jts.geom.GeometryCollection
-import org.locationtech.jts.geom.GeometryCollectionIterator
-import org.locationtech.jts.geom.LineString
-import org.locationtech.jts.geom.LinearRing
-import org.locationtech.jts.geom.MultiLineString
-import org.locationtech.jts.geom.MultiPoint
-import org.locationtech.jts.geom.MultiPolygon
-import org.locationtech.jts.geom.Point
-import org.locationtech.jts.geom.Polygon
-import org.locationtech.jts.geom.util.ComponentCoordinateExtracter
-import org.locationtech.jts.geom.util.PointExtracter
+import org.macrofocus.kts.algorithm.BoundaryNodeRule
+import org.macrofocus.kts.algorithm.Orientation
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
+import org.macrofocus.kts.geom.Dimension
+import org.macrofocus.kts.geom.Envelope
+import org.macrofocus.kts.geom.Geometry
+import org.macrofocus.kts.geom.GeometryCollection
+import org.macrofocus.kts.geom.GeometryCollectionIterator
+import org.macrofocus.kts.geom.LineString
+import org.macrofocus.kts.geom.LinearRing
+import org.macrofocus.kts.geom.MultiLineString
+import org.macrofocus.kts.geom.MultiPoint
+import org.macrofocus.kts.geom.MultiPolygon
+import org.macrofocus.kts.geom.Point
+import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.geom.util.ComponentCoordinateExtracter
+import org.macrofocus.kts.geom.util.PointExtracter
 import kotlin.jvm.JvmStatic
 
 class RelateGeometry(
@@ -175,9 +175,9 @@ class RelateGeometry(
     /**
      * Locates a vertex of a polygon.
      * A vertex of a Polygon or MultiPolygon is on
-     * the [org.locationtech.jts.geom.Location.BOUNDARY].
+     * the [org.macrofocus.kts.geom.Location.BOUNDARY].
      * But a vertex of an overlapped polygon in a GeometryCollection
-     * may be in the [org.locationtech.jts.geom.Location.INTERIOR].
+     * may be in the [org.macrofocus.kts.geom.Location.INTERIOR].
      *
      * @param pt the polygon vertex
      * @return the location of the vertex

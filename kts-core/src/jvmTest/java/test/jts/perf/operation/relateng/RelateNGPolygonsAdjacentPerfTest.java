@@ -14,14 +14,14 @@ package test.jts.perf.operation.relateng;
 import java.io.FileReader;
 import java.util.List;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.prep.PreparedGeometry;
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
-import org.locationtech.jts.io.WKTFileReader;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.operation.relateng.IntersectionMatrixPattern;
-import org.locationtech.jts.operation.relateng.RelateNG;
-import org.locationtech.jts.operation.relateng.RelatePredicate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory;
+import org.macrofocus.kts.io.WKTFileReader;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.operation.relateng.IntersectionMatrixPattern;
+import org.macrofocus.kts.operation.relateng.RelateNG;
+import org.macrofocus.kts.operation.relateng.RelatePredicate;
 
 import test.jts.TestFiles;
 import test.jts.perf.PerformanceTestCase;

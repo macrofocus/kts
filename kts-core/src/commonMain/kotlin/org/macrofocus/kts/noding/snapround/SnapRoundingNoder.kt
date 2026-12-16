@@ -10,17 +10,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.noding.snapround
+package org.macrofocus.kts.noding.snapround
 
-import org.locationtech.jts.geom.Coordinate
-import org.locationtech.jts.geom.CoordinateList
-import org.locationtech.jts.geom.PrecisionModel
-import org.locationtech.jts.index.kdtree.KdNode
-import org.locationtech.jts.index.kdtree.KdNodeVisitor
-import org.locationtech.jts.noding.MCIndexNoder
-import org.locationtech.jts.noding.NodedSegmentString
-import org.locationtech.jts.noding.Noder
-import org.locationtech.jts.noding.SegmentString
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateList
+import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.index.kdtree.KdNode
+import org.macrofocus.kts.index.kdtree.KdNodeVisitor
+import org.macrofocus.kts.noding.MCIndexNoder
+import org.macrofocus.kts.noding.NodedSegmentString
+import org.macrofocus.kts.noding.Noder
+import org.macrofocus.kts.noding.SegmentString
 
 /**
  * Uses Snap Rounding to compute a rounded,
@@ -47,7 +47,7 @@ import org.locationtech.jts.noding.SegmentString
  * each of the segment vertices will be noded.
  * This still provides fully-noded output.
  * This is the same behaviour provided by other noders,
- * such as [MCIndexNoder] and [org.locationtech.jts.noding.snap.SnappingNoder].
+ * such as [MCIndexNoder] and [org.macrofocus.kts.noding.snap.SnappingNoder].
  *
  * @version 1.7
  */

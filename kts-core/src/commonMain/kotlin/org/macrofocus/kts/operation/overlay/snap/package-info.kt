@@ -11,4 +11,4 @@
 /**
  * Classes to perform snapping on geometries to prepare them for overlay operations.
  */
-package org.locationtech.jts.operation.overlay.snap
+package org.macrofocus.kts.operation.overlay.snap

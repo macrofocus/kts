@@ -1,16 +1,16 @@
 package org.macrofocus.kts.samples;
 
 // tag::java[]
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.prep.PreparedGeometry;
-import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
-import org.locationtech.jts.index.strtree.STRtree;
-import org.locationtech.jts.io.ParseException;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.operation.union.UnaryUnionOp;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.geom.Point;
+import org.macrofocus.kts.geom.prep.PreparedGeometry;
+import org.macrofocus.kts.geom.prep.PreparedGeometryFactory;
+import org.macrofocus.kts.index.strtree.STRtree;
+import org.macrofocus.kts.io.ParseException;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.operation.union.UnaryUnionOp;
 
 import java.util.List;
 // end::java[]

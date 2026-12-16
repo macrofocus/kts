@@ -12,10 +12,10 @@
 
 package test.jts.perf.operation.distance;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.io.WKTFileReader;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.util.Stopwatch;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.io.WKTFileReader;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.util.Stopwatch;
 
 import java.util.List;
 

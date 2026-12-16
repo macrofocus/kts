@@ -9,14 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom.prep;
+package org.macrofocus.kts.geom.prep;
 
 
-import org.locationtech.jts.geom.*;
-import org.locationtech.jts.geom.util.SineStarFactory;
-import org.locationtech.jts.io.WKTReader;
-import org.locationtech.jts.io.WKTWriter;
-import org.locationtech.jts.util.GeometricShapeFactory;
+import org.macrofocus.kts.geom.*;
+import org.macrofocus.kts.geom.util.SineStarFactory;
+import org.macrofocus.kts.io.WKTReader;
+import org.macrofocus.kts.io.WKTWriter;
+import org.macrofocus.kts.util.GeometricShapeFactory;
 
 public abstract class StressTestHarness 
 {

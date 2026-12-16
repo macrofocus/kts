@@ -10,16 +10,16 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-package org.locationtech.jts.geom
+package org.macrofocus.kts.geom
 
 import kotlin.math.hypot
-import org.locationtech.jts.legacy.Cloneable
-import org.locationtech.jts.legacy.Math.doubleToLongBits
-import org.locationtech.jts.legacy.Math.isFinite
-import org.locationtech.jts.legacy.Math.isNaN
-import org.locationtech.jts.legacy.Math.sqrt
-import org.locationtech.jts.legacy.Serializable
-import org.locationtech.jts.util.NumberUtil
+import org.macrofocus.kts.legacy.Cloneable
+import org.macrofocus.kts.legacy.Math.doubleToLongBits
+import org.macrofocus.kts.legacy.Math.isFinite
+import org.macrofocus.kts.legacy.Math.isNaN
+import org.macrofocus.kts.legacy.Math.sqrt
+import org.macrofocus.kts.legacy.Serializable
+import org.macrofocus.kts.util.NumberUtil
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic

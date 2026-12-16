@@ -12,11 +12,11 @@
 
 package test.jts.perf.algorithm;
 
-import org.locationtech.jts.algorithm.MinimumBoundingCircle;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.util.Assert;
+import org.macrofocus.kts.algorithm.MinimumBoundingCircle;
+import org.macrofocus.kts.geom.Coordinate;
+import org.macrofocus.kts.geom.Geometry;
+import org.macrofocus.kts.geom.GeometryFactory;
+import org.macrofocus.kts.util.Assert;
 
 public class MinimumBoundingCircleStressTest 
 {
