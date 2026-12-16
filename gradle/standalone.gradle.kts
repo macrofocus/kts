@@ -16,8 +16,11 @@ import org.gradle.api.artifacts.ProjectDependency
 val checkStandalone = tasks.register("checkStandalone") {
     group = "verification"
     description = "Checks that ${project.name} depends on nothing from Macrofocus besides KTS (no macrofocus-common)"
-    // Read when the task is configured, once every build script has declared its dependencies
-    val declared = configurations.flatMap { c -> c.dependencies.map { c.name to it } }.mapNotNull { (configuration, d) ->
+    // Read when the task is configured, once every build script has declared its dependencies. The Kotlin plugin's
+    // swiftPMDependencies* configurations are left out: it puts every project of the build with an Apple target in them
+    // to write the lock files of SwiftPM (overplot-native in the superproject), which are no dependencies of kts.
+    val declared = configurations.filterNot { it.name.startsWith("swiftPMDependencies") }
+        .flatMap { c -> c.dependencies.map { c.name to it } }.mapNotNull { (configuration, d) ->
         when {
             d is ProjectDependency -> d.path.takeUnless { it.startsWith(":kts-") }?.let { "$configuration: project $it" }
             (d.group ?: "").startsWith("com.macrofocus") || d.name.startsWith("macrofocus-") ->
