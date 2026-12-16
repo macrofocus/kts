@@ -31,6 +31,7 @@ public abstract class KtsRemapExtension {
     // The JVM classpaths of the targets that are not the JVM: none of them holds JVM jars of JTS
     private static final List<String> NON_JVM_PREFIXES = List.of(
             "js", "wasm", "metadata", "linux", "macos", "mingw", "ios", "tvos", "watchos", "android", "native", "common");
+    private static final java.util.List<String> ANDROID_PARTS = java.util.List.of("debug", "release", "androidtest", "unittest");
 
     private final Project project;
     private TaskProvider<CheckNoJts> checkNoJts;
@@ -81,6 +82,12 @@ public abstract class KtsRemapExtension {
         if (!lower.endsWith("compileclasspath") && !lower.endsWith("runtimeclasspath")) return false;
         for (String prefix : NON_JVM_PREFIXES) {
             if (lower.startsWith(prefix)) return false;
+        }
+        // The variants of the Android Gradle plugin (debugCompileClasspath, releaseUnitTestRuntimeClasspath,
+        // freeDebugAndroidTestRuntimeClasspath, ...): the attribute requested there leaves AGP's selection of the
+        // variants of projects ambiguous, and the libraries compiled against JTS that kts-remap is for run on the JVM
+        for (String part : ANDROID_PARTS) {
+            if (lower.contains(part)) return false;
         }
         return true;
     }
