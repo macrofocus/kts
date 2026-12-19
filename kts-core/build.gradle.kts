@@ -29,7 +29,7 @@ repositories {
     mavenCentral()
 }
 group = "org.macrofocus"
-version = "0.30.0"
+version = "0.31.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

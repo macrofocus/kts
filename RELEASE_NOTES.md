@@ -3,7 +3,7 @@ KTS Release Notes
 
 Artifacts are in `https://maven.macrofocus.com/releases`, group `org.macrofocus`.
 
-## Unreleased
+## 0.31.0 (not yet published)
 
 - `GeometryExtracter` (`org.macrofocus.kts.geom.util`) is ported, on every target. It extracts the components of a
   geometry by type name, such as `Geometry.TYPENAME_LINESTRING`. On the JVM it also has JTS's deprecated constructor
