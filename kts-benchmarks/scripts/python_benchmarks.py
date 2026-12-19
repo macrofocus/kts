@@ -1,4 +1,4 @@
-"""The benchmarks of kts.macrofocus.com in Python: polars-st (Polars DataFrames, GEOS through Rust) and Shapely 2 (GEOS
+"""The benchmarks of kts.macrofocus.org in Python: polars-st (Polars DataFrames, GEOS through Rust) and Shapely 2 (GEOS
 through NumPy), on the same data and operations as the Kotlin harness (src/commonMain/.../CoreBenchmarks.kt).
 
     python python_benchmarks.py <data dir> <polars|shapely> <rounds>

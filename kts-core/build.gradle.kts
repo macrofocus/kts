@@ -14,7 +14,7 @@ plugins {
 //    id("com.android.kotlin.multiplatform.library")
 //    id("kotlin-android-extensions")
     id("maven-publish")
-    // The API reference of kts.macrofocus.com, which kts-api-reference aggregates
+    // The API reference of kts.macrofocus.org, which kts-api-reference aggregates
     id("org.jetbrains.dokka")
     // jtsCompat: JTS's tests remapped to KTS
     id("org.macrofocus.kts-remap")

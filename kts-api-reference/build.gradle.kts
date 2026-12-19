@@ -7,7 +7,7 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
-// The API reference of kts.macrofocus.com/documentation/api/: kts-core and kts-kotlin in one Dokka publication.
+// The API reference of kts.macrofocus.org/documentation/api/: kts-core and kts-kotlin in one Dokka publication.
 // A project without sources, as Dokka leaves the aggregating project's own sources out.
 // ./gradlew :kts-api-reference:dokkaGeneratePublicationHtml writes build/dokka/html
 plugins {
@@ -26,7 +26,7 @@ dokka {
     // The version of KTS, not that of the build that includes it (Macrofocus's)
     moduleVersion.set(provider { project(":kts-core").version.toString() })
     pluginsConfiguration.html {
-        homepageLink.set("https://kts.macrofocus.com/")
-        footerMessage.set("KTS, a Kotlin Multiplatform port of the JTS Topology Suite · <a href=\"https://kts.macrofocus.com/\">kts.macrofocus.com</a> · <a href=\"https://kts.macrofocus.com/documentation/\">Developer guide</a>")
+        homepageLink.set("https://kts.macrofocus.org/")
+        footerMessage.set("KTS, a Kotlin Multiplatform port of the JTS Topology Suite · <a href=\"https://kts.macrofocus.org/\">kts.macrofocus.org</a> · <a href=\"https://kts.macrofocus.org/documentation/\">Developer guide</a>")
     }
 }

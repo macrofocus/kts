@@ -8,7 +8,7 @@
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-// The samples of the KTS Developer Guide (src/docs/asciidoc, served at kts.macrofocus.com/documentation/), which includes
+// The samples of the KTS Developer Guide (src/docs/asciidoc, served at kts.macrofocus.org/documentation/), which includes
 // them by their tags: Kotlin in commonTest, run on the JVM, in Node (JS and Wasm) and natively; Java in jvmTest. Not
 // published. The other JVM languages are in kts-samples-jvm.
 plugins {
