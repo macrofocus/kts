@@ -22,8 +22,8 @@ It covers JTS 1.20.0 and runs on these targets:
 | iOS and iPadOS                 | `iosArm64`, `iosSimulatorArm64` | from source                 |
 | Android                        | `jvm` (`androidTarget` from source) | through the JVM artifact |
 
-KTS is developed by [Macrofocus GmbH](https://www.macrofocus.com/). It is not a project of the Eclipse Foundation or of
-LocationTech, and JTS is a trademark of the Eclipse Foundation.
+KTS is developed by [Macrofocus GmbH](https://www.macrofocus.com/) and [Luc Girardin](https://www.girardin.org/luc/).
+It is not a project of the Eclipse Foundation or of LocationTech, and JTS is a trademark of the Eclipse Foundation.
 
 ## How KTS differs from JTS
 
