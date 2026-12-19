@@ -4,7 +4,7 @@
 [[benchmarks]]
 == Benchmarks
 
-The https://kts.macrofocus.com/benchmarks/[benchmarks page] compares KTS on each of its platforms with JTS
+The https://kts.macrofocus.org/benchmarks/[benchmarks page] compares KTS on each of its platforms with JTS
 {jts-version} on the JVM, and with two Python libraries built on GEOS, the C++ port of JTS: polars-st, the spatial
 extension of Polars, and Shapely 2. The short version:
 
@@ -52,7 +52,7 @@ The Gradle tasks of the KTS repository that build and check it, from the root of
 [[api-reference]]
 == API reference
 
-The https://kts.macrofocus.com/documentation/api/[API reference] documents every class of `kts-core` and
+The https://kts.macrofocus.org/documentation/api/[API reference] documents every class of `kts-core` and
 `kts-kotlin`, generated with Dokka from the source. For the classes of `kts-core`, the
 https://locationtech.github.io/jts/javadoc/[JavaDoc of JTS] applies as well, as the API is the same.
 

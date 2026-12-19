@@ -8,7 +8,7 @@
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
 
-// The benchmarks of kts.macrofocus.com: one harness in commonMain, run on the JVM (against kts-core and, with the same
+// The benchmarks of kts.macrofocus.org: one harness in commonMain, run on the JVM (against kts-core and, with the same
 // class files moved back to the packages of JTS, against the official jts-core jar), on Node (Kotlin/JS and Kotlin/Wasm)
 // and natively. Not published. See README.md for the data and for the Python side (polars-st and Shapely).
 plugins {

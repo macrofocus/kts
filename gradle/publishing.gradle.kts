@@ -39,7 +39,7 @@ configure<PublishingExtension> {
         pom {
             name.set(provider { publication.artifactId })
             description.set(provider { project.description })
-            url.set("https://kts.macrofocus.com/")
+            url.set("https://kts.macrofocus.org/")
             inceptionYear.set("2022")
             licenses {
                 license {

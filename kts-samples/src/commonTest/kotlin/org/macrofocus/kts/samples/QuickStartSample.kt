@@ -10,7 +10,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The first steps of the guide (Getting started), the same code as on the home page of kts.macrofocus.com. */
+/** The first steps of the guide (Getting started), the same code as on the home page of kts.macrofocus.org. */
 class QuickStartSample {
     @Test
     fun quickStart() {
