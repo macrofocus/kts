@@ -261,6 +261,29 @@ To build only the library distributions:
 
 KTS depends on nothing from Macrofocus except itself. `checkStandalone`, part of `check`, fails otherwise.
 
+## Publishing
+
+For the maintainers. `./publish.sh macrofocus|central|all` publishes kts-core, kts-kotlin and kts-remap (with the
+marker of its Gradle plugin) in the version of `build.gradle.kts`, every target included (`-PktsTargetiOS=true`), from
+a Mac with Apple silicon, the one host where Kotlin/Native builds them all. Maven Central never takes a version twice, so
+a release there is complete or not made.
+
+| Where                | Gradle task                                      | What it needs (`~/.gradle/gradle.properties`)              |
+|----------------------|--------------------------------------------------|-------------------------------------------------------------|
+| Maven Central        | `publishToMavenCentral`                          | `mavenCentralUsername`, `mavenCentralPassword`: a user token of the Central Portal account of the namespace `org.macrofocus`; the signing key (below) |
+| maven.macrofocus.com | `publishAllPublicationsToMacrofocusRepository`   | `reposilite.user`, `reposilite.password`                     |
+
+The publications are set up by `com.vanniktech.maven.publish.base` (`build.gradle.kts`, `kts-remap/build.gradle.kts`)
+and `gradle/publishing.gradle.kts`: the POM that Central requires, a sources jar and a javadoc jar (Dokka's HTML for
+kts-core and kts-kotlin, Javadoc for kts-remap) beside every artifact, and a GPG signature of every file. The key is
+taken from `signingInMemoryKey` (and `signingInMemoryKeyPassword`), as a CI gives it through
+`ORG_GRADLE_PROJECT_signingInMemoryKey`, or else through `gpg` from `signing.gnupg.keyName`, `signing.gnupg.passphrase`
+and `signing.gnupg.homeDir`. Without a key nothing is signed, which `publishToMavenLocal` accepts and Central does not.
+
+`publishToMavenCentral` uploads a deployment per build (kts, kts-remap) that waits, validated, in
+<https://central.sonatype.com/publishing/deployments> until *Publish* is pressed there (or *Drop*);
+`publishAndReleaseToMavenCentral` publishes it without asking.
+
 ## Releases
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md). Version 0.30.0 moves KTS out of the packages of JTS, which breaks existing

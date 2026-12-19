@@ -11,11 +11,15 @@
 // (JtsRemapper), a command line (java -jar kts-remap.jar in.jar out.jar) and a Gradle plugin (org.macrofocus.kts-remap)
 // with the artifact transform. In Java, with ASM as its only dependency, so that the plugin brings no Kotlin standard
 // library of its own into Gradle, and nothing from Macrofocus besides KTS
-import java.util.Properties
+import com.vanniktech.maven.publish.GradlePlugin
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
     `java-gradle-plugin`
     `maven-publish`
+    // Maven Central; its version is mavenPublishVersion of ../gradle.properties (settings.gradle.kts)
+    id("com.vanniktech.maven.publish.base")
 }
 
 group = "org.macrofocus"
@@ -26,9 +30,6 @@ repositories {
     mavenCentral()
 }
 
-java {
-    withSourcesJar()
-}
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
     options.encoding = "UTF-8"
@@ -77,44 +78,18 @@ val cliJar by tasks.registering(Jar::class) {
 }
 tasks.assemble { dependsOn(cliJar) }
 
-// From local.properties of the superproject, or else from the Gradle properties (~/.gradle/gradle.properties), as the
-// publications of kts-core and kts-kotlin
-val superprojectLocal = Properties().apply {
-    val f = rootDir.resolve("../../local.properties")
-    if (f.isFile) f.inputStream().use { load(it) }
+// Published as kts-core and kts-kotlin (../README.md, "Publishing"): to Maven Central with ./gradlew
+// publishToMavenCentral, to maven.macrofocus.com with ./gradlew publishAllPublicationsToMacrofocusRepository; the POM,
+// the repository of Macrofocus and the signing from ../gradle/publishing.gradle.kts. The library with its sources, its
+// Javadoc and the -cli jar, and the marker of the plugin.
+mavenPublishing {
+    configure(GradlePlugin(javadocJar = JavadocJar.Javadoc(), sourcesJar = SourcesJar.Sources()))
+    publishToMavenCentral(automaticRelease = false)
+    signAllPublications()
 }
 publishing {
-    repositories {
-        maven("https://maven.macrofocus.com/releases") {
-            credentials {
-                username = superprojectLocal["reposilite.user"] as String? ?: providers.gradleProperty("reposilite.user").orNull
-                password = superprojectLocal["reposilite.password"] as String? ?: providers.gradleProperty("reposilite.password").orNull
-            }
-        }
-    }
     publications.withType<MavenPublication>().matching { it.name == "pluginMaven" }.configureEach {
         artifact(cliJar)
     }
-    publications.withType<MavenPublication>().configureEach {
-        pom {
-            url.set("https://kts.macrofocus.com/")
-            licenses {
-                license {
-                    name.set("Eclipse Public License 2.0")
-                    url.set("https://www.eclipse.org/legal/epl-v20.html")
-                }
-                license {
-                    name.set("Eclipse Distribution License 1.0")
-                    url.set("https://www.eclipse.org/org/documents/edl-v10.php")
-                }
-            }
-            organization {
-                name.set("Macrofocus GmbH")
-                url.set("https://www.macrofocus.com/")
-            }
-            scm {
-                url.set("https://github.com/macrofocus/kts")
-            }
-        }
-    }
 }
+apply(from = rootDir.resolve("../gradle/publishing.gradle.kts"))
