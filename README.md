@@ -1,101 +1,179 @@
 KTS Topology Suite
 ==================
 
-The KTS Topology Suite is a Kotlin library of spatial predicates and functions for processing geometry conforming to the Simple Features Specification for SQL published by the Open Geospatial Consortium. KTS is also a port of the well established Java library [JTS](https://github.com/locationtech/jts). It is being developed by [Luc Girardin](mailto:luc.girardin@macrofocus.com) at [Macrofocus Gmbh](https://www.macrofocus.com/).
+KTS is a port of the [JTS Topology Suite](https://github.com/locationtech/jts) to Kotlin Multiplatform. It provides
+planar geometry following the Simple Features model of the Open Geospatial Consortium:
 
-## Building
+- spatial predicates (intersects, contains, touches, relate, ...);
+- overlay (union, intersection, difference), buffers and simplification;
+- triangulation, spatial indexes, linear referencing and polygonal coverages;
+- WKT and WKB.
 
-### JVM
+It covers JTS 1.20.0 and runs on these targets:
 
-` ./gradlew :kts-core:jvmJar`
+| Platform                       | Kotlin target                   | Published                   |
+|--------------------------------|---------------------------------|-----------------------------|
+| JVM (Java 17 and later)        | `jvm`                           | yes                         |
+| JavaScript (browser, Node.js)  | `js`                            | yes                         |
+| WebAssembly (browser, Node.js) | `wasmJs`                        | yes                         |
+| macOS (Apple silicon)          | `macosArm64`                    | yes                         |
+| Linux                          | `linuxX64`, `linuxArm64`        | yes                         |
+| Windows                        | `mingwX64`                      | yes                         |
+| iOS and iPadOS                 | `iosArm64`, `iosSimulatorArm64` | from source                 |
+| Android                        | `jvm` (`androidTarget` from source) | through the JVM artifact |
 
--> `kts-core/build/libs/kts-core-jvm.jar`
+KTS is developed by [Macrofocus GmbH](https://www.macrofocus.com/). It is not a project of the Eclipse Foundation or of
+LocationTech, and JTS is a trademark of the Eclipse Foundation.
 
-### JavaScript
+## How KTS differs from JTS
 
-` ./gradlew :kts-core:jsBrowserProductionLibraryDistribution`
+- **The same algorithms on every Kotlin target.** One common Kotlin code base gives the same geometry on the JVM, in
+  the browser and in native executables. It replaces a JVM-only library, or several ports (JTS, JSTS, GEOS) that
+  differ from one another.
+- **The API of JTS, in its own package.** KTS keeps the subpackages, class names and method signatures of JTS:
+  `org.locationtech.jts.geom.Geometry` becomes `org.macrofocus.kts.geom.Geometry`. JTS's documentation, JavaDoc and
+  Stack Overflow answers apply to KTS.
+- **Binary compatibility with jts-core on the JVM, checked by the build.** A library compiled against JTS, such as
+  GeoTools or the geo module of Kotlin DataFrame, runs on KTS without being recompiled once `kts-remap` has moved its
+  bytecode to KTS's packages. On every build, `:kts-core:jtsCompat` runs JTS's own test suites against KTS and
+  compares the two APIs (see [Compatibility with JTS](#compatibility-with-jts)).
+- **Kotlin extensions** (`kts-kotlin`): a DSL to build geometries, operators, faster structures (a packed Hilbert
+  R-tree, point and region locators), concurrent bulk operations with coroutines, geography on the sphere, GeoJSON,
+  drawing to any path API, and `kotlinx.serialization` serializers.
 
--> `kts-core/build/dist/js/productionLibrary`
+## Installation
 
-### WebAssembly
+KTS is published in the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`. It is not yet on
+Maven Central.
 
-` ./gradlew :kts-core:wasmJsBrowserProductionLibraryDistribution`
+| Artifact                           | Contents                                              |
+|------------------------------------|-------------------------------------------------------|
+| `org.macrofocus:kts-core`          | The port of `jts-core`                                |
+| `org.macrofocus:kts-kotlin`        | The Kotlin extensions                                 |
+| `org.macrofocus:kts-remap`         | The bytecode remapper (library and `-cli` jar)        |
+| plugin `org.macrofocus.kts-remap`  | The Gradle plugin that runs the remapper              |
 
--> `kts-core/build/dist/wasmJs/productionLibrary`
+### Gradle, Kotlin Multiplatform
 
-### Native
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://maven.macrofocus.com/releases")
+}
 
-` ./gradlew :kts-core:assemble`
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.macrofocus:kts-core:0.30.0")
+            implementation("org.macrofocus:kts-kotlin:0.30.0") // optional: the Kotlin extensions
+        }
+    }
+}
+```
 
--> `kts-core/build/bin/`
+Gradle selects each target's variant from the module metadata (`kts-core-jvm`, `kts-core-js`, `kts-core-wasm-js`,
+`kts-core-macosarm64`, and so on). In a JVM-only Gradle build, depend on `org.macrofocus:kts-core:0.30.0` the same way.
 
-## Testing
+### Maven
 
-### JVM
+Maven does not read Gradle module metadata, so depend on the JVM artifact directly:
 
-Note: will also run all the Java tests located in `kts-core/src/jvmTest/java/org/macrofocus/kts`.
+```xml
+<repositories>
+  <repository>
+    <id>macrofocus</id>
+    <url>https://maven.macrofocus.com/releases</url>
+  </repository>
+</repositories>
 
-` ./gradlew :kts-core:jvmTest`
+<dependency>
+  <groupId>org.macrofocus</groupId>
+  <artifactId>kts-core-jvm</artifactId>
+  <version>0.30.0</version>
+</dependency>
+```
 
-### Compatibility with JTS (JVM)
+## Quick start
 
-KTS declares its classes in `org.macrofocus.kts`, with the subpackages, class names and signatures of JTS
-(`org.locationtech.jts.geom.Geometry` is `org.macrofocus.kts.geom.Geometry`). `jtsCompat` runs JTS's own tests, as
-JTS publishes them, unchanged:
+```kotlin
+import org.macrofocus.kts.io.WKTReader
 
-- the unit tests (`org.locationtech.jts:jts-core:1.20.0:tests`, Maven Central);
-- the XML conformance suite, every file, with JTS's test runner (from the sources of the 1.20.0 tag, checked against
-  their SHA-256).
+val reader = WKTReader()
+val a = reader.read("POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))")
+val b = reader.read("POLYGON ((5 5, 15 5, 15 15, 5 15, 5 5))")
 
-Each suite runs once as compiled against jts-core, and once remapped to KTS by `kts-remap` against kts-core. The task
-also compares the API of jts-core with KTS's (classes, members, supertypes, finality, serialized forms). It fails if a
-test fails only with KTS, or on an API difference, unless `kts-core/jtsCompat-known.txt` lists it with the reason.
+a.intersects(b)            // true
+a.intersection(b).area     // 25.0
+a.union(b).buffer(1.0)     // a polygon around both squares
+a.distance(b)              // 0.0
+```
 
-` ./gradlew :kts-core:jtsCompat`
+The [developer guide](kts-samples/src/docs/asciidoc/KTS%20Developer%20Guide.adoc) has the same examples in Java,
+Scala, Groovy, Clojure and Python, along with chapters on geometry, operations, each platform and the Kotlin
+extensions.
 
-### Libraries compiled against JTS (kts-remap)
+## Replacing JTS
 
-A library compiled against JTS (GeoTools, Kotlin DataFrame's `dataframe-geo`, ...) runs on KTS once its bytecode is
-moved from `org.locationtech.jts` to `org.macrofocus.kts`. `kts-remap` does it:
+Your own code only changes its imports, from `org.locationtech.jts` to `org.macrofocus.kts`. Libraries compiled
+against JTS need their bytecode moved too. `kts-remap` handles them in one of two ways.
 
-- in a Gradle build, with the plugin `org.macrofocus.kts-remap`, an artifact transform that rewrites the jars that name
-  JTS when they are resolved:
+**In a Gradle build**, use the plugin `org.macrofocus.kts-remap`. It is an artifact transform that rewrites the jars
+that name JTS as Gradle resolves them:
 
-  ```kotlin
-  plugins { id("org.macrofocus.kts-remap") version "0.30.0" }
-  ktsRemap {
-      remapJvmClasspaths()                               // the compile and runtime classpaths of the JVM
-      substituteJts("org.macrofocus:kts-core-jvm:0.30.0") // jts-core and jts-io-common resolve to KTS
-  }
-  ```
+```kotlin
+plugins { id("org.macrofocus.kts-remap") version "0.30.0" }
+ktsRemap {
+    remapJvmClasspaths()                                // the compile and runtime classpaths of the JVM
+    substituteJts("org.macrofocus:kts-core-jvm:0.30.0") // jts-core and jts-io-common resolve to KTS
+}
+```
 
-  `checkNoJts` (part of `check`) then fails if a runtime classpath still holds or names JTS. Android variants are left
-  alone. Code that names JTS on purpose, in strings (the class names of serialized data, say), marks its class with an
-  annotation named `KeepJtsNames`, of its own and in any package: the transform keeps its strings and `checkNoJts`
-  accepts them;
-- on a jar: `java -jar kts-remap-0.30.0-cli.jar library.jar library-kts.jar` (`--reverse` moves KTS back to JTS).
+`checkNoJts` (part of `check`) then fails if a runtime classpath still holds or names JTS, for example a library that
+bundles its own copy. Android variants are left alone.
 
-`kts-remap` is a separate build (`kts-remap/`), in Java with ASM as its only dependency.
+Some code names JTS on purpose in strings, for instance the class names of serialized data. Mark such a class with an
+annotation named `KeepJtsNames`, declared by you in any package. The transform then keeps its strings, and
+`checkNoJts` accepts them.
 
-### Dependencies
+**On a single jar**, run the command line:
 
-KTS depends on nothing from Macrofocus but itself: `checkStandalone` (part of `check`) fails otherwise.
+```shell
+java -jar kts-remap-0.30.0-cli.jar library.jar library-kts.jar   # --reverse moves KTS back to JTS
+```
 
-### JavaScript
+`kts-remap` rewrites class names, descriptors, signatures, annotations, module descriptors, string constants, the
+SMAP and the Kotlin metadata. It also maps `com.vividsolutions.jts` (JTS 1.15 and earlier). It is written in Java,
+with ASM as its only dependency.
 
-` ./gradlew :kts-core:jsTest`
+## Compatibility with JTS
 
-### WebAssembly
+`./gradlew :kts-core:jtsCompat` runs JTS's own tests, as JTS publishes them and without changes:
 
-` ./gradlew :kts-core:wasmJsNodeTest`
+- the unit tests (`org.locationtech.jts:jts-core:1.20.0:tests`, from Maven Central): 2,201 tests;
+- the XML conformance suite, all of its files, with JTS's test runner (from the sources of the 1.20.0 tag, checked
+  against their SHA-256): 10,297 tests.
 
-### Native
+Each suite runs twice: once compiled against jts-core, and once remapped by `kts-remap` and run against kts-core.
+The task also compares the API of jts-core with that of KTS as the JVM links it: classes, members, supertypes,
+finality and serialized forms. It fails on any test that fails only with KTS, and on any API difference, unless
+[`kts-core/jtsCompat-known.txt`](kts-core/jtsCompat-known.txt) lists it with a reason.
 
-` ./gradlew :kts-core:nativeTest`
+With 0.30.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,083; all
+of the difference is listed as known. These are the known differences:
+
+- **Final classes and methods** (579). They are final in KTS, as is Kotlin's default, but open in JTS, so a subclass
+  compiled against JTS fails to link.
+- **Less visible members** (86). JTS's protected fields are Kotlin properties in KTS, `AbstractSTRtree.root` for
+  example.
+- **Classes and members not ported yet**: the GML 2 reader, `LocationIndexedLine`, `util.PriorityQueue`, the AWT
+  classes (`ShapeWriter`), `GeometryExtracter` and a few others.
+- **Other differences**: `Cloneable` is missing on the geometries. The Java serialized forms of `Envelope`,
+  `GeometryFactory`, `PrecisionModel`, `Point`, `LineString` and the packed coordinate sequences differ from JTS's, so
+  exchange geometries with JTS as WKB or WKT.
 
 ## Kotlin extensions (kts-kotlin)
 
-`kts-kotlin` adds Kotlin-specific API on top of `kts-core` (package `org.macrofocus.kts`), for every target of `kts-core`:
+`kts-kotlin` adds an API for Kotlin on top of `kts-core` (package `org.macrofocus.kts`), for every target of `kts-core`:
 
 ```kotlin
 val factory = geometryFactory(srid = 4326, storage = CoordinateStorage.PackedDouble)
@@ -111,58 +189,89 @@ shape.forEachXY { x, y -> /* no Coordinate allocated */ }
 val mercator = shape.transformCoordinates { y = ln(tan(PI / 4 + y * PI / 360)) * 180 / PI }
 ```
 
-For performance:
+These features are about performance:
 
 * **The DSL** packs vertices in a `DoubleArray`. With `CoordinateStorage.PackedDouble`, that array becomes the
-  coordinate sequence without allocating a `Coordinate` per vertex: about 2x faster than `createLineString(Array<Coordinate>)`.
-* **`PackedRTree`** is a static Hilbert-packed R-tree (after Flatbush). On 1,000,000 boxes it builds 3x faster than
+  coordinate sequence, without a `Coordinate` per vertex. This is about 2x faster than
+  `createLineString(Array<Coordinate>)`.
+* **`PackedRTree`** is a static Hilbert-packed R-tree, after Flatbush. On 1,000,000 boxes it builds 3x faster than
   `HPRtree` and 15x faster than `STRtree`. Its queries take about as long as `HPRtree`'s and are 3x faster than
-  `STRtree`'s. It also has an inline, list-free `query` and k-nearest `neighbors`.
-* **`PointLocator`** finds which side of a polygon a point is on with packed segments in horizontal bands, allocating nothing per point. It is 8-9x faster than
-  `IndexedPointInAreaLocator` and 10x faster than `PreparedGeometry.contains(Point)`, with the same robust
-  orientation, so the results are identical.
+  `STRtree`'s. It also offers an inline `query` that builds no list, and k-nearest `neighbors`.
+* **`PointLocator`** tells which side of a polygon a point is on. It keeps the segments packed in horizontal bands and
+  allocates nothing per point. It is 8-9x faster than `IndexedPointInAreaLocator` and 10x faster than
+  `PreparedGeometry.contains(Point)`. It uses the same robust orientation, so the results are identical.
 
-Also, with coroutine and `Flow` variants of the bulk operations (on `Dispatchers.Default` by default; times on a
-20-core Mac):
+The following features also have coroutine and `Flow` variants of their bulk operations, which run on
+`Dispatchers.Default` by default. Times were measured on a 20-core Mac.
 
-* **`RegionLocator<T>`** finds the region under a point for hit testing on a map. It combines a `PackedRTree`, a
-  `PointLocator` per polygon and a tolerance for lines and points. When several regions match, it returns the first in
-  the order given. For 1,000,000 points among 2,500 polygons it takes 487 ms, against 925 ms for STRtree plus
-  `PreparedGeometry`. `locateAll(xs, ys)` runs concurrently and takes 38 ms. `Flow.locateIn(locator)` pairs a stream of
-  points with their regions.
+* **`RegionLocator<T>`** finds the region under a point, for hit testing on a map. It combines a `PackedRTree`, a
+  `PointLocator` per polygon and a tolerance for lines and points. When several regions match, it returns the first
+  in the order given.
+  - 1,000,000 points among 2,500 polygons take 487 ms, against 925 ms for `STRtree` plus `PreparedGeometry`.
+  - `locateAll(xs, ys)` runs concurrently and takes 38 ms.
+  - `Flow.locateIn(locator)` pairs a stream of points with their regions.
 * **`emitPath(sink, transform, tolerance, clip)`** sends geometries to any `PathSink`, such as a Compose or Skia path,
-  straight from the coordinate sequences. It skips vertices closer than the tolerance on screen, holes smaller than it,
-  and parts outside the clip. A `PackedPath` records the result for cheap replay, and `toPackedPaths` records many
+  straight from the coordinate sequences. It skips vertices closer than the tolerance on screen, holes smaller than
+  it, and parts outside the clip. A `PackedPath` records the result for cheap replay, and `toPackedPaths` records many
   concurrently.
-* **Geography** in degrees: `haversineDistance`, `geodesicLength`/`geodesicArea`, `WebMercator` (a `ViewTransform`
-  composable with `then`), `geoEnvelopeAround(lon, lat, meters)`, `splitAtAntimeridian()` and `bufferMeters()`.
-* **`GeoJson`** reads and writes GeoJSON straight into packed arrays: 4.2 MB in 29 ms, faster than kotlinx's
-  `parseToJsonElement` (55 ms), which builds no geometry. `features()` reads a collection lazily as a `Sequence`, and
+* **Geography in degrees**: `haversineDistance`, `geodesicLength` and `geodesicArea`, `WebMercator` (a `ViewTransform`
+  that composes with `then`), `geoEnvelopeAround(lon, lat, meters)`, `splitAtAntimeridian()` and `bufferMeters()`.
+* **`GeoJson`** reads and writes GeoJSON straight into packed arrays. It reads 4.2 MB in 29 ms, against 55 ms for
+  kotlinx's `parseToJsonElement`, which builds no geometry. `features()` reads a collection lazily as a `Sequence`, and
   `featureFlow()` parses it off the collecting thread.
-* **`spatialJoin(left, right, predicate)`** prepares the right side once and tests the converse predicate. 200,000
-  points against 2,500 polygons take 264 ms, and 43 ms with `spatialJoinConcurrently`. `spatialJoinFlow` emits pairs
-  as each chunk finishes, and `PackedRTree.join` pairs two trees.
-* **`unionAllConcurrently()`** groups geometries along the Hilbert curve before unioning them: 2,500 polygons take
+* **`spatialJoin(left, right, predicate)`** prepares the right side once and tests the converse predicate.
+  - 200,000 points against 2,500 polygons take 264 ms, or 43 ms with `spatialJoinConcurrently`.
+  - `spatialJoinFlow` emits pairs as each chunk finishes.
+  - `PackedRTree.join` pairs two trees.
+* **`unionAllConcurrently()`** groups geometries along the Hilbert curve before unioning them. 2,500 polygons take
   173 ms, against 756 ms for `unionAll()`.
-* **Also:** `userData<T>()`, `labelPoint()` (the pole of inaccessibility), `equalsNormalized`/`shapeDistance` for
-  tests, and kotlinx.serialization serializers (`GeometryGeoJsonSerializer`, which writes a GeoJSON object in JSON,
-  `GeometryWktSerializer` and `EnvelopeSerializer`).
+* **Also:**
+  - `userData<T>()`;
+  - `labelPoint()`, the pole of inaccessibility;
+  - `equalsNormalized` and `shapeDistance`, for tests;
+  - kotlinx.serialization serializers: `GeometryGeoJsonSerializer` (a GeoJSON object in JSON),
+    `GeometryWktSerializer` and `EnvelopeSerializer`.
 
-Benchmarks: ` ./gradlew :kts-kotlin:jvmTest -Pkts.benchmark=true --tests '*Benchmark*'`
+To run the benchmarks: `./gradlew :kts-kotlin:jvmTest -Pkts.benchmark=true --tests '*Benchmark*'`
 
-## Publishing
+## Building and testing
 
-` ./gradlew publishToMavenLocal`
+```shell
+git clone https://github.com/macrofocus/kts.git
+cd kts
+./gradlew publishToMavenLocal           # ~/.m2/repository/org/macrofocus/kts-core/
+./gradlew :kts-core:jvmTest             # KTS's tests and the Java tests of JTS, on the JVM
+./gradlew :kts-core:jtsCompat           # JTS's own tests and API, against kts-core
+./gradlew :kts-core:jsTest              # JavaScript
+./gradlew :kts-core:wasmJsNodeTest      # WebAssembly
+./gradlew :kts-core:nativeTest          # native, on this machine
+```
 
--> `~/.m2/org/macrofocus/kts/kts-core/`
+`-PktsTargetiOS=true` adds the iOS targets, and `-PktsTargetAndroid=true` adds an Android target. `kts-remap` is a
+separate build (`kts-remap/`), included by this one.
 
-## License
+To build only the library distributions:
 
-KTS is open source software.  It is dual-licensed under:
+| Target      | Command                                                     | Output                                     |
+|-------------|-------------------------------------------------------------|--------------------------------------------|
+| JVM         | `./gradlew :kts-core:jvmJar`                                | `kts-core/build/libs/kts-core-jvm.jar`     |
+| JavaScript  | `./gradlew :kts-core:jsBrowserProductionLibraryDistribution`     | `kts-core/build/dist/js/productionLibrary`     |
+| WebAssembly | `./gradlew :kts-core:wasmJsBrowserProductionLibraryDistribution` | `kts-core/build/dist/wasmJs/productionLibrary` |
+| Native      | `./gradlew :kts-core:assemble`                              | `kts-core/build/bin/`                      |
 
-* [Eclipse Public License 2.0](https://www.eclipse.org/legal/epl-v20.html)
-* [Eclipse Distribution License 1.0](http://www.eclipse.org/org/documents/edl-v10.php) (a BSD Style License)
+KTS depends on nothing from Macrofocus except itself. `checkStandalone`, part of `check`, fails otherwise.
 
-## Caveats
+## Releases
 
-* At present the port is incomplete.
+See [RELEASE_NOTES.md](RELEASE_NOTES.md). Version 0.30.0 moves KTS out of the packages of JTS, which breaks existing
+users; the notes explain how to migrate.
+
+## Licence
+
+KTS is open source and, like JTS, dual-licensed under:
+
+* the [Eclipse Public License 2.0](https://www.eclipse.org/legal/epl-v20.html) ([LICENSE_EPLv2.txt](LICENSE_EPLv2.txt));
+* the [Eclipse Distribution License 1.0](https://www.eclipse.org/org/documents/edl-v10.php), a BSD-style licence
+  ([LICENSE_EDLv1.txt](LICENSE_EDLv1.txt)).
+
+KTS is a derivative work of JTS. The copyright of the original JTS code remains with its authors.
