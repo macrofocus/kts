@@ -23,7 +23,7 @@ plugins {
 }
 
 group = "org.macrofocus"
-version = "0.30.0"
+version = "0.31.0"
 description = "Rewrites bytecode compiled against JTS (org.locationtech.jts) so that it runs on KTS (org.macrofocus.kts)"
 
 repositories {
