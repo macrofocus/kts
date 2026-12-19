@@ -37,6 +37,14 @@ java {
 }
 
 kotlin {
+    // The public API in api/ (the JVM's and the klibs' of every target), checked by the check task: a change to it shows
+    // in the dump, which ./gradlew updateKotlinAbi updates (with the iOS targets, on by default in kts) (README.md, "Building and testing")
+    // Only with the iOS targets, which the dumps list: the Macrofocus superproject, which builds this module without them
+    // unless asked, does not check it
+    if (ktsTargetiOS) {
+        @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+        abiValidation()
+    }
     // Built with the JDK Gradle runs on, as the rest of the Macrofocus build, against the API of Java 17: in later JDKs
     // java.util.EnumSet is sealed, which the actual typealias of the abstract expect class EnumSet cannot be
     jvm() {

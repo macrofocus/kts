@@ -43,8 +43,8 @@ It is not a project of the Eclipse Foundation or of LocationTech, and JTS is a t
 
 ## Installation
 
-KTS is published in the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`. It is not yet on
-Maven Central.
+KTS is on Maven Central from version 0.31.0, group `org.macrofocus`: no repository to add. Versions 0.30.0 and
+earlier are only in the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`.
 
 | Artifact                           | Contents                                              |
 |------------------------------------|-------------------------------------------------------|
@@ -58,38 +58,30 @@ Maven Central.
 ```kotlin
 repositories {
     mavenCentral()
-    maven("https://maven.macrofocus.com/releases")
 }
 
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("org.macrofocus:kts-core:0.30.0")
-            implementation("org.macrofocus:kts-kotlin:0.30.0") // optional: the Kotlin extensions
+            implementation("org.macrofocus:kts-core:0.31.0")
+            implementation("org.macrofocus:kts-kotlin:0.31.0") // optional: the Kotlin extensions
         }
     }
 }
 ```
 
 Gradle selects each target's variant from the module metadata (`kts-core-jvm`, `kts-core-js`, `kts-core-wasm-js`,
-`kts-core-macosarm64`, and so on). In a JVM-only Gradle build, depend on `org.macrofocus:kts-core:0.30.0` the same way.
+`kts-core-macosarm64`, and so on). In a JVM-only Gradle build, depend on `org.macrofocus:kts-core:0.31.0` the same way.
 
 ### Maven
 
 Maven does not read Gradle module metadata, so depend on the JVM artifact directly:
 
 ```xml
-<repositories>
-  <repository>
-    <id>macrofocus</id>
-    <url>https://maven.macrofocus.com/releases</url>
-  </repository>
-</repositories>
-
 <dependency>
   <groupId>org.macrofocus</groupId>
   <artifactId>kts-core-jvm</artifactId>
-  <version>0.30.0</version>
+  <version>0.31.0</version>
 </dependency>
 ```
 
@@ -120,11 +112,25 @@ against JTS need their bytecode moved too. `kts-remap` handles them in one of tw
 **In a Gradle build**, use the plugin `org.macrofocus.kts-remap`. It is an artifact transform that rewrites the jars
 that name JTS as Gradle resolves them:
 
+The plugin is on Maven Central, not on the Gradle Plugin Portal, so `settings.gradle.kts` lists Maven Central among the
+repositories of the plugins:
+
 ```kotlin
-plugins { id("org.macrofocus.kts-remap") version "0.30.0" }
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+```
+
+```kotlin
+// build.gradle.kts
+plugins { id("org.macrofocus.kts-remap") version "0.31.0" }
 ktsRemap {
     remapJvmClasspaths()                                // the compile and runtime classpaths of the JVM
-    substituteJts("org.macrofocus:kts-core-jvm:0.30.0") // jts-core and jts-io-common resolve to KTS
+    substituteJts("org.macrofocus:kts-core-jvm:0.31.0") // jts-core and jts-io-common resolve to KTS
 }
 ```
 
@@ -138,7 +144,7 @@ annotation named `KeepJtsNames`, declared by you in any package. The transform t
 **On a single jar**, run the command line:
 
 ```shell
-java -jar kts-remap-0.30.0-cli.jar library.jar library-kts.jar   # --reverse moves KTS back to JTS
+java -jar kts-remap-0.31.0-cli.jar library.jar library-kts.jar   # --reverse moves KTS back to JTS
 ```
 
 `kts-remap` rewrites class names, descriptors, signatures, annotations, module descriptors, string constants, the
@@ -251,9 +257,15 @@ cd kts
 ./gradlew :kts-core:jsTest              # JavaScript
 ./gradlew :kts-core:wasmJsNodeTest      # WebAssembly
 ./gradlew :kts-core:nativeTest          # native, on this machine
+./gradlew checkKotlinAbi                # the public API against the dumps in kts-core/api and kts-kotlin/api
 ```
 
-`-PktsTargetiOS=true` adds the iOS targets, and `-PktsTargetAndroid=true` adds an Android target. `kts-remap` is a
+The public API of kts-core and kts-kotlin is recorded in their `api/` folders: the JVM's in `<module>.api`, every
+target's klib in `<module>.klib.api`. `check` fails when the API differs from them. A deliberate change is recorded
+with `./gradlew updateKotlinAbi`, and the changed dumps are committed with it, which shows every change of the API in review.
+
+The iOS targets are built by default (`ktsTargetiOS=true` in `gradle.properties`; `-PktsTargetiOS=false` leaves them
+out, but the API check then fails, as the dumps list them), and `-PktsTargetAndroid=true` adds an Android target. `kts-remap` is a
 separate build (`kts-remap/`), included by this one.
 
 To build only the library distributions:
@@ -270,7 +282,7 @@ KTS depends on nothing from Macrofocus except itself. `checkStandalone`, part of
 ## Publishing
 
 For the maintainers. `./publish.sh macrofocus|central|all` publishes kts-core, kts-kotlin and kts-remap (with the
-marker of its Gradle plugin) in the version of `build.gradle.kts`, every target included (`-PktsTargetiOS=true`), from
+marker of its Gradle plugin) in the version of `build.gradle.kts`, every target included (iOS too), from
 a Mac with Apple silicon, the one host where Kotlin/Native builds them all. Maven Central never takes a version twice, so
 a release there is complete or not made.
 
