@@ -22,8 +22,8 @@ import kotlin.jvm.JvmStatic
 /**
  * @version 1.7
  */
-class Edge @JvmOverloads constructor(var pts: Array<Coordinate>, override var label: Label? = null) :
-    GraphComponent() {
+class Edge @JvmOverloads constructor(var pts: Array<Coordinate>, label: Label? = null) :
+    GraphComponent(label) {
     private var env: Envelope? = null
     var eiList: EdgeIntersectionList =
         EdgeIntersectionList(this)
@@ -174,7 +174,7 @@ class Edge @JvmOverloads constructor(var pts: Array<Coordinate>, override var la
      * Update the IM with the contribution for this component.
      * A component only contributes if it has a labelling for both parent geometries
      */
-    override fun computeIM(im: IntersectionMatrix) {
+    public override fun computeIM(im: IntersectionMatrix) {
         updateIM(label!!, im)
     }
 

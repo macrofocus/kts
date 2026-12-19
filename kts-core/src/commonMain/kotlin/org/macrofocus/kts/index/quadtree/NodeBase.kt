@@ -22,7 +22,10 @@ import kotlin.jvm.JvmField
  * @version 1.7
  */
 abstract class NodeBase : Serializable {
+    @JvmField
     var items: MutableList<Any> = ArrayList()
+
+    open fun getItems(): MutableList<Any> = items
 
     /**
      * subquads are numbered as follows:

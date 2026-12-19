@@ -28,7 +28,10 @@ class EdgeIntersection(coord: Coordinate?, segmentIndex: Int, dist: Double) : Co
     @JvmField var coord: Coordinate
 
     /** Index of the containing line segment in the parent edge  */
+    @JvmField
     var segmentIndex: Int
+
+    fun getSegmentIndex(): Int = segmentIndex
 
     /** Edge distance of this point along the containing line segment  */
     @JvmField var dist: Double

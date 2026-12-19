@@ -13,6 +13,7 @@ package org.macrofocus.kts.geomgraph
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.IntersectionMatrix
 import org.macrofocus.kts.util.Assert
+import kotlin.jvm.JvmField
 
 /**
  * A GraphComponent is the parent class for the objects'
@@ -21,7 +22,14 @@ import org.macrofocus.kts.util.Assert
  * @version 1.7
  */
 abstract class GraphComponent {
-    open var label: Label? = null
+    @JvmField
+    var label: Label? = null
+
+    open fun getLabel(): Label? = label
+
+    open fun setLabel(label: Label?) {
+        this.label = label
+    }
 
     /**
      * isInResult indicates if this component has already been included in the result

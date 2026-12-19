@@ -10,6 +10,8 @@
  */
 package org.macrofocus.kts.planargraph
 
+import kotlin.jvm.JvmField
+
 /**
  * Represents an undirected edge of a [PlanarGraph]. An undirected edge
  * in fact simply acts as a central point of reference for two opposite
@@ -25,6 +27,7 @@ open class Edge : GraphComponent {
      * The two DirectedEdges associated with this Edge.
      * Index 0 is forward, 1 is reverse.
      */
+    @JvmField
     protected var dirEdge: Array<DirectedEdge>? = null
 
     /**

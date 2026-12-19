@@ -58,11 +58,9 @@ class Polygonizer
     protected @JvmField var graph: PolygonizeGraph? = null
 
     // initialize with empty collections, in case nothing is computed
+    @JvmField
     protected var dangles: Collection<LineString> = ArrayList()
-        get() {
-            polygonize()
-            return field
-        }
+    @JvmField
     protected var cutEdges: MutableList<LineString> = ArrayList()
     @JvmField
     protected var invalidRingLines: MutableList<LineString> = ArrayList()
@@ -157,6 +155,15 @@ class Polygonizer
             } else geomFactory!!.createGeometryCollection(GeometryFactory.toGeometryArray(polyList))
             // result may not be valid Polygonal, so return as a GeometryCollection
         }
+
+    /**
+     * Gets the list of cut edges found during polygonization.
+     * @return a collection of the input [LineString]s which are cut edges
+     */
+    fun getDangles(): Collection<LineString> {
+        polygonize()
+        return dangles
+    }
 
     /**
      * Gets the list of cut edges found during polygonization.

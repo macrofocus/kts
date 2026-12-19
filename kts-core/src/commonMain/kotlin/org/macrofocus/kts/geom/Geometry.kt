@@ -23,6 +23,7 @@ import org.macrofocus.kts.operation.predicate.RectangleIntersects
 import org.macrofocus.kts.operation.valid.IsSimpleOp
 import org.macrofocus.kts.operation.valid.IsValidOp
 import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmField
 
 /**
  * A representation of a planar, linear vector geometry.
@@ -143,12 +144,13 @@ abstract class Geometry(
     /**
      * The [GeometryFactory] used to create this Geometry
      */
-    open val factory: GeometryFactory
+    @JvmField val factory: GeometryFactory
 ) : Cloneable, Comparable<Any?>, Serializable {
     /**
      * The bounding box of this `Geometry`.
      */
-    private var envelope: Envelope? = null
+    @JvmField
+    protected var envelope: Envelope? = null
     /**
      * Gets the factory which contains the context in which this geometry was created.
      *
@@ -158,7 +160,29 @@ abstract class Geometry(
     /**
      * The ID of the Spatial Reference System used by this `Geometry`
      */
-    open var SRID: Int = factory.sRID
+    @JvmField
+    var SRID: Int = factory.sRID
+
+    /**
+     * Gets the factory which contains the context in which this geometry was created.
+     *
+     * @return the factory for this geometry
+     */
+    open fun getFactory(): GeometryFactory = factory
+
+    /**
+     * Returns the ID of the Spatial Reference System used by the `Geometry`.
+     *
+     * @return the ID of the coordinate space in which the `Geometry` is defined.
+     */
+    open fun getSRID(): Int = SRID
+
+    /**
+     * Sets the ID of the Spatial Reference System used by the `Geometry`.
+     */
+    open fun setSRID(SRID: Int) {
+        this.SRID = SRID
+    }
 
     /**
      * An object reference which can be used to carry ancillary data defined

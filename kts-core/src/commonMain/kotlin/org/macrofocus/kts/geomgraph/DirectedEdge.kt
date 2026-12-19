@@ -15,12 +15,15 @@ import org.macrofocus.kts.geom.Position
 import org.macrofocus.kts.geom.Position.opposite
 import org.macrofocus.kts.geom.TopologyException
 import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmField
 
 /**
  * @version 1.7
  */
-class DirectedEdge(override var edge: Edge, var isForward: Boolean) :
+class DirectedEdge(edge: Edge, @JvmField var isForward: Boolean) :
     EdgeEnd(edge) {
+    fun isForward(): Boolean = isForward
+
     var isInResult = false
     var isVisited = false
 

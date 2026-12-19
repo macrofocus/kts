@@ -69,7 +69,7 @@ class EdgeSegmentIntersector(private val topoComputer: TopologyComputer) : Segme
              * since due to intersection computation roundoff,
              * it is not reliable in that situation.
              */
-            if (li.isProper
+            if (li.isProper()
                 || (ssA.isContainingSegment(segIndexA, intPt)
                         && ssB.isContainingSegment(segIndexB, intPt))
             ) {

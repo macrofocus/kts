@@ -85,8 +85,15 @@ abstract class LineIntersector {
      *
      * @return true if the intersection is proper
      */
+    @JvmField
     var isProper = false
-        get() = hasIntersection() && field
+
+    /**
+     * Tests whether an intersection is proper.
+     *
+     * @return true if the intersection is proper
+     */
+    open fun isProper(): Boolean = hasIntersection() && isProper
     protected @JvmField var pa: Coordinate?
     protected @JvmField var pb: Coordinate?
 
@@ -94,16 +101,17 @@ abstract class LineIntersector {
      * If makePrecise is true, computed intersection coordinates will be made precise
      * using Coordinate#makePrecise
      */
-//    @JvmField
+    @JvmField
     var precisionModel: PrecisionModel? = null
-        /**
-         * Force computed intersection to be rounded to a given precision model.
-         * No getter is provided, because the precision model is not required to be specified.
-         * @param precisionModel
-         */
-        set(value) {
-            field = value
-        }
+
+    /**
+     * Force computed intersection to be rounded to a given precision model.
+     * No getter is provided, because the precision model is not required to be specified.
+     * @param precisionModel
+     */
+    open fun setPrecisionModel(precisionModel: PrecisionModel?) {
+        this.precisionModel = precisionModel
+    }
 
     /**
      * Force computed intersection to be rounded to a given precision model

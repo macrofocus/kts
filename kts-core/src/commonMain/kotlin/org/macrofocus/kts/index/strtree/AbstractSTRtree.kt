@@ -16,6 +16,7 @@ import org.macrofocus.kts.legacy.Synchronized
 import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmField
 
 /**
  * Base class for STRtree and SIRtree. STR-packed R-trees are described in:
@@ -52,12 +53,18 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
         fun intersects(aBounds: Any?, bBounds: Any?): Boolean
     }
 
-    open var root: AbstractNode? = null
-        get() {
-            build()
-            return field
-        }
-        protected set
+    @JvmField
+    protected var root: AbstractNode? = null
+
+    /**
+     * Gets the root node of the tree, building the tree first if needed.
+     *
+     * @return the root node
+     */
+    open fun getRoot(): AbstractNode? {
+        build()
+        return root
+    }
     private var built = false
 
     /**
@@ -187,7 +194,7 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
             return 0
         }
         build()
-        return size(root)
+        return size(getRoot())
     }
 
     protected open fun size(node: AbstractNode?): Int {
@@ -210,7 +217,7 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
             return 0
         }
         build()
-        return depth(root)
+        return depth(getRoot())
     }
 
     protected open fun depth(node: AbstractNode?): Int {
@@ -242,8 +249,8 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
             //Assert.isTrue(root.getBounds() == null);
             return matches
         }
-        if (intersectsOp.intersects(root!!.bounds, searchBounds)) {
-            queryInternal(searchBounds, root, matches)
+        if (intersectsOp.intersects(getRoot()!!.bounds, searchBounds)) {
+            queryInternal(searchBounds, getRoot(), matches)
         }
         return matches
     }
@@ -258,8 +265,8 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
             //Assert.isTrue(root.getBounds() == null);
             return
         }
-        if (intersectsOp.intersects(root!!.bounds, searchBounds)) {
-            queryInternal(searchBounds, root, visitor!!)
+        if (intersectsOp.intersects(getRoot()!!.bounds, searchBounds)) {
+            queryInternal(searchBounds, getRoot(), visitor!!)
         }
     }
 
@@ -337,7 +344,7 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
      */
     open fun itemsTree(): List<*> {
         build()
-        return itemsTree(root) ?: return ArrayList<Any?>()
+        return itemsTree(getRoot()) ?: return ArrayList<Any?>()
     }
 
     private fun itemsTree(node: AbstractNode?): List<*>? {
@@ -365,8 +372,8 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
      */
     protected open fun remove(searchBounds: Any?, item: Any): Boolean {
         build()
-        return if (intersectsOp.intersects(root!!.bounds, searchBounds)) {
-            remove(searchBounds, root, item)
+        return if (intersectsOp.intersects(getRoot()!!.bounds, searchBounds)) {
+            remove(searchBounds, getRoot(), item)
         } else false
     }
 
@@ -421,7 +428,7 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
 
     protected open fun boundablesAtLevel(level: Int): List<*> {
         val boundables: ArrayList<Any?> = ArrayList()
-        boundablesAtLevel(level, root, boundables)
+        boundablesAtLevel(level, getRoot(), boundables)
         return boundables
     }
 

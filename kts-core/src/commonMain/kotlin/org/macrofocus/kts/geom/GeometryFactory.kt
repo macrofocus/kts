@@ -48,7 +48,7 @@ open class GeometryFactory
      * @return the factory SRID value
      */
     open val sRID: Int,
-    val coordinateSequenceFactory: CoordinateSequenceFactory
+    open val coordinateSequenceFactory: CoordinateSequenceFactory
 ) : Serializable {
 
     /**
@@ -356,8 +356,15 @@ open class GeometryFactory
      * the empty geometry is to be created.
      * @throws IllegalArgumentException if the boundary ring is invalid
      */
-    @JvmOverloads
-    open fun createPolygon(shell: LinearRing? = null, holes: Array<LinearRing>? = null): Polygon {
+    open fun createPolygon(): Polygon {
+        return createPolygon(null as LinearRing?, null)
+    }
+
+    open fun createPolygon(shell: LinearRing?): Polygon {
+        return createPolygon(shell, null)
+    }
+
+    open fun createPolygon(shell: LinearRing?, holes: Array<LinearRing>?): Polygon {
         return Polygon(shell, holes, this)
     }
 

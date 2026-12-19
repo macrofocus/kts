@@ -160,12 +160,12 @@ class SegmentIntersector(
                  * is recorded as properInterior by logic below.
                  */
                 val isBoundaryPt = isBoundaryPoint(li, bdyNodes)
-                val isNotProper = !li.isProper || isBoundaryPt
+                val isNotProper = !li.isProper() || isBoundaryPt
                 if (includeProper || isNotProper) {
                     e0.addIntersections(li, segIndex0, 0)
                     e1.addIntersections(li, segIndex1, 1)
                 }
-                if (li.isProper) {
+                if (li.isProper()) {
                     properIntersectionPoint = li.getIntersection(0).copy()
                     hasProper = true
                     if (!isBoundaryPt) hasProperInterior = true

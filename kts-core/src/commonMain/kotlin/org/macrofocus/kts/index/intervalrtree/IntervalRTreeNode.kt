@@ -13,10 +13,17 @@ package org.macrofocus.kts.index.intervalrtree
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.index.ItemVisitor
 import org.macrofocus.kts.io.WKTWriter
+import kotlin.jvm.JvmField
 
 abstract class IntervalRTreeNode {
+    @JvmField
     var min = Double.POSITIVE_INFINITY
+    @JvmField
     var max = Double.NEGATIVE_INFINITY
+
+    open fun getMin(): Double = min
+
+    open fun getMax(): Double = max
     abstract fun query(queryMin: Double, queryMax: Double, visitor: ItemVisitor)
     protected fun intersects(queryMin: Double, queryMax: Double): Boolean {
         return !(min > queryMax

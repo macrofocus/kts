@@ -40,6 +40,7 @@ import kotlin.jvm.JvmField
  */
 open class PlanarGraph {
     protected @JvmField var edges: MutableList<Edge> = ArrayList()
+    @JvmField
     var nodes: NodeMap
     protected @JvmField var edgeEndList: MutableList<EdgeEnd> = ArrayList()
 

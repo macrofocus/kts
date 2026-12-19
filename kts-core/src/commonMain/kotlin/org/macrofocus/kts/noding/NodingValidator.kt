@@ -98,7 +98,7 @@ class NodingValidator(private val segStrings: Collection<*>) {
         val p11: Coordinate = e1.getCoordinate(segIndex1 + 1)
         li.computeIntersection(p00, p01, p10, p11)
         if (li.hasIntersection()) {
-            if (li.isProper
+            if (li.isProper()
                 || hasInteriorIntersection(li, p00, p01)
                 || hasInteriorIntersection(li, p10, p11)
             ) {

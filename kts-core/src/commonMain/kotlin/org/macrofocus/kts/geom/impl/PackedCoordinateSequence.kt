@@ -11,7 +11,7 @@
 package org.macrofocus.kts.geom.impl
 
 import org.macrofocus.kts.geom.*
-import org.macrofocus.kts.geom.CoordinateSequences.toString
+import org.macrofocus.kts.geom.CoordinateSequences.Companion.toString
 import org.macrofocus.kts.legacy.Math.max
 import org.macrofocus.kts.legacy.Serializable
 import org.macrofocus.kts.legacy.SoftReference

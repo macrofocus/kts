@@ -51,28 +51,41 @@ open class DirectedEdge(
      * Sets this DirectedEdge's symmetric DirectedEdge, which runs in the opposite
      * direction.
      */
+    @JvmField
     var sym: DirectedEdge? = null // optional
+
+    open fun getSym(): DirectedEdge? = sym
+
+    open fun setSym(sym: DirectedEdge?) {
+        this.sym = sym
+    }
 
     /**
      * Returns whether the direction of the parent Edge (if any) is the same as that
      * of this Directed Edge.
      */
+    @JvmField
     var edgeDirection: Boolean
-        protected set
+
+    open fun getEdgeDirection(): Boolean = edgeDirection
 
     /**
      * Returns 0, 1, 2, or 3, indicating the quadrant in which this DirectedEdge's
      * orientation lies.
      */
+    @JvmField
     var quadrant: Int
-        protected set
+
+    open fun getQuadrant(): Int = quadrant
 
     /**
      * Returns the angle that the start of this DirectedEdge makes with the
      * positive x-axis, in radians.
      */
+    @JvmField
     var angle: Double
-        protected set
+
+    open fun getAngle(): Double = angle
 
     /**
      * Constructs a DirectedEdge connecting the `from` node to the

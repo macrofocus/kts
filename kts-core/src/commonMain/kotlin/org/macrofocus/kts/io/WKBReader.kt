@@ -11,9 +11,9 @@
 package org.macrofocus.kts.io
 
 import org.macrofocus.kts.geom.*
-import org.macrofocus.kts.geom.CoordinateSequences.ensureValidRing
-import org.macrofocus.kts.geom.CoordinateSequences.extend
-import org.macrofocus.kts.geom.CoordinateSequences.isRing
+import org.macrofocus.kts.geom.CoordinateSequences.Companion.ensureValidRing
+import org.macrofocus.kts.geom.CoordinateSequences.Companion.extend
+import org.macrofocus.kts.geom.CoordinateSequences.Companion.isRing
 import org.macrofocus.kts.legacy.EnumSet
 import org.macrofocus.kts.legacy.Math.isNaN
 import org.macrofocus.kts.legacy.add
