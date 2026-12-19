@@ -10,14 +10,22 @@
  */
 package org.macrofocus.kts.index.bintree
 
+import kotlin.jvm.JvmField
+
 /**
  * Represents an (1-dimensional) closed interval on the Real number line.
  *
  * @version 1.7
  */
 class Interval {
+    @JvmField
     var min = 0.0
+    @JvmField
     var max = 0.0
+
+    fun getMin(): Double = min
+
+    fun getMax(): Double = max
 
     constructor() {
         min = 0.0

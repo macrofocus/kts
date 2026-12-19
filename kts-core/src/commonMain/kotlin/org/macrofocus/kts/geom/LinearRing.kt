@@ -10,7 +10,7 @@
  */
 package org.macrofocus.kts.geom
 
-import org.macrofocus.kts.geom.CoordinateSequences.reverse
+import org.macrofocus.kts.geom.CoordinateSequences.Companion.reverse
 
 /**
  * Models an OGC SFS `LinearRing`.
@@ -113,7 +113,7 @@ open class LinearRing(points: CoordinateSequence?, factory: GeometryFactory) :
         return super.reverse() as LinearRing
     }
 
-    override fun reverseInternal(): LinearRing {
+    public override fun reverseInternal(): LinearRing {
         val seq: CoordinateSequence = coordinateSequence!!.copy()
         reverse(seq)
         return factory.createLinearRing(seq)

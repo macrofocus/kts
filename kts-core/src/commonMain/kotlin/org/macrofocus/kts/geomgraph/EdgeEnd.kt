@@ -17,6 +17,7 @@ import org.macrofocus.kts.geom.Quadrant
 import org.macrofocus.kts.legacy.Math.atan2
 import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmField
 
 /**
  * Models the end of an edge incident on a node.
@@ -28,8 +29,13 @@ import kotlin.jvm.JvmOverloads
  * This ordering is used to sort EdgeEnds around a node.
  * @version 1.7
  */
-open class EdgeEnd protected constructor(open var edge: Edge) : Comparable<Any?> {
+open class EdgeEnd protected constructor(@JvmField var edge: Edge) : Comparable<Any?> {
+    @JvmField
     var label: Label? = null
+
+    open fun getEdge(): Edge = edge
+
+    open fun getLabel(): Label? = label
     var node // the node this edge end originates at
             : Node? = null
     var coordinate: Coordinate? = null

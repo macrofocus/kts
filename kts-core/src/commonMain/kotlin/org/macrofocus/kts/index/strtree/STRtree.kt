@@ -246,7 +246,7 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
         if (isEmpty) return null
 
         // if tree has only one item this will return null
-        val bp = BoundablePair(root!!, root!!, itemDist!!)
+        val bp = BoundablePair(getRoot()!!, getRoot()!!, itemDist!!)
         return nearestNeighbour(bp)
     }
 
@@ -270,7 +270,7 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
     open fun nearestNeighbour(env: Envelope?, item: Any?, itemDist: ItemDistance?): Any? {
         if (isEmpty) return null
         val bnd: Boundable = ItemBoundable(env!!, item!!)
-        val bp = BoundablePair(root!!, bnd, itemDist!!)
+        val bp = BoundablePair(getRoot()!!, bnd, itemDist!!)
         return nearestNeighbour(bp)!![0]
     }
 
@@ -291,7 +291,7 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
      */
     open fun nearestNeighbour(tree: STRtree, itemDist: ItemDistance?): Array<Any>? {
         if (isEmpty || tree.isEmpty) return null
-        val bp = BoundablePair(root!!, tree.root!!, itemDist!!)
+        val bp = BoundablePair(getRoot()!!, tree.getRoot()!!, itemDist!!)
         return nearestNeighbour(bp)
     }
 
@@ -354,7 +354,7 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
      * @return true if there are items within the distance
      */
     open fun isWithinDistance(tree: STRtree, itemDist: ItemDistance?, maxDistance: Double): Boolean {
-        val bp = BoundablePair(root!!, tree.root!!, itemDist!!)
+        val bp = BoundablePair(getRoot()!!, tree.getRoot()!!, itemDist!!)
         return isWithinDistance(bp, maxDistance)
     }
 
@@ -452,7 +452,7 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
     open fun nearestNeighbour(env: Envelope?, item: Any?, itemDist: ItemDistance?, k: Int): Array<Any?> {
         if (isEmpty) return arrayOfNulls(0)
         val bnd: Boundable = ItemBoundable(env!!, item!!)
-        val bp = BoundablePair(root!!, bnd, itemDist!!)
+        val bp = BoundablePair(getRoot()!!, bnd, itemDist!!)
         return nearestNeighbourK(bp, k)
     }
 

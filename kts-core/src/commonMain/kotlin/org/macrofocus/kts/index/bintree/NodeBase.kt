@@ -19,8 +19,10 @@ import kotlin.jvm.JvmField
  * @version 1.7
  */
 abstract class NodeBase {
-     var items: MutableList<Any> = ArrayList()
-         protected set
+    @JvmField
+    var items: MutableList<Any> = ArrayList()
+
+    open fun getItems(): MutableList<Any> = items
 
     /**
      * subnodes are numbered as follows:

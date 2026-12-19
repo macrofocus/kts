@@ -15,7 +15,14 @@ import org.macrofocus.kts.legacy.Math.min
 import kotlin.jvm.JvmField
 
 abstract class GeometricShapeBuilder(protected @JvmField var geomFactory: GeometryFactory) {
+    @JvmField
     var extent = Envelope(0.0, 1.0, 0.0, 1.0)
+
+    open fun getExtent(): Envelope = extent
+
+    open fun setExtent(extent: Envelope) {
+        this.extent = extent
+    }
     protected @JvmField var numPts = 0
     val centre: Coordinate?
         get() = extent.centre()

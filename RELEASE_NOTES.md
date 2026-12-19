@@ -9,6 +9,25 @@ Artifacts are in `https://maven.macrofocus.com/releases`, group `org.macrofocus`
   geometry by type name, such as `Geometry.TYPENAME_LINESTRING`. On the JVM it also has JTS's deprecated constructor
   and `extract` methods that take a `java.lang.Class`, so code compiled against JTS links to it. JTS's
   `GeometryExtracterTest` runs again.
+- **JTS's protected and public fields are fields on the JVM**, next to JTS's getters and setters, where KTS had
+  Kotlin properties: code compiled against JTS that reads or writes them now links. This covers 38 members, among
+  them `Geometry`'s `factory`, `SRID` and `envelope`, `AbstractSTRtree.root`, `LineIntersector`'s `isProper` and
+  `precisionModel`, the labels, edges and nodes of `geomgraph` and `planargraph`, and the bounds of the index nodes.
+  - In Kotlin the properties keep their names (`geometry.factory`, `edge.label`), and JTS's getters and setters
+    are there too (`getFactory()`, `getLabel()`, `setSRID(…)`).
+  - Where JTS's getter computes something, the Kotlin property now means JTS's field and the getter keeps the
+    computation: `LineIntersector.isProper()` (the property is the flag alone), `AbstractSTRtree.getRoot()` (builds
+    the tree first), `Polygonizer.getDangles()` (polygonizes first) and `HCoordinate.getX()`/`getY()` (divided by
+    `w`; the properties `x` and `y` are the homogeneous values).
+  - The getters and setters are open where JTS's are, in the classes that are open.
+  - `LinearRing.reverseInternal()` and `geomgraph.Edge.computeIM(…)` are public, as in JTS.
+  - Two more of JTS's unit tests pass (`STRtreeTest`, whose subclass reads `root`): 2,086 of 2,201.
+- **Opened for GeoTools**: `GeometryFactory.createPolygon()`, `createPolygon(LinearRing)` and
+  `coordinateSequenceFactory`, which GeoTools' `CurvedGeometryFactory` overrides, and `CoordinateSequences`, which
+  GeoTools extends. `CoordinateSequences` is a class with its functions in a companion object rather than a Kotlin
+  object: Kotlin code that imported its functions one by one imports them from `CoordinateSequences.Companion`.
+- **Fixed**: `HCoordinate(HCoordinate, HCoordinate)` read the other coordinates divided by `w` rather than their
+  homogeneous values, as JTS does, which gave wrong results when `w` was not 1.
 
 ## 0.30.0 (2026-12-16)
 

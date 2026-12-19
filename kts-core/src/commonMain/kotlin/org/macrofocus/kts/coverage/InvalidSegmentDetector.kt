@@ -133,7 +133,7 @@ class InvalidSegmentDetector : SegmentIntersector {
         }
 
         //-- target segment crosses, or segments touch at non-endpoint
-        if (li.isProper || li.isInteriorIntersection) {
+        if (li.isProper() || li.isInteriorIntersection) {
             return true
         }
 

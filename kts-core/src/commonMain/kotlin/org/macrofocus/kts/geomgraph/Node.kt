@@ -21,8 +21,10 @@ import kotlin.jvm.JvmField
 open class Node(// only non-null if this node is precise
     protected @JvmField var coord: Coordinate?, edges: EdgeEndStar?
 ) : GraphComponent() {
+    @JvmField
     var edges: EdgeEndStar?
-        private set
+
+    open fun getEdges(): EdgeEndStar? = edges
 
     init {
         this.edges = edges

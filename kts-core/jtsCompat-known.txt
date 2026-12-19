@@ -16,8 +16,6 @@ unit *(org.locationtech.jts.io.gml2.StaticMultiPointTest) # GMLReader is not por
 unit *(org.locationtech.jts.io.gml2.StaticMultiPolygonTest) # GMLReader is not ported (jvmTestTodo)
 unit *(org.locationtech.jts.io.gml2.StaticPointTest) # GMLReader is not ported (jvmTestTodo)
 unit *(org.locationtech.jts.io.gml2.StaticPolygonTest) # GMLReader is not ported (jvmTestTodo)
-unit testQuery(org.locationtech.jts.index.strtree.STRtreeTest) # AbstractSTRtree.root, JTS's protected field, is a Kotlin property: the test's subclass cannot read it
-unit testSpatialIndexConstructorUsingRoot(org.locationtech.jts.index.strtree.STRtreeTest) # AbstractSTRtree.root, JTS's protected field, is a Kotlin property
 unit testToArray(org.locationtech.jts.algorithm.ConvexHullTest) # ConvexHull.toCoordinateArray(Stack), protected in JTS, is missing
 
 # The API of jts-core that KTS lacks or declares differently (JtsApiCompat)
@@ -53,9 +51,7 @@ api FINAL org.locationtech.jts.algorithm.LineIntersector#isEndPoint()
 api FINAL org.locationtech.jts.algorithm.LineIntersector#isInteriorIntersection()
 api FINAL org.locationtech.jts.algorithm.LineIntersector#isInteriorIntersection(int)
 api FINAL org.locationtech.jts.algorithm.LineIntersector#isIntersection(org.locationtech.jts.geom.Coordinate)
-api FINAL org.locationtech.jts.algorithm.LineIntersector#isProper()
 api FINAL org.locationtech.jts.algorithm.LineIntersector#setMakePrecise(org.locationtech.jts.geom.PrecisionModel)
-api FINAL org.locationtech.jts.algorithm.LineIntersector#setPrecisionModel(org.locationtech.jts.geom.PrecisionModel)
 api FINAL org.locationtech.jts.algorithm.MinimumAreaRectangle
 api FINAL org.locationtech.jts.algorithm.MinimumBoundingCircle
 api FINAL org.locationtech.jts.algorithm.MinimumDiameter
@@ -118,16 +114,12 @@ api FINAL org.locationtech.jts.geom.Coordinate$DimensionalComparator
 api FINAL org.locationtech.jts.geom.CoordinateArrays$BidirectionalComparator
 api FINAL org.locationtech.jts.geom.CoordinateArrays$ForwardComparator
 api FINAL org.locationtech.jts.geom.CoordinateSequenceComparator
-api FINAL org.locationtech.jts.geom.CoordinateSequences
 api FINAL org.locationtech.jts.geom.Coordinates
 api FINAL org.locationtech.jts.geom.Dimension
 api FINAL org.locationtech.jts.geom.GeometryCollectionIterator
 api FINAL org.locationtech.jts.geom.GeometryFactory#createLineString()
 api FINAL org.locationtech.jts.geom.GeometryFactory#createLinearRing()
 api FINAL org.locationtech.jts.geom.GeometryFactory#createPoint()
-api FINAL org.locationtech.jts.geom.GeometryFactory#createPolygon()
-api FINAL org.locationtech.jts.geom.GeometryFactory#createPolygon(org.locationtech.jts.geom.LinearRing)
-api FINAL org.locationtech.jts.geom.GeometryFactory#getCoordinateSequenceFactory()
 api FINAL org.locationtech.jts.geom.IntersectionMatrix
 api FINAL org.locationtech.jts.geom.LineSegment#midPoint()
 api FINAL org.locationtech.jts.geom.Location
@@ -170,7 +162,6 @@ api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getCoordinate()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getDirectedCoordinate()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getDx()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getDy()
-api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getLabel()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getNode()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#getQuadrant()
 api FINAL org.locationtech.jts.geomgraph.EdgeEnd#init(org.locationtech.jts.geom.Coordinate,org.locationtech.jts.geom.Coordinate)
@@ -216,7 +207,6 @@ api FINAL org.locationtech.jts.geomgraph.GraphComponent#setVisited(boolean)
 api FINAL org.locationtech.jts.geomgraph.GraphComponent#updateIM(org.locationtech.jts.geom.IntersectionMatrix)
 api FINAL org.locationtech.jts.geomgraph.Label
 api FINAL org.locationtech.jts.geomgraph.Node#add(org.locationtech.jts.geomgraph.EdgeEnd)
-api FINAL org.locationtech.jts.geomgraph.Node#getEdges()
 api FINAL org.locationtech.jts.geomgraph.Node#isIncidentEdgeInResult()
 api FINAL org.locationtech.jts.geomgraph.Node#mergeLabel(org.locationtech.jts.geomgraph.Label)
 api FINAL org.locationtech.jts.geomgraph.Node#mergeLabel(org.locationtech.jts.geomgraph.Node)
@@ -258,7 +248,6 @@ api FINAL org.locationtech.jts.index.bintree.Node
 api FINAL org.locationtech.jts.index.bintree.NodeBase#add(java.lang.Object)
 api FINAL org.locationtech.jts.index.bintree.NodeBase#addAllItems(java.util.List)
 api FINAL org.locationtech.jts.index.bintree.NodeBase#addAllItemsFromOverlapping(org.locationtech.jts.index.bintree.Interval,java.util.Collection)
-api FINAL org.locationtech.jts.index.bintree.NodeBase#getItems()
 api FINAL org.locationtech.jts.index.bintree.NodeBase#hasChildren()
 api FINAL org.locationtech.jts.index.bintree.NodeBase#hasItems()
 api FINAL org.locationtech.jts.index.bintree.NodeBase#isPrunable()
@@ -272,8 +261,6 @@ api FINAL org.locationtech.jts.index.hprtree.HilbertEncoder
 api FINAL org.locationtech.jts.index.hprtree.Item
 api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeBranchNode
 api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeLeafNode
-api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeNode#getMax()
-api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeNode#getMin()
 api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeNode#intersects(double,double)
 api FINAL org.locationtech.jts.index.intervalrtree.IntervalRTreeNode$NodeComparator
 api FINAL org.locationtech.jts.index.intervalrtree.SortedPackedIntervalRTree
@@ -286,7 +273,6 @@ api FINAL org.locationtech.jts.index.quadtree.Node
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#add(java.lang.Object)
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#addAllItems(java.util.List)
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#addAllItemsFromOverlapping(org.locationtech.jts.geom.Envelope,java.util.List)
-api FINAL org.locationtech.jts.index.quadtree.NodeBase#getItems()
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#hasChildren()
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#hasItems()
 api FINAL org.locationtech.jts.index.quadtree.NodeBase#isEmpty()
@@ -441,17 +427,12 @@ api FINAL org.locationtech.jts.operation.valid.IsValidOp
 api FINAL org.locationtech.jts.operation.valid.RepeatedPointTester
 api FINAL org.locationtech.jts.operation.valid.TopologyValidationError
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#compareDirection(org.locationtech.jts.planargraph.DirectedEdge)
-api FINAL org.locationtech.jts.planargraph.DirectedEdge#getAngle()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#getCoordinate()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#getDirectionPt()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#getEdge()
-api FINAL org.locationtech.jts.planargraph.DirectedEdge#getEdgeDirection()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#getFromNode()
-api FINAL org.locationtech.jts.planargraph.DirectedEdge#getQuadrant()
-api FINAL org.locationtech.jts.planargraph.DirectedEdge#getSym()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#getToNode()
 api FINAL org.locationtech.jts.planargraph.DirectedEdge#setEdge(org.locationtech.jts.planargraph.Edge)
-api FINAL org.locationtech.jts.planargraph.DirectedEdge#setSym(org.locationtech.jts.planargraph.DirectedEdge)
 api FINAL org.locationtech.jts.planargraph.DirectedEdgeStar
 api FINAL org.locationtech.jts.planargraph.Edge#getDirEdge(int)
 api FINAL org.locationtech.jts.planargraph.Edge#getDirEdge(org.locationtech.jts.planargraph.Node)
@@ -459,12 +440,8 @@ api FINAL org.locationtech.jts.planargraph.Edge#getOppositeNode(org.locationtech
 api FINAL org.locationtech.jts.planargraph.Edge#setDirectedEdges(org.locationtech.jts.planargraph.DirectedEdge,org.locationtech.jts.planargraph.DirectedEdge)
 api FINAL org.locationtech.jts.planargraph.GraphComponent#getContext()
 api FINAL org.locationtech.jts.planargraph.GraphComponent#getData()
-api FINAL org.locationtech.jts.planargraph.GraphComponent#isMarked()
-api FINAL org.locationtech.jts.planargraph.GraphComponent#isVisited()
 api FINAL org.locationtech.jts.planargraph.GraphComponent#setContext(java.lang.Object)
 api FINAL org.locationtech.jts.planargraph.GraphComponent#setData(java.lang.Object)
-api FINAL org.locationtech.jts.planargraph.GraphComponent#setMarked(boolean)
-api FINAL org.locationtech.jts.planargraph.GraphComponent#setVisited(boolean)
 api FINAL org.locationtech.jts.planargraph.Node
 api FINAL org.locationtech.jts.planargraph.NodeMap
 api FINAL org.locationtech.jts.planargraph.PlanarGraph#add(org.locationtech.jts.planargraph.DirectedEdge)
@@ -493,11 +470,9 @@ api FINAL org.locationtech.jts.precision.MinimumClearance
 api FINAL org.locationtech.jts.precision.SimpleGeometryPrecisionReducer
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getCentre()
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getDiameter()
-api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getExtent()
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getRadius()
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getSquareBaseLine()
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#getSquareExtent()
-api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#setExtent(org.locationtech.jts.geom.Envelope)
 api FINAL org.locationtech.jts.shape.GeometricShapeBuilder#setNumPoints(int)
 api FINAL org.locationtech.jts.shape.fractal.HilbertCode
 api FINAL org.locationtech.jts.shape.fractal.MortonCode
@@ -698,13 +673,9 @@ api TYPE org.locationtech.jts.io.WKBConstants#wkbXDR int byte
 api VISIBILITY org.locationtech.jts.algorithm.Area#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.CGAlgorithms#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.Distance#<init>()
-api VISIBILITY org.locationtech.jts.algorithm.HCoordinate#x
-api VISIBILITY org.locationtech.jts.algorithm.HCoordinate#y
 api VISIBILITY org.locationtech.jts.algorithm.InteriorPoint#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.Intersection#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.Length#<init>()
-api VISIBILITY org.locationtech.jts.algorithm.LineIntersector#isProper
-api VISIBILITY org.locationtech.jts.algorithm.LineIntersector#precisionModel
 api VISIBILITY org.locationtech.jts.algorithm.Orientation#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.PointLocation#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.PolygonNodeTopology#<init>()
@@ -712,14 +683,9 @@ api VISIBILITY org.locationtech.jts.algorithm.RobustDeterminant#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.distance.DistanceToPoint#<init>()
 api VISIBILITY org.locationtech.jts.algorithm.match.SimilarityMeasureCombiner#<init>()
 api VISIBILITY org.locationtech.jts.coverage.CoverageUnion#<init>()
-api VISIBILITY org.locationtech.jts.geom.CoordinateSequences#<init>()
 api VISIBILITY org.locationtech.jts.geom.CoordinateXYM#m
 api VISIBILITY org.locationtech.jts.geom.Coordinates#<init>()
 api VISIBILITY org.locationtech.jts.geom.Dimension#<init>()
-api VISIBILITY org.locationtech.jts.geom.Geometry#SRID
-api VISIBILITY org.locationtech.jts.geom.Geometry#envelope
-api VISIBILITY org.locationtech.jts.geom.Geometry#factory
-api VISIBILITY org.locationtech.jts.geom.LinearRing#reverseInternal()
 api VISIBILITY org.locationtech.jts.geom.Location#<init>()
 api VISIBILITY org.locationtech.jts.geom.Position#<init>()
 api VISIBILITY org.locationtech.jts.geom.Quadrant#<init>()
@@ -727,23 +693,8 @@ api VISIBILITY org.locationtech.jts.geom.impl.PackedCoordinateSequence#dimension
 api VISIBILITY org.locationtech.jts.geom.impl.PackedCoordinateSequence#measures
 api VISIBILITY org.locationtech.jts.geom.util.AffineTransformationFactory#<init>()
 api VISIBILITY org.locationtech.jts.geom.util.GeometryMapper#<init>()
-api VISIBILITY org.locationtech.jts.geomgraph.DirectedEdge#isForward
-api VISIBILITY org.locationtech.jts.geomgraph.Edge#computeIM(org.locationtech.jts.geom.IntersectionMatrix)
-api VISIBILITY org.locationtech.jts.geomgraph.EdgeEnd#edge
-api VISIBILITY org.locationtech.jts.geomgraph.EdgeEnd#label
-api VISIBILITY org.locationtech.jts.geomgraph.EdgeIntersection#segmentIndex
-api VISIBILITY org.locationtech.jts.geomgraph.GraphComponent#label
-api VISIBILITY org.locationtech.jts.geomgraph.Node#edges
-api VISIBILITY org.locationtech.jts.geomgraph.PlanarGraph#nodes
-api VISIBILITY org.locationtech.jts.index.bintree.Interval#max
-api VISIBILITY org.locationtech.jts.index.bintree.Interval#min
-api VISIBILITY org.locationtech.jts.index.bintree.NodeBase#items
 api VISIBILITY org.locationtech.jts.index.chain.MonotoneChainBuilder#<init>()
-api VISIBILITY org.locationtech.jts.index.intervalrtree.IntervalRTreeNode#max
-api VISIBILITY org.locationtech.jts.index.intervalrtree.IntervalRTreeNode#min
 api VISIBILITY org.locationtech.jts.index.quadtree.IntervalSize#<init>()
-api VISIBILITY org.locationtech.jts.index.quadtree.NodeBase#items
-api VISIBILITY org.locationtech.jts.index.strtree.AbstractSTRtree#root
 api VISIBILITY org.locationtech.jts.index.strtree.EnvelopeDistance#<init>()
 api VISIBILITY org.locationtech.jts.io.ByteOrderValues#<init>()
 api VISIBILITY org.locationtech.jts.io.WKTConstants#<init>()
@@ -756,27 +707,12 @@ api VISIBILITY org.locationtech.jts.noding.SegmentStringUtil#<init>()
 api VISIBILITY org.locationtech.jts.operation.distance.FacetSequenceTreeBuilder#<init>()
 api VISIBILITY org.locationtech.jts.operation.overlayng.OverlayNGRobust#<init>()
 api VISIBILITY org.locationtech.jts.operation.overlayng.PrecisionUtil#<init>()
-api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#cutEdges
-api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#dangles
-api VISIBILITY org.locationtech.jts.operation.polygonize.Polygonizer#getDangles()
-api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#angle
-api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#edgeDirection
-api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#quadrant
-api VISIBILITY org.locationtech.jts.planargraph.DirectedEdge#sym
-api VISIBILITY org.locationtech.jts.planargraph.Edge#dirEdge
-api VISIBILITY org.locationtech.jts.planargraph.GraphComponent#isMarked
-api VISIBILITY org.locationtech.jts.planargraph.GraphComponent#isVisited
-api VISIBILITY org.locationtech.jts.planargraph.PlanarGraph#edges
 api VISIBILITY org.locationtech.jts.precision.EnhancedPrecisionOp#<init>()
-api VISIBILITY org.locationtech.jts.shape.GeometricShapeBuilder#extent
 api VISIBILITY org.locationtech.jts.shape.fractal.HilbertCode#<init>()
 api VISIBILITY org.locationtech.jts.shape.fractal.MortonCode#<init>()
 api VISIBILITY org.locationtech.jts.triangulate.quadedge.QuadEdgeUtil#<init>()
 api VISIBILITY org.locationtech.jts.triangulate.quadedge.TrianglePredicate#<init>()
 api VISIBILITY org.locationtech.jts.util.Assert#<init>()
-api VISIBILITY org.locationtech.jts.util.GeometricShapeFactory$Dimensions#base
-api VISIBILITY org.locationtech.jts.util.GeometricShapeFactory$Dimensions#height
-api VISIBILITY org.locationtech.jts.util.GeometricShapeFactory$Dimensions#width
 api VISIBILITY org.locationtech.jts.util.Memory#<init>()
 api VISIBILITY org.locationtech.jts.util.NumberUtil#<init>()
 api VISIBILITY org.locationtech.jts.util.StringUtil#<init>()

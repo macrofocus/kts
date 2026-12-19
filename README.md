@@ -161,12 +161,18 @@ finality and serialized forms. It fails on any test that fails only with KTS, an
 With 0.30.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,083; all
 of the difference is listed as known. These are the known differences:
 
-- **Final classes and methods** (579). They are final in KTS, as is Kotlin's default, but open in JTS, so a subclass
-  compiled against JTS fails to link.
-- **Less visible members** (86). JTS's protected fields are Kotlin properties in KTS, `AbstractSTRtree.root` for
-  example.
+- **Final classes and methods** (556). They are final in KTS, as is Kotlin's default, but open in JTS, so a subclass
+  compiled against JTS fails to link. The JTS-based libraries we checked subclass or override none of them: GeoTools
+  35 (gt-api, gt-main, gt-referencing, gt-metadata, gt-shapefile, gt-xml) and Kotlin DataFrame's `dataframe-geo`
+  1.0.0. In those, every reference to JTS links against KTS, apart from the two classes named below.
+- **Less visible members** (47). 43 are the constructors of JTS's static utility classes, such as `Orientation`, which
+  are Kotlin objects in KTS. The others are `CoordinateXYM.m` and `PackedCoordinateSequence`'s `dimension` and
+  `measures`, which are Kotlin properties overriding those of the coordinate interfaces rather than protected
+  fields, and `LinearLocation.clone()`.
 - **Classes and members not ported yet**: the GML 2 reader, `LocationIndexedLine`, `util.PriorityQueue`, the AWT
-  classes (`ShapeWriter`) and a few others.
+  classes (`ShapeWriter`, and `ShapeReader`, which GeoTools' `JTS.toGeometry(Shape)` uses) and a few others. The
+  readers and writers of `jts-io-common`, such as GeoJSON's, are not part of KTS either: `dataframe-geo`'s geocoder
+  uses `GeoJsonReader`.
 - **Other differences**: `Cloneable` is missing on the geometries. The Java serialized forms of `Envelope`,
   `GeometryFactory`, `PrecisionModel`, `Point`, `LineString` and the packed coordinate sequences differ from JTS's, so
   exchange geometries with JTS as WKB or WKT.

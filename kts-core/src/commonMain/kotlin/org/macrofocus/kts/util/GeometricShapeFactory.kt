@@ -371,7 +371,26 @@ open class GeometricShapeFactory constructor(protected @JvmField var geomFact: G
     }
 
     protected class Dimensions {
+        @JvmField
         var base: Coordinate? = null
+
+        fun getBase(): Coordinate? = base
+
+        fun setBase(base: Coordinate?) {
+            this.base = base
+        }
+
+        fun getWidth(): Double = width
+
+        fun setWidth(width: Double) {
+            this.width = width
+        }
+
+        fun getHeight(): Double = height
+
+        fun setHeight(height: Double) {
+            this.height = height
+        }
         var _centre: Coordinate? = null
         val centre: Coordinate?
             get() {
@@ -380,7 +399,9 @@ open class GeometricShapeFactory constructor(protected @JvmField var geomFact: G
                 }
                 return _centre!!
             }
+        @JvmField
         var width = 0.0
+        @JvmField
         var height = 0.0
 
         fun setCentre(centre: Coordinate?) {

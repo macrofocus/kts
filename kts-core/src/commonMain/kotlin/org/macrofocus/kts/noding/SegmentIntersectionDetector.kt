@@ -126,7 +126,7 @@ class SegmentIntersectionDetector
 
             // record intersection info
             hasIntersection = true
-            val isProper = li.isProper
+            val isProper = li.isProper()
             if (isProper) hasProperIntersection = true
             if (!isProper) hasNonProperIntersection = true
             /**

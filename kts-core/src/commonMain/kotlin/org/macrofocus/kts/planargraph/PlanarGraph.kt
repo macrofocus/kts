@@ -32,6 +32,7 @@ abstract class PlanarGraph
  * Constructs a empty graph.
  */
 {
+    @JvmField
     protected var edges: MutableSet<Any?> = HashSet()
     protected @JvmField var dirEdges: MutableSet<Any?> = HashSet()
     protected @JvmField var nodeMap = NodeMap()

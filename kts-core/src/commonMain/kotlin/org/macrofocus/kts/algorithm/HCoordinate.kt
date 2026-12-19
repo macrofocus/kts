@@ -37,24 +37,8 @@ class HCoordinate {
     return intPt;
   }
   */
-    var x: Double
-        // ToDo add annotation: @Throws(NotRepresentableException::class)
-        get() {
-            val a = field / w
-            if (Math.isNaN(a) || Math.isInfinite(a)) {
-                throw NotRepresentableException()
-            }
-            return a
-        }
-    var y: Double
-        // ToDo add annotation: @Throws(NotRepresentableException::class)
-        get() {
-            val a = field / w
-            if (Math.isNaN(a) || Math.isInfinite(a)) {
-                throw NotRepresentableException()
-            }
-            return a
-        }
+    @JvmField var x: Double
+    @JvmField var y: Double
     @JvmField var w: Double
 
     constructor() {
@@ -116,12 +100,30 @@ class HCoordinate {
     }
 
 
-    // ToDo add annotation: @get:Throws(NotRepresentableException::class)
+    @Throws(NotRepresentableException::class)
+    fun getX(): Double {
+        val a = x / w
+        if (Math.isNaN(a) || Math.isInfinite(a)) {
+            throw NotRepresentableException()
+        }
+        return a
+    }
+
+    @Throws(NotRepresentableException::class)
+    fun getY(): Double {
+        val a = y / w
+        if (Math.isNaN(a) || Math.isInfinite(a)) {
+            throw NotRepresentableException()
+        }
+        return a
+    }
+
+    @get:Throws(NotRepresentableException::class)
     val coordinate: Coordinate
         get() {
             val p = Coordinate()
-            p.x = x
-            p.y = y
+            p.x = getX()
+            p.y = getY()
             return p
         }
 

@@ -88,7 +88,7 @@ internal class PolygonIntersectionAnalyzer
          * Check for an intersection in the interior of both segments.
          * Collinear intersections by definition contain an interior intersection.
          */
-        if (li.isProper || li.intersectionNum >= 2) {
+        if (li.isProper() || li.intersectionNum >= 2) {
             return TopologyValidationError.SELF_INTERSECTION
         }
         /**

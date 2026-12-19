@@ -139,7 +139,7 @@ class IntersectionAdder(val lineIntersector: LineIntersector) : SegmentIntersect
                 hasIntersection = true
                 (e0 as NodedSegmentString).addIntersections(lineIntersector, segIndex0, 0)
                 (e1 as NodedSegmentString).addIntersections(lineIntersector, segIndex1, 1)
-                if (lineIntersector.isProper) {
+                if (lineIntersector.isProper()) {
                     numProperIntersections++
                     //Debug.println(li.toString());  Debug.println(li.getIntersection(0));
                     //properIntersectionPoint = (Coordinate) li.getIntersection(0).clone();
