@@ -166,7 +166,7 @@ of the difference is listed as known. These are the known differences:
 - **Less visible members** (86). JTS's protected fields are Kotlin properties in KTS, `AbstractSTRtree.root` for
   example.
 - **Classes and members not ported yet**: the GML 2 reader, `LocationIndexedLine`, `util.PriorityQueue`, the AWT
-  classes (`ShapeWriter`), `GeometryExtracter` and a few others.
+  classes (`ShapeWriter`) and a few others.
 - **Other differences**: `Cloneable` is missing on the geometries. The Java serialized forms of `Envelope`,
   `GeometryFactory`, `PrecisionModel`, `Point`, `LineString` and the packed coordinate sequences differ from JTS's, so
   exchange geometries with JTS as WKB or WKT.

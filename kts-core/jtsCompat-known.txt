@@ -8,7 +8,6 @@ unit *(org.locationtech.jts.util.PriorityQueueTest) # util.PriorityQueue is not 
 unit *(org.locationtech.jts.index.strtree.SIRtreeTest) # SIRtree is final in KTS: the test subclasses it (jvmTestTodo)
 unit *(org.locationtech.jts.awt.PolygonShapeTest) # the AWT classes (ShapeWriter) are not ported (jvmTestTodo)
 unit *(org.locationtech.jts.linearref.LinearLocationTest) # uses LocationIndexedLine, which is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.geom.util.GeometryExtracterTest) # GeometryExtracter is not ported (commonTodo, jvmTestTodo)
 unit *(org.locationtech.jts.linearref.LocationIndexedLineTest) # LocationIndexedLine is not ported (jvmTestTodo)
 unit *(org.locationtech.jts.io.gml2.GMLReaderTest) # GMLReader is not ported (jvmTestTodo)
 unit *(org.locationtech.jts.io.gml2.StaticLineStringTest) # GMLReader is not ported (jvmTestTodo)
@@ -620,7 +619,6 @@ api MISSING-CLASS org.locationtech.jts.awt.PolygonShape
 api MISSING-CLASS org.locationtech.jts.awt.ShapeCollectionPathIterator
 api MISSING-CLASS org.locationtech.jts.awt.ShapeReader
 api MISSING-CLASS org.locationtech.jts.awt.ShapeWriter
-api MISSING-CLASS org.locationtech.jts.geom.util.GeometryExtracter
 api MISSING-CLASS org.locationtech.jts.io.WKBHexFileReader
 api MISSING-CLASS org.locationtech.jts.io.gml2.GMLReader
 api MISSING-CLASS org.locationtech.jts.linearref.LocationIndexedLine
