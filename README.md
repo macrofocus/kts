@@ -25,6 +25,10 @@ It covers JTS 1.20.0 and runs on these targets:
 KTS is developed by [Macrofocus GmbH](https://www.macrofocus.com/) and [Luc Girardin](https://www.girardin.org/luc/).
 It is not a project of the Eclipse Foundation or of LocationTech, and JTS is a trademark of the Eclipse Foundation.
 
+KTS does the spatial computation of [MOLAP](https://www.molap.org/), the data frame library of Kotlin Multiplatform
+by Macrofocus: its geometry columns hold KTS geometries, and its spatial and nearest joins, overlay, clip, dissolve and
+buffer, its reprojection and its GeoParquet and WKB columns are computed with KTS, on every target MOLAP runs on.
+
 ## How KTS differs from JTS
 
 - **The same algorithms on every Kotlin target.** One common Kotlin code base gives the same geometry on the JVM, in
