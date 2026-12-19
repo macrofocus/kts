@@ -1,7 +1,8 @@
 KTS Release Notes
 =================
 
-Artifacts are in `https://maven.macrofocus.com/releases`, group `org.macrofocus`.
+Group `org.macrofocus`. From 0.31.0 on Maven Central (and in `https://maven.macrofocus.com/releases`); 0.30.0 and
+earlier only in `https://maven.macrofocus.com/releases`.
 
 ## 0.31.0 (not yet published)
 

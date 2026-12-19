@@ -1,0 +1,456 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.macrofocus:kts-kotlin>
+open annotation class org.macrofocus.kts/GeometryDsl : kotlin/Annotation { // org.macrofocus.kts/GeometryDsl|null[0]
+    constructor <init>() // org.macrofocus.kts/GeometryDsl.<init>|<init>(){}[0]
+}
+
+final enum class org.macrofocus.kts/CoordinateStorage : kotlin/Enum<org.macrofocus.kts/CoordinateStorage> { // org.macrofocus.kts/CoordinateStorage|null[0]
+    enum entry Objects // org.macrofocus.kts/CoordinateStorage.Objects|null[0]
+    enum entry PackedDouble // org.macrofocus.kts/CoordinateStorage.PackedDouble|null[0]
+    enum entry PackedFloat // org.macrofocus.kts/CoordinateStorage.PackedFloat|null[0]
+
+    final val entries // org.macrofocus.kts/CoordinateStorage.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.macrofocus.kts/CoordinateStorage> // org.macrofocus.kts/CoordinateStorage.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.macrofocus.kts/CoordinateStorage // org.macrofocus.kts/CoordinateStorage.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.macrofocus.kts/CoordinateStorage> // org.macrofocus.kts/CoordinateStorage.values|values#static(){}[0]
+}
+
+final enum class org.macrofocus.kts/EndCap : kotlin/Enum<org.macrofocus.kts/EndCap> { // org.macrofocus.kts/EndCap|null[0]
+    enum entry Flat // org.macrofocus.kts/EndCap.Flat|null[0]
+    enum entry Round // org.macrofocus.kts/EndCap.Round|null[0]
+    enum entry Square // org.macrofocus.kts/EndCap.Square|null[0]
+
+    final val entries // org.macrofocus.kts/EndCap.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.macrofocus.kts/EndCap> // org.macrofocus.kts/EndCap.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.macrofocus.kts/EndCap // org.macrofocus.kts/EndCap.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.macrofocus.kts/EndCap> // org.macrofocus.kts/EndCap.values|values#static(){}[0]
+}
+
+final enum class org.macrofocus.kts/Join : kotlin/Enum<org.macrofocus.kts/Join> { // org.macrofocus.kts/Join|null[0]
+    enum entry Bevel // org.macrofocus.kts/Join.Bevel|null[0]
+    enum entry Mitre // org.macrofocus.kts/Join.Mitre|null[0]
+    enum entry Round // org.macrofocus.kts/Join.Round|null[0]
+
+    final val entries // org.macrofocus.kts/Join.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.macrofocus.kts/Join> // org.macrofocus.kts/Join.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.macrofocus.kts/Join // org.macrofocus.kts/Join.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.macrofocus.kts/Join> // org.macrofocus.kts/Join.values|values#static(){}[0]
+}
+
+final enum class org.macrofocus.kts/SpatialPredicate : kotlin/Enum<org.macrofocus.kts/SpatialPredicate> { // org.macrofocus.kts/SpatialPredicate|null[0]
+    enum entry Contains // org.macrofocus.kts/SpatialPredicate.Contains|null[0]
+    enum entry ContainsProperly // org.macrofocus.kts/SpatialPredicate.ContainsProperly|null[0]
+    enum entry CoveredBy // org.macrofocus.kts/SpatialPredicate.CoveredBy|null[0]
+    enum entry Covers // org.macrofocus.kts/SpatialPredicate.Covers|null[0]
+    enum entry Crosses // org.macrofocus.kts/SpatialPredicate.Crosses|null[0]
+    enum entry EnvelopesIntersect // org.macrofocus.kts/SpatialPredicate.EnvelopesIntersect|null[0]
+    enum entry Intersects // org.macrofocus.kts/SpatialPredicate.Intersects|null[0]
+    enum entry Overlaps // org.macrofocus.kts/SpatialPredicate.Overlaps|null[0]
+    enum entry Touches // org.macrofocus.kts/SpatialPredicate.Touches|null[0]
+    enum entry Within // org.macrofocus.kts/SpatialPredicate.Within|null[0]
+
+    final val entries // org.macrofocus.kts/SpatialPredicate.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.macrofocus.kts/SpatialPredicate> // org.macrofocus.kts/SpatialPredicate.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.macrofocus.kts/SpatialPredicate // org.macrofocus.kts/SpatialPredicate.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.macrofocus.kts/SpatialPredicate> // org.macrofocus.kts/SpatialPredicate.values|values#static(){}[0]
+}
+
+abstract fun interface org.macrofocus.kts/ViewTransform { // org.macrofocus.kts/ViewTransform|null[0]
+    abstract fun transform(kotlin/Double, kotlin/Double, org.macrofocus.kts/MutableXY) // org.macrofocus.kts/ViewTransform.transform|transform(kotlin.Double;kotlin.Double;org.macrofocus.kts.MutableXY){}[0]
+}
+
+abstract interface org.macrofocus.kts/PathSink { // org.macrofocus.kts/PathSink|null[0]
+    abstract fun close() // org.macrofocus.kts/PathSink.close|close(){}[0]
+    abstract fun lineTo(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathSink.lineTo|lineTo(kotlin.Double;kotlin.Double){}[0]
+    abstract fun moveTo(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathSink.moveTo|moveTo(kotlin.Double;kotlin.Double){}[0]
+    open fun point(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathSink.point|point(kotlin.Double;kotlin.Double){}[0]
+}
+
+final class <#A: kotlin/Any?> org.macrofocus.kts/PackedRTree { // org.macrofocus.kts/PackedRTree|null[0]
+    constructor <init>(kotlin/Array<kotlin/Any?>, kotlin/DoubleArray, kotlin/IntArray, kotlin/IntArray, kotlin/Int) // org.macrofocus.kts/PackedRTree.<init>|<init>(kotlin.Array<kotlin.Any?>;kotlin.DoubleArray;kotlin.IntArray;kotlin.IntArray;kotlin.Int){}[0]
+
+    final val bounds // org.macrofocus.kts/PackedRTree.bounds|{}bounds[0]
+        final fun <get-bounds>(): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/PackedRTree.bounds.<get-bounds>|<get-bounds>(){}[0]
+    final val boxes // org.macrofocus.kts/PackedRTree.boxes|{}boxes[0]
+        final fun <get-boxes>(): kotlin/DoubleArray // org.macrofocus.kts/PackedRTree.boxes.<get-boxes>|<get-boxes>(){}[0]
+    final val indices // org.macrofocus.kts/PackedRTree.indices|{}indices[0]
+        final fun <get-indices>(): kotlin/IntArray // org.macrofocus.kts/PackedRTree.indices.<get-indices>|<get-indices>(){}[0]
+    final val items // org.macrofocus.kts/PackedRTree.items|{}items[0]
+        final fun <get-items>(): kotlin/Array<kotlin/Any?> // org.macrofocus.kts/PackedRTree.items.<get-items>|<get-items>(){}[0]
+    final val levelBounds // org.macrofocus.kts/PackedRTree.levelBounds|{}levelBounds[0]
+        final fun <get-levelBounds>(): kotlin/IntArray // org.macrofocus.kts/PackedRTree.levelBounds.<get-levelBounds>|<get-levelBounds>(){}[0]
+    final val nodeSize // org.macrofocus.kts/PackedRTree.nodeSize|{}nodeSize[0]
+        final fun <get-nodeSize>(): kotlin/Int // org.macrofocus.kts/PackedRTree.nodeSize.<get-nodeSize>|<get-nodeSize>(){}[0]
+    final val size // org.macrofocus.kts/PackedRTree.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // org.macrofocus.kts/PackedRTree.size.<get-size>|<get-size>(){}[0]
+
+    final fun any(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Function1<#A, kotlin/Boolean> = ...): kotlin/Boolean // org.macrofocus.kts/PackedRTree.any|any(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Function1<1:0,kotlin.Boolean>){}[0]
+    final fun levelEnd(kotlin/Int): kotlin/Int // org.macrofocus.kts/PackedRTree.levelEnd|levelEnd(kotlin.Int){}[0]
+    final fun neighbors(kotlin/Double, kotlin/Double, kotlin/Int = ..., kotlin/Double = ..., kotlin/Function1<#A, kotlin/Boolean> = ...): kotlin.collections/List<#A> // org.macrofocus.kts/PackedRTree.neighbors|neighbors(kotlin.Double;kotlin.Double;kotlin.Int;kotlin.Double;kotlin.Function1<1:0,kotlin.Boolean>){}[0]
+    final fun query(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): kotlin.collections/List<#A> // org.macrofocus.kts/PackedRTree.query|query(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun query(org.macrofocus.kts.geom/Envelope): kotlin.collections/List<#A> // org.macrofocus.kts/PackedRTree.query|query(org.macrofocus.kts.geom.Envelope){}[0]
+    final inline fun query(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Function1<#A, kotlin/Unit>) // org.macrofocus.kts/PackedRTree.query|query(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Function1<1:0,kotlin.Unit>){}[0]
+    final inline fun query(org.macrofocus.kts.geom/Envelope, kotlin/Function1<#A, kotlin/Unit>) // org.macrofocus.kts/PackedRTree.query|query(org.macrofocus.kts.geom.Envelope;kotlin.Function1<1:0,kotlin.Unit>){}[0]
+
+    final class <#A1: kotlin/Any?> Builder { // org.macrofocus.kts/PackedRTree.Builder|null[0]
+        constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // org.macrofocus.kts/PackedRTree.Builder.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+        final fun add(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, #A1): org.macrofocus.kts/PackedRTree.Builder<#A1> // org.macrofocus.kts/PackedRTree.Builder.add|add(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;1:0){}[0]
+        final fun add(org.macrofocus.kts.geom/Envelope, #A1): org.macrofocus.kts/PackedRTree.Builder<#A1> // org.macrofocus.kts/PackedRTree.Builder.add|add(org.macrofocus.kts.geom.Envelope;1:0){}[0]
+        final fun build(): org.macrofocus.kts/PackedRTree<#A1> // org.macrofocus.kts/PackedRTree.Builder.build|build(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> org.macrofocus.kts/RegionLocator { // org.macrofocus.kts/RegionLocator|null[0]
+    constructor <init>(kotlin.collections/Iterable<#A>, kotlin/Function1<#A, org.macrofocus.kts.geom/Geometry?>) // org.macrofocus.kts/RegionLocator.<init>|<init>(kotlin.collections.Iterable<1:0>;kotlin.Function1<1:0,org.macrofocus.kts.geom.Geometry?>){}[0]
+
+    final val size // org.macrofocus.kts/RegionLocator.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // org.macrofocus.kts/RegionLocator.size.<get-size>|<get-size>(){}[0]
+
+    final fun locate(kotlin/Double, kotlin/Double, kotlin/Double = ..., kotlin/Function1<#A, kotlin/Boolean> = ...): #A? // org.macrofocus.kts/RegionLocator.locate|locate(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Function1<1:0,kotlin.Boolean>){}[0]
+    final fun locate(org.macrofocus.kts.geom/Coordinate, kotlin/Double = ...): #A? // org.macrofocus.kts/RegionLocator.locate|locate(org.macrofocus.kts.geom.Coordinate;kotlin.Double){}[0]
+    final fun locateAll(kotlin/Double, kotlin/Double, kotlin/Double = ...): kotlin.collections/List<#A> // org.macrofocus.kts/RegionLocator.locateAll|locateAll(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final suspend fun locateAll(kotlin/DoubleArray, kotlin/DoubleArray, kotlin/Double = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ...): kotlin.collections/List<#A?> // org.macrofocus.kts/RegionLocator.locateAll|locateAll(kotlin.DoubleArray;kotlin.DoubleArray;kotlin.Double;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int){}[0]
+}
+
+final class <#A: kotlin/Any?> org.macrofocus.kts/TypedSpatialIndex { // org.macrofocus.kts/TypedSpatialIndex|null[0]
+    constructor <init>(org.macrofocus.kts.index/SpatialIndex) // org.macrofocus.kts/TypedSpatialIndex.<init>|<init>(org.macrofocus.kts.index.SpatialIndex){}[0]
+
+    final val index // org.macrofocus.kts/TypedSpatialIndex.index|{}index[0]
+        final fun <get-index>(): org.macrofocus.kts.index/SpatialIndex // org.macrofocus.kts/TypedSpatialIndex.index.<get-index>|<get-index>(){}[0]
+
+    final fun forEach(org.macrofocus.kts.geom/Envelope, kotlin/Function1<#A, kotlin/Unit>) // org.macrofocus.kts/TypedSpatialIndex.forEach|forEach(org.macrofocus.kts.geom.Envelope;kotlin.Function1<1:0,kotlin.Unit>){}[0]
+    final fun insert(org.macrofocus.kts.geom/Envelope, #A) // org.macrofocus.kts/TypedSpatialIndex.insert|insert(org.macrofocus.kts.geom.Envelope;1:0){}[0]
+    final fun query(org.macrofocus.kts.geom/Envelope): kotlin.collections/List<#A> // org.macrofocus.kts/TypedSpatialIndex.query|query(org.macrofocus.kts.geom.Envelope){}[0]
+    final fun remove(org.macrofocus.kts.geom/Envelope, #A): kotlin/Boolean // org.macrofocus.kts/TypedSpatialIndex.remove|remove(org.macrofocus.kts.geom.Envelope;1:0){}[0]
+}
+
+final class org.macrofocus.kts/BufferScope { // org.macrofocus.kts/BufferScope|null[0]
+    final var endCap // org.macrofocus.kts/BufferScope.endCap|{}endCap[0]
+        final fun <get-endCap>(): org.macrofocus.kts/EndCap // org.macrofocus.kts/BufferScope.endCap.<get-endCap>|<get-endCap>(){}[0]
+        final fun <set-endCap>(org.macrofocus.kts/EndCap) // org.macrofocus.kts/BufferScope.endCap.<set-endCap>|<set-endCap>(org.macrofocus.kts.EndCap){}[0]
+    final var join // org.macrofocus.kts/BufferScope.join|{}join[0]
+        final fun <get-join>(): org.macrofocus.kts/Join // org.macrofocus.kts/BufferScope.join.<get-join>|<get-join>(){}[0]
+        final fun <set-join>(org.macrofocus.kts/Join) // org.macrofocus.kts/BufferScope.join.<set-join>|<set-join>(org.macrofocus.kts.Join){}[0]
+    final var mitreLimit // org.macrofocus.kts/BufferScope.mitreLimit|{}mitreLimit[0]
+        final fun <get-mitreLimit>(): kotlin/Double // org.macrofocus.kts/BufferScope.mitreLimit.<get-mitreLimit>|<get-mitreLimit>(){}[0]
+        final fun <set-mitreLimit>(kotlin/Double) // org.macrofocus.kts/BufferScope.mitreLimit.<set-mitreLimit>|<set-mitreLimit>(kotlin.Double){}[0]
+    final var quadrantSegments // org.macrofocus.kts/BufferScope.quadrantSegments|{}quadrantSegments[0]
+        final fun <get-quadrantSegments>(): kotlin/Int // org.macrofocus.kts/BufferScope.quadrantSegments.<get-quadrantSegments>|<get-quadrantSegments>(){}[0]
+        final fun <set-quadrantSegments>(kotlin/Int) // org.macrofocus.kts/BufferScope.quadrantSegments.<set-quadrantSegments>|<set-quadrantSegments>(kotlin.Int){}[0]
+    final var simplifyFactor // org.macrofocus.kts/BufferScope.simplifyFactor|{}simplifyFactor[0]
+        final fun <get-simplifyFactor>(): kotlin/Double // org.macrofocus.kts/BufferScope.simplifyFactor.<get-simplifyFactor>|<get-simplifyFactor>(){}[0]
+        final fun <set-simplifyFactor>(kotlin/Double) // org.macrofocus.kts/BufferScope.simplifyFactor.<set-simplifyFactor>|<set-simplifyFactor>(kotlin.Double){}[0]
+    final var singleSided // org.macrofocus.kts/BufferScope.singleSided|{}singleSided[0]
+        final fun <get-singleSided>(): kotlin/Boolean // org.macrofocus.kts/BufferScope.singleSided.<get-singleSided>|<get-singleSided>(){}[0]
+        final fun <set-singleSided>(kotlin/Boolean) // org.macrofocus.kts/BufferScope.singleSided.<set-singleSided>|<set-singleSided>(kotlin.Boolean){}[0]
+}
+
+final class org.macrofocus.kts/Feature { // org.macrofocus.kts/Feature|null[0]
+    constructor <init>(org.macrofocus.kts.geom/Geometry?, kotlin.collections/Map<kotlin/String, kotlin/Any?> = ..., kotlin/Any? = ...) // org.macrofocus.kts/Feature.<init>|<init>(org.macrofocus.kts.geom.Geometry?;kotlin.collections.Map<kotlin.String,kotlin.Any?>;kotlin.Any?){}[0]
+
+    final val geometry // org.macrofocus.kts/Feature.geometry|{}geometry[0]
+        final fun <get-geometry>(): org.macrofocus.kts.geom/Geometry? // org.macrofocus.kts/Feature.geometry.<get-geometry>|<get-geometry>(){}[0]
+    final val id // org.macrofocus.kts/Feature.id|{}id[0]
+        final fun <get-id>(): kotlin/Any? // org.macrofocus.kts/Feature.id.<get-id>|<get-id>(){}[0]
+    final val properties // org.macrofocus.kts/Feature.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // org.macrofocus.kts/Feature.properties.<get-properties>|<get-properties>(){}[0]
+
+    final fun component1(): org.macrofocus.kts.geom/Geometry? // org.macrofocus.kts/Feature.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // org.macrofocus.kts/Feature.component2|component2(){}[0]
+    final fun component3(): kotlin/Any? // org.macrofocus.kts/Feature.component3|component3(){}[0]
+    final fun copy(org.macrofocus.kts.geom/Geometry? = ..., kotlin.collections/Map<kotlin/String, kotlin/Any?> = ..., kotlin/Any? = ...): org.macrofocus.kts/Feature // org.macrofocus.kts/Feature.copy|copy(org.macrofocus.kts.geom.Geometry?;kotlin.collections.Map<kotlin.String,kotlin.Any?>;kotlin.Any?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // org.macrofocus.kts/Feature.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // org.macrofocus.kts/Feature.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // org.macrofocus.kts/Feature.toString|toString(){}[0]
+}
+
+final class org.macrofocus.kts/GeoJsonException : kotlin/IllegalArgumentException { // org.macrofocus.kts/GeoJsonException|null[0]
+    constructor <init>(kotlin/String, kotlin/Int) // org.macrofocus.kts/GeoJsonException.<init>|<init>(kotlin.String;kotlin.Int){}[0]
+
+    final val position // org.macrofocus.kts/GeoJsonException.position|{}position[0]
+        final fun <get-position>(): kotlin/Int // org.macrofocus.kts/GeoJsonException.position.<get-position>|<get-position>(){}[0]
+}
+
+final class org.macrofocus.kts/GeometryCollectionScope : org.macrofocus.kts/GeometryBuilder { // org.macrofocus.kts/GeometryCollectionScope|null[0]
+    final fun (org.macrofocus.kts.geom/Geometry).unaryPlus() // org.macrofocus.kts/GeometryCollectionScope.unaryPlus|unaryPlus@org.macrofocus.kts.geom.Geometry(){}[0]
+    final fun add(org.macrofocus.kts.geom/Geometry) // org.macrofocus.kts/GeometryCollectionScope.add|add(org.macrofocus.kts.geom.Geometry){}[0]
+}
+
+final class org.macrofocus.kts/MultiLineStringScope { // org.macrofocus.kts/MultiLineStringScope|null[0]
+    final fun add(org.macrofocus.kts.geom/LineString) // org.macrofocus.kts/MultiLineStringScope.add|add(org.macrofocus.kts.geom.LineString){}[0]
+    final fun lineString(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/LineString // org.macrofocus.kts/MultiLineStringScope.lineString|lineString(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+}
+
+final class org.macrofocus.kts/MultiPolygonScope { // org.macrofocus.kts/MultiPolygonScope|null[0]
+    final fun add(org.macrofocus.kts.geom/Polygon) // org.macrofocus.kts/MultiPolygonScope.add|add(org.macrofocus.kts.geom.Polygon){}[0]
+    final fun box(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/MultiPolygonScope.box|box(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun circle(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Int = ...): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/MultiPolygonScope.circle|circle(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+    final fun polygon(kotlin/Function1<org.macrofocus.kts/PolygonScope, kotlin/Unit>): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/MultiPolygonScope.polygon|polygon(kotlin.Function1<org.macrofocus.kts.PolygonScope,kotlin.Unit>){}[0]
+}
+
+final class org.macrofocus.kts/MutableXY { // org.macrofocus.kts/MutableXY|null[0]
+    constructor <init>(kotlin/Double = ..., kotlin/Double = ...) // org.macrofocus.kts/MutableXY.<init>|<init>(kotlin.Double;kotlin.Double){}[0]
+
+    final var x // org.macrofocus.kts/MutableXY.x|{}x[0]
+        final fun <get-x>(): kotlin/Double // org.macrofocus.kts/MutableXY.x.<get-x>|<get-x>(){}[0]
+        final fun <set-x>(kotlin/Double) // org.macrofocus.kts/MutableXY.x.<set-x>|<set-x>(kotlin.Double){}[0]
+    final var y // org.macrofocus.kts/MutableXY.y|{}y[0]
+        final fun <get-y>(): kotlin/Double // org.macrofocus.kts/MutableXY.y.<get-y>|<get-y>(){}[0]
+        final fun <set-y>(kotlin/Double) // org.macrofocus.kts/MutableXY.y.<set-y>|<set-y>(kotlin.Double){}[0]
+}
+
+final class org.macrofocus.kts/PackedPath { // org.macrofocus.kts/PackedPath|null[0]
+    final val bounds // org.macrofocus.kts/PackedPath.bounds|{}bounds[0]
+        final fun <get-bounds>(): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/PackedPath.bounds.<get-bounds>|<get-bounds>(){}[0]
+    final val commandCount // org.macrofocus.kts/PackedPath.commandCount|{}commandCount[0]
+        final fun <get-commandCount>(): kotlin/Int // org.macrofocus.kts/PackedPath.commandCount.<get-commandCount>|<get-commandCount>(){}[0]
+
+    final fun replay(org.macrofocus.kts/PathSink) // org.macrofocus.kts/PackedPath.replay|replay(org.macrofocus.kts.PathSink){}[0]
+}
+
+final class org.macrofocus.kts/PathRecorder : org.macrofocus.kts/PathSink { // org.macrofocus.kts/PathRecorder|null[0]
+    constructor <init>() // org.macrofocus.kts/PathRecorder.<init>|<init>(){}[0]
+
+    final fun close() // org.macrofocus.kts/PathRecorder.close|close(){}[0]
+    final fun lineTo(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathRecorder.lineTo|lineTo(kotlin.Double;kotlin.Double){}[0]
+    final fun moveTo(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathRecorder.moveTo|moveTo(kotlin.Double;kotlin.Double){}[0]
+    final fun point(kotlin/Double, kotlin/Double) // org.macrofocus.kts/PathRecorder.point|point(kotlin.Double;kotlin.Double){}[0]
+    final fun toPackedPath(): org.macrofocus.kts/PackedPath // org.macrofocus.kts/PathRecorder.toPackedPath|toPackedPath(){}[0]
+}
+
+final class org.macrofocus.kts/PointLocator { // org.macrofocus.kts/PointLocator|null[0]
+    constructor <init>(org.macrofocus.kts.geom/Geometry) // org.macrofocus.kts/PointLocator.<init>|<init>(org.macrofocus.kts.geom.Geometry){}[0]
+
+    final fun contains(kotlin/Double, kotlin/Double): kotlin/Boolean // org.macrofocus.kts/PointLocator.contains|contains(kotlin.Double;kotlin.Double){}[0]
+    final fun contains(org.macrofocus.kts.geom/Coordinate): kotlin/Boolean // org.macrofocus.kts/PointLocator.contains|contains(org.macrofocus.kts.geom.Coordinate){}[0]
+    final fun covers(kotlin/Double, kotlin/Double): kotlin/Boolean // org.macrofocus.kts/PointLocator.covers|covers(kotlin.Double;kotlin.Double){}[0]
+    final fun locate(kotlin/Double, kotlin/Double): kotlin/Int // org.macrofocus.kts/PointLocator.locate|locate(kotlin.Double;kotlin.Double){}[0]
+    final fun locate(org.macrofocus.kts.geom/Coordinate): kotlin/Int // org.macrofocus.kts/PointLocator.locate|locate(org.macrofocus.kts.geom.Coordinate){}[0]
+}
+
+final class org.macrofocus.kts/PolygonScope : org.macrofocus.kts/CoordinatesScope { // org.macrofocus.kts/PolygonScope|null[0]
+    final fun hole(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>) // org.macrofocus.kts/PolygonScope.hole|hole(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+    final fun hole(org.macrofocus.kts.geom/LinearRing) // org.macrofocus.kts/PolygonScope.hole|hole(org.macrofocus.kts.geom.LinearRing){}[0]
+    final fun shell(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>) // org.macrofocus.kts/PolygonScope.shell|shell(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+}
+
+final class org.macrofocus.kts/ScaleTranslate : org.macrofocus.kts/ViewTransform { // org.macrofocus.kts/ScaleTranslate|null[0]
+    constructor <init>(kotlin/Double, kotlin/Double, kotlin/Double = ..., kotlin/Double = ...) // org.macrofocus.kts/ScaleTranslate.<init>|<init>(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+
+    final val scaleX // org.macrofocus.kts/ScaleTranslate.scaleX|{}scaleX[0]
+        final fun <get-scaleX>(): kotlin/Double // org.macrofocus.kts/ScaleTranslate.scaleX.<get-scaleX>|<get-scaleX>(){}[0]
+    final val scaleY // org.macrofocus.kts/ScaleTranslate.scaleY|{}scaleY[0]
+        final fun <get-scaleY>(): kotlin/Double // org.macrofocus.kts/ScaleTranslate.scaleY.<get-scaleY>|<get-scaleY>(){}[0]
+    final val translateX // org.macrofocus.kts/ScaleTranslate.translateX|{}translateX[0]
+        final fun <get-translateX>(): kotlin/Double // org.macrofocus.kts/ScaleTranslate.translateX.<get-translateX>|<get-translateX>(){}[0]
+    final val translateY // org.macrofocus.kts/ScaleTranslate.translateY|{}translateY[0]
+        final fun <get-translateY>(): kotlin/Double // org.macrofocus.kts/ScaleTranslate.translateY.<get-translateY>|<get-translateY>(){}[0]
+
+    final fun transform(kotlin/Double, kotlin/Double, org.macrofocus.kts/MutableXY) // org.macrofocus.kts/ScaleTranslate.transform|transform(kotlin.Double;kotlin.Double;org.macrofocus.kts.MutableXY){}[0]
+
+    final object Companion { // org.macrofocus.kts/ScaleTranslate.Companion|null[0]
+        final fun fit(org.macrofocus.kts.geom/Envelope, kotlin/Double, kotlin/Double): org.macrofocus.kts/ScaleTranslate // org.macrofocus.kts/ScaleTranslate.Companion.fit|fit(org.macrofocus.kts.geom.Envelope;kotlin.Double;kotlin.Double){}[0]
+    }
+}
+
+open class org.macrofocus.kts/CoordinatesScope { // org.macrofocus.kts/CoordinatesScope|null[0]
+    final val size // org.macrofocus.kts/CoordinatesScope.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // org.macrofocus.kts/CoordinatesScope.size.<get-size>|<get-size>(){}[0]
+
+    final fun (org.macrofocus.kts.geom/Coordinate).unaryPlus() // org.macrofocus.kts/CoordinatesScope.unaryPlus|unaryPlus@org.macrofocus.kts.geom.Coordinate(){}[0]
+    final fun close() // org.macrofocus.kts/CoordinatesScope.close|close(){}[0]
+    final fun coordinate(org.macrofocus.kts.geom/Coordinate) // org.macrofocus.kts/CoordinatesScope.coordinate|coordinate(org.macrofocus.kts.geom.Coordinate){}[0]
+    final fun coordinates(org.macrofocus.kts.geom/CoordinateSequence) // org.macrofocus.kts/CoordinatesScope.coordinates|coordinates(org.macrofocus.kts.geom.CoordinateSequence){}[0]
+    final fun ordinates(kotlin/DoubleArray, kotlin/Int = ..., kotlin/Int = ...) // org.macrofocus.kts/CoordinatesScope.ordinates|ordinates(kotlin.DoubleArray;kotlin.Int;kotlin.Int){}[0]
+    final fun xy(kotlin/Double, kotlin/Double) // org.macrofocus.kts/CoordinatesScope.xy|xy(kotlin.Double;kotlin.Double){}[0]
+    final fun xy(kotlin/Int, kotlin/Int) // org.macrofocus.kts/CoordinatesScope.xy|xy(kotlin.Int;kotlin.Int){}[0]
+    final fun xym(kotlin/Double, kotlin/Double, kotlin/Double) // org.macrofocus.kts/CoordinatesScope.xym|xym(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun xyz(kotlin/Double, kotlin/Double, kotlin/Double) // org.macrofocus.kts/CoordinatesScope.xyz|xyz(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun xyzm(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.macrofocus.kts/CoordinatesScope.xyzm|xyzm(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+}
+
+open class org.macrofocus.kts/GeometryBuilder { // org.macrofocus.kts/GeometryBuilder|null[0]
+    constructor <init>(org.macrofocus.kts.geom/GeometryFactory) // org.macrofocus.kts/GeometryBuilder.<init>|<init>(org.macrofocus.kts.geom.GeometryFactory){}[0]
+
+    final val factory // org.macrofocus.kts/GeometryBuilder.factory|{}factory[0]
+        final fun <get-factory>(): org.macrofocus.kts.geom/GeometryFactory // org.macrofocus.kts/GeometryBuilder.factory.<get-factory>|<get-factory>(){}[0]
+
+    final fun box(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/GeometryBuilder.box|box(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun circle(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Int = ...): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/GeometryBuilder.circle|circle(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+    final fun geometryCollection(kotlin/Function1<org.macrofocus.kts/GeometryCollectionScope, kotlin/Unit>): org.macrofocus.kts.geom/GeometryCollection // org.macrofocus.kts/GeometryBuilder.geometryCollection|geometryCollection(kotlin.Function1<org.macrofocus.kts.GeometryCollectionScope,kotlin.Unit>){}[0]
+    final fun lineString(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/LineString // org.macrofocus.kts/GeometryBuilder.lineString|lineString(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+    final fun linearRing(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/LinearRing // org.macrofocus.kts/GeometryBuilder.linearRing|linearRing(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+    final fun multiLineString(kotlin/Function1<org.macrofocus.kts/MultiLineStringScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiLineString // org.macrofocus.kts/GeometryBuilder.multiLineString|multiLineString(kotlin.Function1<org.macrofocus.kts.MultiLineStringScope,kotlin.Unit>){}[0]
+    final fun multiPoint(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiPoint // org.macrofocus.kts/GeometryBuilder.multiPoint|multiPoint(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+    final fun multiPolygon(kotlin/Function1<org.macrofocus.kts/MultiPolygonScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiPolygon // org.macrofocus.kts/GeometryBuilder.multiPolygon|multiPolygon(kotlin.Function1<org.macrofocus.kts.MultiPolygonScope,kotlin.Unit>){}[0]
+    final fun point(kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Point // org.macrofocus.kts/GeometryBuilder.point|point(kotlin.Double;kotlin.Double){}[0]
+    final fun point(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/Point // org.macrofocus.kts/GeometryBuilder.point|point(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+    final fun point(kotlin/Int, kotlin/Int): org.macrofocus.kts.geom/Point // org.macrofocus.kts/GeometryBuilder.point|point(kotlin.Int;kotlin.Int){}[0]
+    final fun polygon(kotlin/Function1<org.macrofocus.kts/PolygonScope, kotlin/Unit>): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/GeometryBuilder.polygon|polygon(kotlin.Function1<org.macrofocus.kts.PolygonScope,kotlin.Unit>){}[0]
+    open fun <#A1: org.macrofocus.kts.geom/Geometry> emit(#A1): #A1 // org.macrofocus.kts/GeometryBuilder.emit|emit(0:0){0§<org.macrofocus.kts.geom.Geometry>}[0]
+}
+
+final object org.macrofocus.kts/EnvelopeSerializer : kotlinx.serialization/KSerializer<org.macrofocus.kts.geom/Envelope> { // org.macrofocus.kts/EnvelopeSerializer|null[0]
+    final val descriptor // org.macrofocus.kts/EnvelopeSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // org.macrofocus.kts/EnvelopeSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/EnvelopeSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, org.macrofocus.kts.geom/Envelope) // org.macrofocus.kts/EnvelopeSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;org.macrofocus.kts.geom.Envelope){}[0]
+}
+
+final object org.macrofocus.kts/GeoJson { // org.macrofocus.kts/GeoJson|null[0]
+    final fun featureFlow(kotlin/CharSequence, org.macrofocus.kts.geom/GeometryFactory = ..., kotlinx.coroutines/CoroutineDispatcher = ...): kotlinx.coroutines.flow/Flow<org.macrofocus.kts/Feature> // org.macrofocus.kts/GeoJson.featureFlow|featureFlow(kotlin.CharSequence;org.macrofocus.kts.geom.GeometryFactory;kotlinx.coroutines.CoroutineDispatcher){}[0]
+    final fun features(kotlin/CharSequence, org.macrofocus.kts.geom/GeometryFactory = ...): kotlin.sequences/Sequence<org.macrofocus.kts/Feature> // org.macrofocus.kts/GeoJson.features|features(kotlin.CharSequence;org.macrofocus.kts.geom.GeometryFactory){}[0]
+    final fun readFeatures(kotlin/CharSequence, org.macrofocus.kts.geom/GeometryFactory = ...): kotlin.collections/List<org.macrofocus.kts/Feature> // org.macrofocus.kts/GeoJson.readFeatures|readFeatures(kotlin.CharSequence;org.macrofocus.kts.geom.GeometryFactory){}[0]
+    final fun readGeometry(kotlin/CharSequence, org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry? // org.macrofocus.kts/GeoJson.readGeometry|readGeometry(kotlin.CharSequence;org.macrofocus.kts.geom.GeometryFactory){}[0]
+    final fun write(kotlin.collections/Iterable<org.macrofocus.kts/Feature>): kotlin/String // org.macrofocus.kts/GeoJson.write|write(kotlin.collections.Iterable<org.macrofocus.kts.Feature>){}[0]
+    final fun write(org.macrofocus.kts.geom/Geometry): kotlin/String // org.macrofocus.kts/GeoJson.write|write(org.macrofocus.kts.geom.Geometry){}[0]
+    final fun write(org.macrofocus.kts/Feature): kotlin/String // org.macrofocus.kts/GeoJson.write|write(org.macrofocus.kts.Feature){}[0]
+}
+
+final object org.macrofocus.kts/GeometryGeoJsonSerializer : kotlinx.serialization/KSerializer<org.macrofocus.kts.geom/Geometry> { // org.macrofocus.kts/GeometryGeoJsonSerializer|null[0]
+    final val descriptor // org.macrofocus.kts/GeometryGeoJsonSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // org.macrofocus.kts/GeometryGeoJsonSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/GeometryGeoJsonSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, org.macrofocus.kts.geom/Geometry) // org.macrofocus.kts/GeometryGeoJsonSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;org.macrofocus.kts.geom.Geometry){}[0]
+}
+
+final object org.macrofocus.kts/GeometryWktSerializer : kotlinx.serialization/KSerializer<org.macrofocus.kts.geom/Geometry> { // org.macrofocus.kts/GeometryWktSerializer|null[0]
+    final val descriptor // org.macrofocus.kts/GeometryWktSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // org.macrofocus.kts/GeometryWktSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/GeometryWktSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, org.macrofocus.kts.geom/Geometry) // org.macrofocus.kts/GeometryWktSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;org.macrofocus.kts.geom.Geometry){}[0]
+}
+
+final object org.macrofocus.kts/WebMercator : org.macrofocus.kts/ViewTransform { // org.macrofocus.kts/WebMercator|null[0]
+    final const val HALF_SIZE // org.macrofocus.kts/WebMercator.HALF_SIZE|{}HALF_SIZE[0]
+        final fun <get-HALF_SIZE>(): kotlin/Double // org.macrofocus.kts/WebMercator.HALF_SIZE.<get-HALF_SIZE>|<get-HALF_SIZE>(){}[0]
+    final const val MAX_LATITUDE // org.macrofocus.kts/WebMercator.MAX_LATITUDE|{}MAX_LATITUDE[0]
+        final fun <get-MAX_LATITUDE>(): kotlin/Double // org.macrofocus.kts/WebMercator.MAX_LATITUDE.<get-MAX_LATITUDE>|<get-MAX_LATITUDE>(){}[0]
+
+    final val inverse // org.macrofocus.kts/WebMercator.inverse|{}inverse[0]
+        final fun <get-inverse>(): org.macrofocus.kts/ViewTransform // org.macrofocus.kts/WebMercator.inverse.<get-inverse>|<get-inverse>(){}[0]
+
+    final fun transform(kotlin/Double, kotlin/Double, org.macrofocus.kts/MutableXY) // org.macrofocus.kts/WebMercator.transform|transform(kotlin.Double;kotlin.Double;org.macrofocus.kts.MutableXY){}[0]
+}
+
+final const val org.macrofocus.kts/EARTH_RADIUS // org.macrofocus.kts/EARTH_RADIUS|{}EARTH_RADIUS[0]
+    final fun <get-EARTH_RADIUS>(): kotlin/Double // org.macrofocus.kts/EARTH_RADIUS.<get-EARTH_RADIUS>|<get-EARTH_RADIUS>(){}[0]
+
+final val org.macrofocus.kts/DefaultGeometryFactory // org.macrofocus.kts/DefaultGeometryFactory|{}DefaultGeometryFactory[0]
+    final fun <get-DefaultGeometryFactory>(): org.macrofocus.kts.geom/GeometryFactory // org.macrofocus.kts/DefaultGeometryFactory.<get-DefaultGeometryFactory>|<get-DefaultGeometryFactory>(){}[0]
+final val org.macrofocus.kts/holes // org.macrofocus.kts/holes|@org.macrofocus.kts.geom.Polygon{}holes[0]
+    final fun (org.macrofocus.kts.geom/Polygon).<get-holes>(): kotlin.collections/List<org.macrofocus.kts.geom/LinearRing> // org.macrofocus.kts/holes.<get-holes>|<get-holes>@org.macrofocus.kts.geom.Polygon(){}[0]
+final val org.macrofocus.kts/parts // org.macrofocus.kts/parts|@org.macrofocus.kts.geom.Geometry{}parts[0]
+    final fun (org.macrofocus.kts.geom/Geometry).<get-parts>(): kotlin.collections/List<org.macrofocus.kts.geom/Geometry> // org.macrofocus.kts/parts.<get-parts>|<get-parts>@org.macrofocus.kts.geom.Geometry(){}[0]
+final val org.macrofocus.kts/rings // org.macrofocus.kts/rings|@org.macrofocus.kts.geom.Polygon{}rings[0]
+    final fun (org.macrofocus.kts.geom/Polygon).<get-rings>(): kotlin.collections/List<org.macrofocus.kts.geom/LinearRing> // org.macrofocus.kts/rings.<get-rings>|<get-rings>@org.macrofocus.kts.geom.Polygon(){}[0]
+
+final fun (kotlin.collections/Iterable<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/envelope(): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/envelope|envelope@kotlin.collections.Iterable<org.macrofocus.kts.geom.Geometry>(){}[0]
+final fun (kotlin.collections/Iterable<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/toGeometry(org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/toGeometry|toGeometry@kotlin.collections.Iterable<org.macrofocus.kts.geom.Geometry>(org.macrofocus.kts.geom.GeometryFactory){}[0]
+final fun (kotlin.collections/Iterable<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/toGeometryCollection(org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/GeometryCollection // org.macrofocus.kts/toGeometryCollection|toGeometryCollection@kotlin.collections.Iterable<org.macrofocus.kts.geom.Geometry>(org.macrofocus.kts.geom.GeometryFactory){}[0]
+final fun (kotlin.collections/Iterable<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/unionAll(): org.macrofocus.kts.geom/Geometry? // org.macrofocus.kts/unionAll|unionAll@kotlin.collections.Iterable<org.macrofocus.kts.geom.Geometry>(){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/component1(): kotlin/Double // org.macrofocus.kts/component1|component1@org.macrofocus.kts.geom.Coordinate(){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/component2(): kotlin/Double // org.macrofocus.kts/component2|component2@org.macrofocus.kts.geom.Coordinate(){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/component3(): kotlin/Double // org.macrofocus.kts/component3|component3@org.macrofocus.kts.geom.Coordinate(){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/minus(org.macrofocus.kts.geom/Coordinate): org.macrofocus.kts.geom/Coordinate // org.macrofocus.kts/minus|minus@org.macrofocus.kts.geom.Coordinate(org.macrofocus.kts.geom.Coordinate){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/plus(org.macrofocus.kts.geom/Coordinate): org.macrofocus.kts.geom/Coordinate // org.macrofocus.kts/plus|plus@org.macrofocus.kts.geom.Coordinate(org.macrofocus.kts.geom.Coordinate){}[0]
+final fun (org.macrofocus.kts.geom/Coordinate).org.macrofocus.kts/times(kotlin/Double): org.macrofocus.kts.geom/Coordinate // org.macrofocus.kts/times|times@org.macrofocus.kts.geom.Coordinate(kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/CoordinateSequenceFactory).org.macrofocus.kts/sequence(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/CoordinateSequence // org.macrofocus.kts/sequence|sequence@org.macrofocus.kts.geom.CoordinateSequenceFactory(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/and(org.macrofocus.kts.geom/Envelope): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/and|and@org.macrofocus.kts.geom.Envelope(org.macrofocus.kts.geom.Envelope){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/component1(): kotlin/Double // org.macrofocus.kts/component1|component1@org.macrofocus.kts.geom.Envelope(){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/component2(): kotlin/Double // org.macrofocus.kts/component2|component2@org.macrofocus.kts.geom.Envelope(){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/component3(): kotlin/Double // org.macrofocus.kts/component3|component3@org.macrofocus.kts.geom.Envelope(){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/component4(): kotlin/Double // org.macrofocus.kts/component4|component4@org.macrofocus.kts.geom.Envelope(){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/contains(org.macrofocus.kts.geom/Coordinate): kotlin/Boolean // org.macrofocus.kts/contains|contains@org.macrofocus.kts.geom.Envelope(org.macrofocus.kts.geom.Coordinate){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/plus(org.macrofocus.kts.geom/Envelope): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/plus|plus@org.macrofocus.kts.geom.Envelope(org.macrofocus.kts.geom.Envelope){}[0]
+final fun (org.macrofocus.kts.geom/Envelope).org.macrofocus.kts/toGeometry(org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/toGeometry|toGeometry@org.macrofocus.kts.geom.Envelope(org.macrofocus.kts.geom.GeometryFactory){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/and(org.macrofocus.kts.geom/Geometry): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/and|and@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/buffer(kotlin/Double, kotlin/Function1<org.macrofocus.kts/BufferScope, kotlin/Unit>): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/buffer|buffer@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Function1<org.macrofocus.kts.BufferScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/bufferMeters(kotlin/Double, kotlin/Function1<org.macrofocus.kts/BufferScope, kotlin/Unit> = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/bufferMeters|bufferMeters@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Function1<org.macrofocus.kts.BufferScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/coordinateSequences(): kotlin.collections/List<org.macrofocus.kts.geom/CoordinateSequence> // org.macrofocus.kts/coordinateSequences|coordinateSequences@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/distanceTo(kotlin/Double, kotlin/Double, kotlin/Double = ...): kotlin/Double // org.macrofocus.kts/distanceTo|distanceTo@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/emitPath(org.macrofocus.kts/PathSink, org.macrofocus.kts/ViewTransform? = ..., kotlin/Double = ..., org.macrofocus.kts.geom/Envelope? = ...): kotlin/Int // org.macrofocus.kts/emitPath|emitPath@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.PathSink;org.macrofocus.kts.ViewTransform?;kotlin.Double;org.macrofocus.kts.geom.Envelope?){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/equalsNormalized(org.macrofocus.kts.geom/Geometry, kotlin/Double = ...): kotlin/Boolean // org.macrofocus.kts/equalsNormalized|equalsNormalized@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/fixed(kotlin/Boolean = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/fixed|fixed@org.macrofocus.kts.geom.Geometry(kotlin.Boolean){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/flatten(): kotlin.collections/List<org.macrofocus.kts.geom/Geometry> // org.macrofocus.kts/flatten|flatten@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/fromWebMercator(): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/fromWebMercator|fromWebMercator@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/geodesicArea(): kotlin/Double // org.macrofocus.kts/geodesicArea|geodesicArea@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/geodesicLength(): kotlin/Double // org.macrofocus.kts/geodesicLength|geodesicLength@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/get(kotlin/Int): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/get|get@org.macrofocus.kts.geom.Geometry(kotlin.Int){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/iterator(): kotlin.collections/Iterator<org.macrofocus.kts.geom/Geometry> // org.macrofocus.kts/iterator|iterator@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/labelPoint(kotlin/Double = ...): org.macrofocus.kts.geom/Point? // org.macrofocus.kts/labelPoint|labelPoint@org.macrofocus.kts.geom.Geometry(kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/minus(org.macrofocus.kts.geom/Geometry): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/minus|minus@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/or(org.macrofocus.kts.geom/Geometry): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/or|or@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/plus(org.macrofocus.kts.geom/Geometry): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/plus|plus@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/pointLocator(): org.macrofocus.kts/PointLocator // org.macrofocus.kts/pointLocator|pointLocator@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/prepare(): org.macrofocus.kts.geom.prep/PreparedGeometry // org.macrofocus.kts/prepare|prepare@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/project(org.macrofocus.kts/ViewTransform): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/project|project@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.ViewTransform){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/rotated(kotlin/Double, kotlin/Double = ..., kotlin/Double = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/rotated|rotated@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/scaled(kotlin/Double, kotlin/Double = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/scaled|scaled@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/shapeDistance(org.macrofocus.kts.geom/Geometry): kotlin/Double // org.macrofocus.kts/shapeDistance|shapeDistance@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/simplify(kotlin/Double, kotlin/Boolean = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/simplify|simplify@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Boolean){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/splitAtAntimeridian(): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/splitAtAntimeridian|splitAtAntimeridian@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/toGeoJson(): kotlin/String // org.macrofocus.kts/toGeoJson|toGeoJson@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/toPackedPath(org.macrofocus.kts/ViewTransform? = ..., kotlin/Double = ..., org.macrofocus.kts.geom/Envelope? = ...): org.macrofocus.kts/PackedPath // org.macrofocus.kts/toPackedPath|toPackedPath@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.ViewTransform?;kotlin.Double;org.macrofocus.kts.geom.Envelope?){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/toWebMercator(): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/toWebMercator|toWebMercator@org.macrofocus.kts.geom.Geometry(){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/toWkt(kotlin/Boolean = ...): kotlin/String // org.macrofocus.kts/toWkt|toWkt@org.macrofocus.kts.geom.Geometry(kotlin.Boolean){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/transform(kotlin/Function1<org.macrofocus.kts.geom.util/AffineTransformation, kotlin/Unit>): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/transform|transform@org.macrofocus.kts.geom.Geometry(kotlin.Function1<org.macrofocus.kts.geom.util.AffineTransformation,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/transformCoordinates(kotlin/Function1<org.macrofocus.kts/MutableXY, kotlin/Unit>): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/transformCoordinates|transformCoordinates@org.macrofocus.kts.geom.Geometry(kotlin.Function1<org.macrofocus.kts.MutableXY,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/translated(kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/translated|translated@org.macrofocus.kts.geom.Geometry(kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/xor(org.macrofocus.kts.geom/Geometry): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/xor|xor@org.macrofocus.kts.geom.Geometry(org.macrofocus.kts.geom.Geometry){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/box(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/box|box@org.macrofocus.kts.geom.GeometryFactory(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/circle(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Int = ...): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/circle|circle@org.macrofocus.kts.geom.GeometryFactory(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Int){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/geometryCollection(kotlin/Function1<org.macrofocus.kts/GeometryCollectionScope, kotlin/Unit>): org.macrofocus.kts.geom/GeometryCollection // org.macrofocus.kts/geometryCollection|geometryCollection@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.GeometryCollectionScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/lineString(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/LineString // org.macrofocus.kts/lineString|lineString@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/linearRing(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/LinearRing // org.macrofocus.kts/linearRing|linearRing@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/multiLineString(kotlin/Function1<org.macrofocus.kts/MultiLineStringScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiLineString // org.macrofocus.kts/multiLineString|multiLineString@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.MultiLineStringScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/multiPoint(kotlin/Function1<org.macrofocus.kts/CoordinatesScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiPoint // org.macrofocus.kts/multiPoint|multiPoint@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.CoordinatesScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/multiPolygon(kotlin/Function1<org.macrofocus.kts/MultiPolygonScope, kotlin/Unit>): org.macrofocus.kts.geom/MultiPolygon // org.macrofocus.kts/multiPolygon|multiPolygon@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.MultiPolygonScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/point(kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Point // org.macrofocus.kts/point|point@org.macrofocus.kts.geom.GeometryFactory(kotlin.Double;kotlin.Double){}[0]
+final fun (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/polygon(kotlin/Function1<org.macrofocus.kts/PolygonScope, kotlin/Unit>): org.macrofocus.kts.geom/Polygon // org.macrofocus.kts/polygon|polygon@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.PolygonScope,kotlin.Unit>){}[0]
+final fun (org.macrofocus.kts/ViewTransform).org.macrofocus.kts/then(org.macrofocus.kts/ViewTransform): org.macrofocus.kts/ViewTransform // org.macrofocus.kts/then|then@org.macrofocus.kts.ViewTransform(org.macrofocus.kts.ViewTransform){}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines.flow/Flow<#A>).org.macrofocus.kts/locateIn(org.macrofocus.kts/RegionLocator<#B>, kotlin/Double = ..., kotlin/Function1<#A, kotlin/Double>, kotlin/Function1<#A, kotlin/Double>): kotlinx.coroutines.flow/Flow<kotlin/Pair<#A, #B?>> // org.macrofocus.kts/locateIn|locateIn@kotlinx.coroutines.flow.Flow<0:0>(org.macrofocus.kts.RegionLocator<0:1>;kotlin.Double;kotlin.Function1<0:0,kotlin.Double>;kotlin.Function1<0:0,kotlin.Double>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> org.macrofocus.kts/spatialJoin(kotlin.collections/List<#A>, kotlin.collections/List<#B>, org.macrofocus.kts/SpatialPredicate = ..., kotlin/Function1<#A, org.macrofocus.kts.geom/Geometry?>, kotlin/Function1<#B, org.macrofocus.kts.geom/Geometry?>): kotlin.collections/List<kotlin/Pair<#A, #B>> // org.macrofocus.kts/spatialJoin|spatialJoin(kotlin.collections.List<0:0>;kotlin.collections.List<0:1>;org.macrofocus.kts.SpatialPredicate;kotlin.Function1<0:0,org.macrofocus.kts.geom.Geometry?>;kotlin.Function1<0:1,org.macrofocus.kts.geom.Geometry?>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> org.macrofocus.kts/spatialJoinFlow(kotlin.collections/List<#A>, kotlin.collections/List<#B>, org.macrofocus.kts/SpatialPredicate = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ..., kotlin/Function1<#A, org.macrofocus.kts.geom/Geometry?>, kotlin/Function1<#B, org.macrofocus.kts.geom/Geometry?>): kotlinx.coroutines.flow/Flow<kotlin/Pair<#A, #B>> // org.macrofocus.kts/spatialJoinFlow|spatialJoinFlow(kotlin.collections.List<0:0>;kotlin.collections.List<0:1>;org.macrofocus.kts.SpatialPredicate;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int;kotlin.Function1<0:0,org.macrofocus.kts.geom.Geometry?>;kotlin.Function1<0:1,org.macrofocus.kts.geom.Geometry?>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> org.macrofocus.kts/hprTree(kotlin/Int = ...): org.macrofocus.kts/TypedSpatialIndex<#A> // org.macrofocus.kts/hprTree|hprTree(kotlin.Int){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> org.macrofocus.kts/quadtree(): org.macrofocus.kts/TypedSpatialIndex<#A> // org.macrofocus.kts/quadtree|quadtree(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> org.macrofocus.kts/strTree(kotlin/Int = ...): org.macrofocus.kts/TypedSpatialIndex<#A> // org.macrofocus.kts/strTree|strTree(kotlin.Int){0§<kotlin.Any?>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry, #B: org.macrofocus.kts.geom/Geometry> org.macrofocus.kts/spatialJoin(kotlin.collections/List<#A>, kotlin.collections/List<#B>, org.macrofocus.kts/SpatialPredicate = ...): kotlin.collections/List<kotlin/Pair<#A, #B>> // org.macrofocus.kts/spatialJoin|spatialJoin(kotlin.collections.List<0:0>;kotlin.collections.List<0:1>;org.macrofocus.kts.SpatialPredicate){0§<org.macrofocus.kts.geom.Geometry>;1§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry> (#A).org.macrofocus.kts/withUserData(kotlin/Any?): #A // org.macrofocus.kts/withUserData|withUserData@0:0(kotlin.Any?){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry> (kotlin.collections/Iterable<#A>).org.macrofocus.kts/filterIntersecting(org.macrofocus.kts.geom/Geometry): kotlin.collections/List<#A> // org.macrofocus.kts/filterIntersecting|filterIntersecting@kotlin.collections.Iterable<0:0>(org.macrofocus.kts.geom.Geometry){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry> (kotlin.collections/Iterable<#A>).org.macrofocus.kts/toPackedRTree(kotlin/Int = ...): org.macrofocus.kts/PackedRTree<#A> // org.macrofocus.kts/toPackedRTree|toPackedRTree@kotlin.collections.Iterable<0:0>(kotlin.Int){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry> (kotlin.collections/Iterable<#A>).org.macrofocus.kts/toRegionLocator(): org.macrofocus.kts/RegionLocator<#A> // org.macrofocus.kts/toRegionLocator|toRegionLocator@kotlin.collections.Iterable<0:0>(){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun <#A: org.macrofocus.kts.geom/Geometry> (org.macrofocus.kts/TypedSpatialIndex<#A>).org.macrofocus.kts/insert(#A) // org.macrofocus.kts/insert|insert@org.macrofocus.kts.TypedSpatialIndex<0:0>(0:0){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final fun org.macrofocus.kts/envelope(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/envelope|envelope(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun org.macrofocus.kts/geoEnvelopeAround(kotlin/Double, kotlin/Double, kotlin/Double): org.macrofocus.kts.geom/Envelope // org.macrofocus.kts/geoEnvelopeAround|geoEnvelopeAround(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun org.macrofocus.kts/geometryFactory(kotlin/Int = ..., org.macrofocus.kts.geom/PrecisionModel = ..., org.macrofocus.kts/CoordinateStorage = ...): org.macrofocus.kts.geom/GeometryFactory // org.macrofocus.kts/geometryFactory|geometryFactory(kotlin.Int;org.macrofocus.kts.geom.PrecisionModel;org.macrofocus.kts.CoordinateStorage){}[0]
+final fun org.macrofocus.kts/haversineDistance(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double): kotlin/Double // org.macrofocus.kts/haversineDistance|haversineDistance(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+final fun org.macrofocus.kts/normalizeLongitude(kotlin/Double): kotlin/Double // org.macrofocus.kts/normalizeLongitude|normalizeLongitude(kotlin.Double){}[0]
+final fun org.macrofocus.kts/wkb(kotlin/ByteArray, org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/wkb|wkb(kotlin.ByteArray;org.macrofocus.kts.geom.GeometryFactory){}[0]
+final fun org.macrofocus.kts/wkbHex(kotlin/String, org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/wkbHex|wkbHex(kotlin.String;org.macrofocus.kts.geom.GeometryFactory){}[0]
+final fun org.macrofocus.kts/wkt(kotlin/String, org.macrofocus.kts.geom/GeometryFactory = ...): org.macrofocus.kts.geom/Geometry // org.macrofocus.kts/wkt|wkt(kotlin.String;org.macrofocus.kts.geom.GeometryFactory){}[0]
+final inline fun (org.macrofocus.kts.geom/CoordinateSequence).org.macrofocus.kts/forEachXY(kotlin/Function2<kotlin/Double, kotlin/Double, kotlin/Unit>) // org.macrofocus.kts/forEachXY|forEachXY@org.macrofocus.kts.geom.CoordinateSequence(kotlin.Function2<kotlin.Double,kotlin.Double,kotlin.Unit>){}[0]
+final inline fun (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/forEachXY(kotlin/Function2<kotlin/Double, kotlin/Double, kotlin/Unit>) // org.macrofocus.kts/forEachXY|forEachXY@org.macrofocus.kts.geom.Geometry(kotlin.Function2<kotlin.Double,kotlin.Double,kotlin.Unit>){}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (org.macrofocus.kts/PackedRTree<#A>).org.macrofocus.kts/join(org.macrofocus.kts/PackedRTree<#B>, kotlin/Function2<#A, #B, kotlin/Unit>) // org.macrofocus.kts/join|join@org.macrofocus.kts.PackedRTree<0:0>(org.macrofocus.kts.PackedRTree<0:1>;kotlin.Function2<0:0,0:1,kotlin.Unit>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (kotlin.collections/Iterable<#A>).org.macrofocus.kts/toPackedRTree(kotlin/Int = ..., kotlin/Function1<#A, org.macrofocus.kts.geom/Envelope>): org.macrofocus.kts/PackedRTree<#A> // org.macrofocus.kts/toPackedRTree|toPackedRTree@kotlin.collections.Iterable<0:0>(kotlin.Int;kotlin.Function1<0:0,org.macrofocus.kts.geom.Envelope>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (org.macrofocus.kts.geom/GeometryFactory).org.macrofocus.kts/build(kotlin/Function1<org.macrofocus.kts/GeometryBuilder, #A>): #A // org.macrofocus.kts/build|build@org.macrofocus.kts.geom.GeometryFactory(kotlin.Function1<org.macrofocus.kts.GeometryBuilder,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> org.macrofocus.kts/geometry(org.macrofocus.kts.geom/GeometryFactory = ..., kotlin/Function1<org.macrofocus.kts/GeometryBuilder, #A>): #A // org.macrofocus.kts/geometry|geometry(org.macrofocus.kts.geom.GeometryFactory;kotlin.Function1<org.macrofocus.kts.GeometryBuilder,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/userData(): #A? // org.macrofocus.kts/userData|userData@org.macrofocus.kts.geom.Geometry(){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified org.macrofocus.kts.geom/Geometry> (org.macrofocus.kts.geom/Geometry).org.macrofocus.kts/extract(): kotlin.collections/List<#A> // org.macrofocus.kts/extract|extract@org.macrofocus.kts.geom.Geometry(){0§<org.macrofocus.kts.geom.Geometry>}[0]
+final suspend fun (kotlin.collections/Collection<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/unionAllConcurrently(kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ...): org.macrofocus.kts.geom/Geometry? // org.macrofocus.kts/unionAllConcurrently|unionAllConcurrently@kotlin.collections.Collection<org.macrofocus.kts.geom.Geometry>(kotlinx.coroutines.CoroutineDispatcher;kotlin.Int){}[0]
+final suspend fun (kotlin.collections/List<org.macrofocus.kts.geom/Geometry>).org.macrofocus.kts/toPackedPaths(org.macrofocus.kts/ViewTransform? = ..., kotlin/Double = ..., org.macrofocus.kts.geom/Envelope? = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ...): kotlin.collections/List<org.macrofocus.kts/PackedPath> // org.macrofocus.kts/toPackedPaths|toPackedPaths@kotlin.collections.List<org.macrofocus.kts.geom.Geometry>(org.macrofocus.kts.ViewTransform?;kotlin.Double;org.macrofocus.kts.geom.Envelope?;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int){}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> org.macrofocus.kts/spatialJoinConcurrently(kotlin.collections/List<#A>, kotlin.collections/List<#B>, org.macrofocus.kts/SpatialPredicate = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ..., kotlin/Function1<#A, org.macrofocus.kts.geom/Geometry?>, kotlin/Function1<#B, org.macrofocus.kts.geom/Geometry?>): kotlin.collections/List<kotlin/Pair<#A, #B>> // org.macrofocus.kts/spatialJoinConcurrently|spatialJoinConcurrently(kotlin.collections.List<0:0>;kotlin.collections.List<0:1>;org.macrofocus.kts.SpatialPredicate;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int;kotlin.Function1<0:0,org.macrofocus.kts.geom.Geometry?>;kotlin.Function1<0:1,org.macrofocus.kts.geom.Geometry?>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

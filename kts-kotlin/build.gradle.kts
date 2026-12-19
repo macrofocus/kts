@@ -29,6 +29,14 @@ version = "0.31.0"
 val ktsTargetiOS = (project.findProperty("ktsTargetiOS") as String?)?.toBoolean() ?: false
 
 kotlin {
+    // The public API in api/ (the JVM's and the klibs' of every target), checked by the check task: a change to it shows
+    // in the dump, which ./gradlew updateKotlinAbi updates (with the iOS targets, on by default in kts) (README.md, "Building and testing")
+    // Only with the iOS targets, which the dumps list: the Macrofocus superproject, which builds this module without them
+    // unless asked, does not check it
+    if (ktsTargetiOS) {
+        @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+        abiValidation()
+    }
     jvm {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
