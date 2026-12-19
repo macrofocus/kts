@@ -51,4 +51,10 @@ subprojects {
         }
     }
     apply(from = rootProject.file("gradle/publishing.gradle.kts"))
+    // The CycloneDX SBOM of each publication, published beside it (classifier cyclonedx). EDL 1.0 is the BSD 3-Clause
+    // licence, which SPDX names so
+    extra["sbomLicenseExpression"] = "EPL-2.0 OR BSD-3-Clause"
+    extra["sbomWebsite"] = "https://kts.macrofocus.org/"
+    extra["sbomVcs"] = "https://github.com/macrofocus/kts"
+    apply(from = rootProject.file("gradle/sbom.gradle.kts"))
 }

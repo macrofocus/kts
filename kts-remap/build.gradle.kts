@@ -93,3 +93,8 @@ publishing {
     }
 }
 apply(from = rootDir.resolve("../gradle/publishing.gradle.kts"))
+// The CycloneDX SBOM of the library (pluginMaven: ASM, which the -cli jar bundles), published beside it
+extra["sbomLicenseExpression"] = "EPL-2.0 OR BSD-3-Clause"
+extra["sbomWebsite"] = "https://kts.macrofocus.org/"
+extra["sbomVcs"] = "https://github.com/macrofocus/kts"
+apply(from = rootDir.resolve("../gradle/sbom.gradle.kts"))

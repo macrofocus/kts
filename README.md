@@ -298,6 +298,10 @@ taken from `signingInMemoryKey` (and `signingInMemoryKeyPassword`), as a CI give
 `ORG_GRADLE_PROJECT_signingInMemoryKey`, or else through `gpg` from `signing.gnupg.keyName`, `signing.gnupg.passphrase`
 and `signing.gnupg.homeDir`. Without a key nothing is signed, which `publishToMavenLocal` accepts and Central does not.
 
+Beside every artifact is also its SBOM, `<artifact>-<version>-cyclonedx.json` (CycloneDX 1.6, `gradle/sbom.gradle.kts`):
+the dependencies that publication brings to its users, for each target its own (`./gradlew cyclonedxPublicationBoms`
+writes them to `build/reports/cyclonedx-publications/`).
+
 `publishToMavenCentral` uploads a deployment per build (kts, kts-remap) that waits, validated, in
 <https://central.sonatype.com/publishing/deployments> until *Publish* is pressed there (or *Drop*);
 `publishAndReleaseToMavenCentral` publishes it without asking.
