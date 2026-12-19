@@ -10,11 +10,14 @@ pluginManagement {
     val kotlinVersion: String by settings
     val dokkaVersion: String by settings
     val versionsVersion: String by settings
+    val mavenPublishVersion: String by settings
 
     plugins {
         kotlin("multiplatform") version kotlinVersion apply false
         id("org.jetbrains.dokka") version dokkaVersion apply false
         id("io.github.ben-manes.versions") version versionsVersion apply false
+        // Maven Central (build.gradle.kts, README.md "Publishing")
+        id("com.vanniktech.maven.publish.base") version mavenPublishVersion apply false
     }
 }
 
