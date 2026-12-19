@@ -11,6 +11,7 @@
 package org.macrofocus.kts.algorithm
 
 import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.legacy.JvmThrows
 import org.macrofocus.kts.legacy.Math
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmField
@@ -118,7 +119,7 @@ class HCoordinate {
         return a
     }
 
-    @get:Throws(NotRepresentableException::class)
+    @get:JvmThrows(NotRepresentableException::class)
     val coordinate: Coordinate
         get() {
             val p = Coordinate()
