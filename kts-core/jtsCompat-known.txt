@@ -4,18 +4,18 @@
 # jtsCompat reports the lines that are no longer needed: remove them as KTS catches up.
 
 # JTS's unit tests that fail only with kts-core
-unit *(org.locationtech.jts.util.PriorityQueueTest) # util.PriorityQueue is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.index.strtree.SIRtreeTest) # SIRtree is final in KTS: the test subclasses it (jvmTestTodo)
-unit *(org.locationtech.jts.awt.PolygonShapeTest) # the AWT classes (ShapeWriter) are not ported (jvmTestTodo)
-unit *(org.locationtech.jts.linearref.LinearLocationTest) # uses LocationIndexedLine, which is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.linearref.LocationIndexedLineTest) # LocationIndexedLine is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.GMLReaderTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticLineStringTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticMultiLineStringTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticMultiPointTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticMultiPolygonTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticPointTest) # GMLReader is not ported (jvmTestTodo)
-unit *(org.locationtech.jts.io.gml2.StaticPolygonTest) # GMLReader is not ported (jvmTestTodo)
+unit *(org.locationtech.jts.util.PriorityQueueTest) # util.PriorityQueue is not ported
+unit *(org.locationtech.jts.index.strtree.SIRtreeTest) # SIRtree is final in KTS: the test subclasses it
+unit *(org.locationtech.jts.awt.PolygonShapeTest) # the AWT classes (ShapeWriter) are not ported
+unit *(org.locationtech.jts.linearref.LinearLocationTest) # uses LocationIndexedLine, which is not ported
+unit *(org.locationtech.jts.linearref.LocationIndexedLineTest) # LocationIndexedLine is not ported
+unit *(org.locationtech.jts.io.gml2.GMLReaderTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticLineStringTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticMultiLineStringTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticMultiPointTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticMultiPolygonTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticPointTest) # GMLReader is not ported
+unit *(org.locationtech.jts.io.gml2.StaticPolygonTest) # GMLReader is not ported
 unit testToArray(org.locationtech.jts.algorithm.ConvexHullTest) # ConvexHull.toCoordinateArray(Stack), protected in JTS, is missing
 
 # The API of jts-core that KTS lacks or declares differently (JtsApiCompat)
