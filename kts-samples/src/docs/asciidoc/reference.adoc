@@ -65,7 +65,7 @@ The releases of KTS on the Maven repository of Macrofocus, with what changed in 
 |===
 | Version | Date | Changes
 
-| 0.31.0 | not yet published | `GeometryExtracter` ported. On the JVM, JTS' protected and public fields are fields beside its getters and setters (`Geometry.factory`, `AbstractSTRtree.root`, the labels of the graphs…), so that code compiled against JTS that reads them links; `GeometryFactory.createPolygon` and `coordinateSequenceFactory` open and `CoordinateSequences` a class, for GeoTools. `HCoordinate(HCoordinate, HCoordinate)` fixed.
+| 0.31.0 | 2026-12 | `GeometryExtracter` ported. On the JVM, JTS' protected and public fields are fields beside its getters and setters (`Geometry.factory`, `AbstractSTRtree.root`, the labels of the graphs…), so that code compiled against JTS that reads them links; `GeometryFactory.createPolygon` and `coordinateSequenceFactory` open and `CoordinateSequences` a class, for GeoTools. `HCoordinate(HCoordinate, HCoordinate)` fixed.
 | 0.30.0 | 2026-12 | `kts-core` in `org.macrofocus.kts` (JTS' subpackages and class names, `org.locationtech.jts.geom` is `org.macrofocus.kts.geom`): imports change. `kts-remap` (Gradle plugin and command line) runs libraries compiled against JTS on KTS. `jtsCompat` on JTS' own unit tests and XML suite, and on its API. `IsSimpleOp` of a multipoint with an empty element fixed.
 
 | 0.23.0 | 2026-11-27 | `kts-kotlin` published; iOS targets (from source); `TreeSet.higher`/`lower` and `Math.round(NaN)` off the JVM fixed, so that polygons with holes are handled in the browser and natively.

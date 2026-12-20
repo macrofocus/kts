@@ -4,7 +4,7 @@ KTS Release Notes
 Group `org.macrofocus`. From 0.31.0 on Maven Central (and in `https://maven.macrofocus.com/releases`); 0.30.0 and
 earlier only in `https://maven.macrofocus.com/releases`.
 
-## 0.31.0 (not yet published)
+## 0.31.0 (2026-12-20)
 
 - `GeometryExtracter` (`org.macrofocus.kts.geom.util`) is ported, on every target. It extracts the components of a
   geometry by type name, such as `Geometry.TYPENAME_LINESTRING`. On the JVM it also has JTS's deprecated constructor
@@ -29,6 +29,10 @@ earlier only in `https://maven.macrofocus.com/releases`.
   object: Kotlin code that imported its functions one by one imports them from `CoordinateSequences.Companion`.
 - **Fixed**: `HCoordinate(HCoordinate, HCoordinate)` read the other coordinates divided by `w` rather than their
   homogeneous values, as JTS does, which gave wrong results when `w` was not 1.
+- **Fixed in kts-remap**: a JVM target of Kotlin Multiplatform could not depend on a Java (or `kotlin("jvm")`) project
+  of the same build. Its runtime classpath failed with "cannot choose between the following variants" (`classes`,
+  `resources`): the plugin marked jars as not remapped, but not these directories. Now the project's jar, remapped,
+  is used.
 
 ## 0.30.0 (2026-12-16)
 

@@ -8,7 +8,7 @@ Macrofocus GmbH
 :unnumbered:
 :experimental:
 :source-highlighter: rouge
-:kts-version: 0.30.0
+:kts-version: 0.31.0
 :jts-version: 1.20.0
 :repository: https://maven.macrofocus.com/releases
 // The samples the guide includes: kts-samples and kts-samples-jvm of the kts repository (the website gives its own)
