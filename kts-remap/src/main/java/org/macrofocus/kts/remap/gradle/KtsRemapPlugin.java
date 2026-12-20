@@ -25,6 +25,9 @@ public class KtsRemapPlugin implements Plugin<Project> {
     /** {@code true} on the jars the transform produced, {@code false} on every other jar. */
     public static final Attribute<Boolean> REMAPPED = Attribute.of("org.macrofocus.kts.remapped", Boolean.class);
 
+    // The configurations of a Java project whose secondary variants (classes, resources) are its directories
+    private static final java.util.Set<String> ELEMENTS = java.util.Set.of("apiElements", "runtimeElements");
+
     @Override
     public void apply(Project project) {
         KtsRemapExtension extension = project.getExtensions().create("ktsRemap", KtsRemapExtension.class, project);
@@ -37,6 +40,13 @@ public class KtsRemapPlugin implements Plugin<Project> {
         project.getDependencies().getArtifactTypes()
                 .matching(type -> ArtifactTypeDefinition.JAR_TYPE.equals(type.getName()))
                 .configureEach(type -> type.getAttributes().attribute(REMAPPED, false));
+        // The class and resource directories of a Java project (the secondary variants classes and resources of its
+        // apiElements and runtimeElements) are not remapped either. Left without the attribute, both match a runtime
+        // classpath of Kotlin Multiplatform as they are (it does not ask for jars), which then cannot choose between
+        // them; marked, the project's jar, remapped, is the only match. The registry of artifact types does not reach
+        // them (they name their type themselves): marked on the variants
+        project.getConfigurations().matching(c -> ELEMENTS.contains(c.getName())).configureEach(c ->
+                c.getOutgoing().getVariants().configureEach(v -> v.getAttributes().attribute(REMAPPED, false)));
         project.getDependencies().registerTransform(JtsToKtsTransform.class, spec -> {
             spec.getFrom().attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.JAR_TYPE)
                     .attribute(REMAPPED, false);
