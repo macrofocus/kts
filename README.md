@@ -168,7 +168,7 @@ The task also compares the API of jts-core with that of KTS as the JVM links it:
 finality and serialized forms. It fails on any test that fails only with KTS, and on any API difference, unless
 [`kts-core/jtsCompat-known.txt`](kts-core/jtsCompat-known.txt) lists it with a reason.
 
-With 0.30.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,083; all
+With 0.31.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,086; all
 of the difference is listed as known. These are the known differences:
 
 - **Final classes and methods** (556). They are final in KTS, as is Kotlin's default, but open in JTS, so a subclass
