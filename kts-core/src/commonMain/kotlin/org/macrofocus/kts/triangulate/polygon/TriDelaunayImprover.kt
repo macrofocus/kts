@@ -16,6 +16,7 @@ import org.macrofocus.kts.algorithm.Orientation
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.triangulate.quadedge.TrianglePredicate
 import org.macrofocus.kts.triangulate.tri.Tri
+import kotlin.math.max
 
 /**
  * Improves the quality of a triangulation of [Tri]s via
@@ -28,8 +29,14 @@ import org.macrofocus.kts.triangulate.tri.Tri
 internal class TriDelaunayImprover private constructor(triList: List<Tri>) {
     private val triList: List<Tri>
 
+    // the number of flips done when each tri was last changed by one, and when its last scan started (-1 if there was none)
+    private val changed: IntArray = IntArray(triList.size)
+    private val scanned: IntArray = IntArray(triList.size) { -1 }
+    private var flipCount = 0
+
     init {
         this.triList = triList
+        for (i in triList.indices) triList[i].index = i
     }
 
     private fun improve() {
@@ -54,14 +61,15 @@ internal class TriDelaunayImprover private constructor(triList: List<Tri>) {
         var improveCount = 0
         for (i in 0 until triList.size - 1) {
             val tri: Tri = triList[i]
+            val startFlipCount = flipCount
             for (j in 0..2) {
                 //Tri neighb = tri.getAdjacent(j);
                 //tri.validateAdjacent(j);
                 if (improveNonDelaunay(tri, j)) {
-                    // TODO: improve performance by only rescanning tris adjacent to flips?
                     improveCount++
                 }
             }
+            scanned[i] = startFlipCount
         }
         return improveCount
     }
@@ -81,29 +89,64 @@ internal class TriDelaunayImprover private constructor(triList: List<Tri>) {
         //tri0.validate();
         //tri1.validate();
         val index1: Int = tri1.getIndex(tri)
+        if (isScanned(tri, index, tri1, index1)) return false
         val adj0: Coordinate = tri.getCoordinate(index)
         val adj1: Coordinate = tri.getCoordinate(Tri.next(index))
         val opp0: Coordinate = tri.getCoordinate(Tri.oppVertex(index))
         val opp1: Coordinate = tri1.getCoordinate(Tri.oppVertex(index1))
         /**
+         * Check to see if the flipping criteria is met. The flipping criteria is to flip
+         * if the two triangles are not Delaunay (i.e. one of the opposite vertices is in
+         * the circumcircle of the other triangle).
+         * Both this and the next condition are required. This one comes first,
+         * since it is the faster one and mostly not met.
+         */
+        if (isDelaunay(adj0, adj1, opp0, opp1)) {
+            return false
+        }
+        /**
          * The candidate new edge is opp0 - opp1.
          * Check if it is inside the quadrilateral formed by the two triangles.
          * This is the case if the quadrilateral is convex.
          */
-        if (!isConvex(adj0, adj1, opp0, opp1)) {
-            return false
-        }
-        /**
-         * The candidate edge is inside the quadrilateral. Check to see if the flipping
-         * criteria is met. The flipping criteria is to flip if the two triangles are
-         * not Delaunay (i.e. one of the opposite vertices is in the circumcircle of the
-         * other triangle).
-         */
-        if (!isDelaunay(adj0, adj1, opp0, opp1)) {
+        if (isConvex(adj0, adj1, opp0, opp1)) {
             tri.flip(index)
+            flipCount++
+            changed[tri.index] = flipCount
+            if (isListed(tri1)) changed[tri1.index] = flipCount
             return true
         }
         return false
+    }
+
+    /**
+     * Tests whether a Tri is in the list. The adjacent Tris may not be if the list is a part of a triangulation.
+     */
+    private fun isListed(tri: Tri): Boolean {
+        return tri.index < triList.size && triList[tri.index] === tri
+    }
+
+    /**
+     * Tests whether the common edge of two Tris has been scanned without being flipped and neither of the Tris
+     * has changed since then, so that scanning it again would not flip it either. The result of the scan
+     * only depends on the vertices of the two Tris, and is the same from one Tri as from the other one:
+     * the same orientations and circles are tested, in another order.
+     *
+     * @param tri a Tri
+     * @param index the index of the edge in the Tri
+     * @param tri1 the adjacent Tri
+     * @param index1 the index of the edge in the adjacent Tri
+     * @return true if the edge does not have to be scanned
+     */
+    private fun isScanned(tri: Tri, index: Int, tri1: Tri, index1: Int): Boolean {
+        if (!isListed(tri1)) return false
+        val lastChange = max(changed[tri.index], changed[tri1.index])
+        if (lastChange <= scanned[tri.index]) return true
+        // scanned from the adjacent Tri, provided that the links and vertices match (the triangulation of invalid input may be inconsistent)
+        return lastChange <= scanned[tri1.index]
+                && index1 >= 0 && tri.getIndex(tri1) == index
+                && tri1.getCoordinate(index1).equals2D(tri.getCoordinate(Tri.next(index)))
+                && tri1.getCoordinate(Tri.next(index1)).equals2D(tri.getCoordinate(index))
     }
 
     companion object {

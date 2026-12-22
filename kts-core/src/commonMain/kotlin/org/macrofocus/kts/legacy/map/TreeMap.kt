@@ -26,6 +26,7 @@
 package org.macrofocus.kts.legacy.map
 
 import org.macrofocus.kts.legacy.Serializable
+import kotlin.jvm.JvmField
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.Transient
 
@@ -81,11 +82,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
          * Constructor for `DescendingEntryIterator`.
          */
         init {
-            val list: MutableList<MutableMap.MutableEntry<K, V>> = ArrayList()
-            inOrderAdd(
-                list, type, root,
-                fromKey, fromInclusive, toKey, toInclusive
-            )
+            val list = inOrderList(type, fromKey, fromInclusive, toKey, toInclusive)
             iter = list.listIterator(list.size)
         }
     }
@@ -123,11 +120,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
          * Constructor for `EntrySetIterator`.
          */
         init {
-            val list: MutableList<MutableMap.MutableEntry<K, V>> = ArrayList()
-            inOrderAdd(
-                list, type, root,
-                fromKey, fromInclusive, toKey, toInclusive
-            )
+            val list = inOrderList(type, fromKey, fromInclusive, toKey, toInclusive)
             iter = list.listIterator()
         }
     }
@@ -150,13 +143,29 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
      *
      * @param key
      * @param value
-     */ @JvmOverloads constructor(key: K?, value: V?, var isRed: Boolean = true) :
+     */ @JvmOverloads constructor(key: K?, value: V?, @JvmField var isRed: Boolean = true) :
         SimpleEntry<K?, V?>(key, value) {
         /*
-     * The children are kept in an array to minimize the normal duplication of
-     * code.
+     * The children are chosen by their direction to minimize the normal duplication of
+     * code. They are fields rather than an array, which took as much memory as the rest of the node.
      */
-        val child: Array<Node<K, V>?> = arrayOfNulls<Node<K, V>?>(2)
+        @JvmField
+        var left: Node<K, V>? = null
+
+        @JvmField
+        var right: Node<K, V>? = null
+
+        /** The node this one is a child of, for [rebalance] to go up from an inserted node; not valid for the root. */
+        @JvmField
+        var parent: Node<K, V>? = null
+
+        fun child(direction: Int): Node<K, V>? = if (direction == LEFT) left else right
+
+        fun setChild(direction: Int, node: Node<K, V>?) {
+            if (direction == LEFT) left = node else right = node
+            if (node != null) node.parent = this
+        }
+
         /**
          * Create a node of the specified color.
          *
@@ -175,7 +184,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
     }
 
     /**
-     * A state object which is passed down the tree for both insert and remove.
+     * A state object which is passed down the tree for remove.
      * All uses make use of the done flag to indicate when no further rebalancing
      * of the tree is required. Remove methods use the found flag to indicate when
      * the desired key has been found. value is used both to return the value of a
@@ -503,14 +512,40 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
     }
 
     override fun put(key: K, value: V): V? {
-        val node = Node(key, value)
-        val state = State<V>()
-        root = insert(root, node, state)
-        if (!state.found) {
+        var tree = root
+        if (tree == null) {
+            root = Node(key, value, false)
             ++size
+            return null
         }
+        var oldValue: V? = null
+        // The highest node of the path where rebalance has something to do even if nothing changes below it: a tree that
+        // had nodes removed can have such places
+        var top: Node<K, V>? = null
+        val node: Node<K, V>
+        val comparator = cmp
+        val natural = comparator === naturalOrder<K>()
+        while (true) {
+            val c: Int = if (natural) key.compareTo(tree!!.key) else comparator!!.compare(key, tree!!.key)
+            if (c == 0) {
+                oldValue = tree.setValue(value)
+                node = tree
+                break
+            }
+            val childNum = if (c < 0) LEFT else RIGHT
+            val child = tree.child(childNum)
+            if (child == null) {
+                node = Node(key, value)
+                tree.setChild(childNum, node)
+                ++size
+                break
+            }
+            if (top == null && child.isRed && (isRed(tree.child(otherChild(childNum))) || isRed(child.left) || isRed(child.right))) top = tree
+            tree = child
+        }
+        rebalance(node, top)
         root!!.isRed = false
-        return state.value
+        return oldValue
     }
 
     override fun remove(k: K): V? {
@@ -545,10 +580,10 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                 return node
             }
             if (c >= 0) {
-                node = node.child[RIGHT]
+                node = node.right
             } else {
                 foundNode = node
-                node = node.child[LEFT]
+                node = node.left
             }
         }
         return foundNode
@@ -569,10 +604,10 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                 return node
             }
             if (c <= 0) {
-                node = node.child[LEFT]
+                node = node.left
             } else {
                 foundNode = node
-                node = node.child[RIGHT]
+                node = node.right
             }
         }
         return foundNode
@@ -617,7 +652,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
         if (isRed && tree.isRed) {
             throw RuntimeException("Two red nodes adjacent")
         }
-        val leftNode = tree.child[LEFT]
+        val leftNode = tree.left
         if ((leftNode != null
                     && cmp!!.compare(leftNode.key, tree.key) > 0)
         ) {
@@ -626,7 +661,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                         + " larger than " + tree)
             )
         }
-        val rightNode = tree.child[RIGHT]
+        val rightNode = tree.right
         if ((rightNode != null
                     && cmp!!.compare(rightNode.key, tree.key) < 0)
         ) {
@@ -651,13 +686,14 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
      */
     override fun getEntry(key: K): Map.Entry<K, V>? {
         var tree = root
+        val comparator = cmp
+        val natural = comparator === naturalOrder<K>()
         while (tree != null) {
-            val c: Int = cmp!!.compare(key, tree.key)
+            val c: Int = if (natural) key.compareTo(tree.key) else comparator!!.compare(key, tree.key)
             if (c == 0) {
                 return tree as Map.Entry<K, V>
             }
-            val childNum = if (c < 0) LEFT else RIGHT
-            tree = tree.child[childNum]
+            tree = if (c < 0) tree.left else tree.right
         }
         return null
     }
@@ -672,7 +708,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
             }
             var node: Node<K, V>? = root
             var nextNode: Node<K, V>
-            while ((node!!.child[LEFT].also { nextNode = (it)!! }) != null) {
+            while ((node!!.left.also { nextNode = (it)!! }) != null) {
                 node = nextNode
             }
             return node as Map.Entry<K, V>
@@ -688,7 +724,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
             }
             var node: Node<K, V> = root!!
             var nextNode: Node<K, V>
-            while ((node.child[RIGHT].also { nextNode = (it)!! }) != null) {
+            while ((node.right.also { nextNode = (it)!! }) != null) {
                 node = nextNode
             }
             return node as Map.Entry<K, V>
@@ -717,6 +753,35 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
         return removeWithState(entry.key, state)
     }
 
+    /**
+     * Returns the entries of a range in ascending order, in a new list: the iterators do not see later changes.
+     */
+    private fun inOrderList(
+        type: SubMapType, fromKey: K?, fromInclusive: Boolean, toKey: K?, toInclusive: Boolean
+    ): MutableList<MutableMap.MutableEntry<K, V>> {
+        val tree = root ?: return ArrayList()
+        if (type != SubMapType.All) {
+            val list: MutableList<MutableMap.MutableEntry<K, V>> = ArrayList()
+            inOrderAdd(list, type, tree, fromKey, fromInclusive, toKey, toInclusive)
+            return list
+        }
+        val list = ArrayList<MutableMap.MutableEntry<K, V>>(size.coerceAtLeast(0))
+        inOrderAdd(list, tree)
+        return list
+    }
+
+    /**
+     * Adds all the entries of a subtree, as the other one does without bounds.
+     */
+    private fun inOrderAdd(list: ArrayList<MutableMap.MutableEntry<K, V>>, tree: Node<K, V>) {
+        var current: Node<K, V>? = tree
+        while (current != null) {
+            current.left?.let { inOrderAdd(list, it) }
+            list.add(current as MutableMap.MutableEntry<K, V>)
+            current = current.right
+        }
+    }
+
     private fun inOrderAdd(
         list: MutableList<MutableMap.MutableEntry<K, V>>, type: SubMapType, current: Node<K, V>?,
         fromKey: K?, fromInclusive: Boolean, toKey: K?, toInclusive: Boolean
@@ -726,12 +791,12 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
         }
         // TODO: truncate this recursion if the whole subtree is known to be
         // outside of bounds?
-        val leftNode = current.child[LEFT]
+        val leftNode = current.left
         leftNode?.let { inOrderAdd(list, type, it, fromKey, fromInclusive, toKey, toInclusive) }
         if (inRange(type, current.key!!, fromKey, fromInclusive, toKey, toInclusive)) {
             list.add(current as MutableMap.MutableEntry<K, V>)
         }
-        val rightNode = current.child[RIGHT]
+        val rightNode = current.right
         rightNode?.let { inOrderAdd(list, type, it, fromKey, fromInclusive, toKey, toInclusive) }
     }
 
@@ -746,47 +811,52 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
     }
 
     /**
-     * Insert a node into a subtree, collecting state about the insertion.
+     * Rebalance the tree after [put], from the parent of the node inserted, or of the node found with the same key,
+     * up to the root. (The insertion was a recursion, which did this at every node of the path when it returned.)
      *
-     * If the same key already exists, the value of the node is overwritten with
-     * the value from the new node instead.
+     * It stops at the first black child above [top]: at every node further up, the colours it looks at are those of before
+     * the insertion, for which [put] found nothing to do, or black where they were red.
      *
-     * @param tree subtree to insert into
-     * @param newNode new node to insert
-     * @param state result of the insertion: state.found true if the key already
-     * existed in the tree state.value the old value if the key existed
-     * @return the new subtree root
+     * @param node the node inserted or found
+     * @param top the highest node of the path with something to do before the insertion, null if there is none
      */
-    private fun insert(tree: Node<K, V>?, newNode: Node<K, V>, state: State<V>): Node<K, V> {
-        var tree = tree
-        if (tree == null) {
-            return newNode
-        } else {
-            val c: Int = cmp!!.compare(newNode.key, tree.key)
-            if (c == 0) {
-                state.value = tree.setValue(newNode.value)
-                state.found = true
-                return tree
-            }
-            val childNum = if (c < 0) LEFT else RIGHT
-            tree.child[childNum] = insert(tree.child[childNum], newNode, state)
-            if (isRed(tree.child[childNum])) {
-                if (isRed(tree.child[otherChild(childNum)])) {
+    private fun rebalance(node: Node<K, V>, top: Node<K, V>?) {
+        var child = node
+        var pending = top != null
+        while (child !== root) {
+            if (!pending && !child.isRed) return
+            if (child.parent === top) pending = false
+            var tree = child.parent!!
+            if (child.isRed) {
+                val childNum = if (child === tree.left) LEFT else RIGHT
+                if (isRed(tree.child(otherChild(childNum)))) {
                     // both children are red (nulls are black), make both black and me red
                     tree.isRed = true
-                    tree.child[LEFT]!!.isRed = false
-                    tree.child[RIGHT]!!.isRed = false
+                    tree.left!!.isRed = false
+                    tree.right!!.isRed = false
                 } else {
                     //
-                    if (isRed(tree.child[childNum]!!.child[childNum])) {
-                        tree = rotateSingle(tree, otherChild(childNum))
-                    } else if (isRed(tree.child[childNum]!!.child[otherChild(childNum)])) {
-                        tree = rotateDouble(tree, otherChild(childNum))
+                    val parent = tree.parent
+                    val rotated = if (isRed(child.child(childNum))) {
+                        rotateSingle(tree, otherChild(childNum))
+                    } else if (isRed(child.child(otherChild(childNum)))) {
+                        rotateDouble(tree, otherChild(childNum))
+                    } else {
+                        tree
+                    }
+                    if (rotated !== tree) {
+                        if (tree === root) {
+                            root = rotated
+                            rotated.parent = null
+                        } else {
+                            parent!!.setChild(if (tree === parent.left) LEFT else RIGHT, rotated)
+                        }
+                        tree = rotated
                     }
                 }
             }
+            child = tree
         }
-        return tree
     }
 
     /**
@@ -830,43 +900,43 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
         // create a fake tree root to minimize special cases for changing the root
         val head = Node<K, V>(null, null)
         var dir = RIGHT
-        head.child[RIGHT] = root
+        head.setChild(RIGHT, root)
         var node: Node<K, V>? = head
-        while (node!!.child[dir] != null) {
+        while (node!!.child(dir) != null) {
             val last = dir
             val grandparent = parent
             parent = node
-            node = node.child[dir]
+            node = node.child(dir)
             val c: Int = cmp!!.compare(key, node!!.key)
             dir = if (c < 0) LEFT else RIGHT
             if (c == 0 && (!state.matchValue || node.value == state.value)) {
                 found = node
             }
-            if (!isRed(node) && !isRed(node.child[dir])) {
-                if (isRed(node.child[otherChild(dir)])) {
-                    parent.child[last] = rotateSingle(node, dir)
-                    parent = parent.child[last]
-                } else if (!isRed(node.child[otherChild(dir)])) {
-                    val sibling = parent.child[otherChild(last)]
+            if (!isRed(node) && !isRed(node.child(dir))) {
+                if (isRed(node.child(otherChild(dir)))) {
+                    parent.setChild(last, rotateSingle(node, dir))
+                    parent = parent.child(last)
+                } else if (!isRed(node.child(otherChild(dir)))) {
+                    val sibling = parent.child(otherChild(last))
                     if (sibling != null) {
-                        if ((!isRed(sibling.child[otherChild(last)])
-                                    && !isRed(sibling.child[last]))
+                        if ((!isRed(sibling.child(otherChild(last)))
+                                    && !isRed(sibling.child(last)))
                         ) {
                             parent.isRed = false
                             sibling.isRed = true
                             node.isRed = true
                         } else {
                             assert(grandparent != null)
-                            val dir2 = if (grandparent!!.child[RIGHT] === parent) RIGHT else LEFT
-                            if (isRed(sibling.child[last])) {
-                                grandparent.child[dir2] = rotateDouble(parent, last)
-                            } else if (isRed(sibling.child[otherChild(last)])) {
-                                grandparent.child[dir2] = rotateSingle(parent, last)
+                            val dir2 = if (grandparent!!.right === parent) RIGHT else LEFT
+                            if (isRed(sibling.child(last))) {
+                                grandparent.setChild(dir2, rotateDouble(parent, last))
+                            } else if (isRed(sibling.child(otherChild(last)))) {
+                                grandparent.setChild(dir2, rotateSingle(parent, last))
                             }
-                            grandparent.child[dir2]!!.isRed = true
-                            node.isRed = grandparent.child[dir2]!!.isRed
-                            grandparent.child[dir2]!!.child[LEFT]!!.isRed = false
-                            grandparent.child[dir2]!!.child[RIGHT]!!.isRed = false
+                            grandparent.child(dir2)!!.isRed = true
+                            node.isRed = grandparent.child(dir2)!!.isRed
+                            grandparent.child(dir2)!!.left!!.isRed = false
+                            grandparent.child(dir2)!!.right!!.isRed = false
                         }
                     }
                 }
@@ -892,13 +962,17 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
             }
 
             // cut "node" out
-            parent!!.child[if (parent.child[RIGHT] === node) RIGHT else LEFT] =
-                node.child[if (node.child[LEFT] == null) RIGHT else LEFT]
+            parent!!.setChild(
+                if (parent.right === node) RIGHT else LEFT,
+                node.child(if (node.left == null) RIGHT else LEFT)
+            )
+            node.parent = null
             size--
         }
-        root = head.child[RIGHT]
+        root = head.right
         if (root != null) {
             root!!.isRed = false
+            root!!.parent = null
         }
         return state.found
     }
@@ -914,17 +988,18 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
                 parent.key
             ) > 0)
         ) RIGHT else LEFT // parent.key == null handles the fake root node
-        while (parent.child[direction] !== node) {
-            parent = parent.child[direction]!!
+        while (parent.child(direction) !== node) {
+            parent = parent.child(direction)!!
             direction = if (cmp!!.compare(node.key, parent.key) > 0) RIGHT else LEFT
         }
         // replace node with newNode
-        parent.child[direction] = newNode
+        parent.setChild(direction, newNode)
         newNode.isRed = node.isRed
-        newNode.child[LEFT] = node.child[LEFT]
-        newNode.child[RIGHT] = node.child[RIGHT]
-        node.child[LEFT] = null
-        node.child[RIGHT] = null
+        newNode.setChild(LEFT, node.left)
+        newNode.setChild(RIGHT, node.right)
+        node.left = null
+        node.right = null
+        node.parent = null
     }
 
     private fun assert(b: Boolean) {
@@ -951,7 +1026,7 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
     private fun rotateDouble(tree: Node<K, V>?, rotateDirection: Int): Node<K, V> {
         // free the pointer of the new root
         val otherChildDir = otherChild(rotateDirection)
-        tree!!.child[otherChildDir] = rotateSingle(tree.child[otherChildDir], otherChildDir)
+        tree!!.setChild(otherChildDir, rotateSingle(tree.child(otherChildDir), otherChildDir))
         return rotateSingle(tree, rotateDirection)
     }
 
@@ -971,9 +1046,9 @@ open class TreeMap<K : Comparable<K?>, V> @JvmOverloads constructor(c: Comparato
      */
     private fun rotateSingle(tree: Node<K, V>?, rotateDirection: Int): Node<K, V> {
         val otherChildDir = otherChild(rotateDirection)
-        val save = tree!!.child[otherChildDir]
-        tree.child[otherChildDir] = save!!.child[rotateDirection]
-        save.child[rotateDirection] = tree
+        val save = tree!!.child(otherChildDir)
+        tree.setChild(otherChildDir, save!!.child(rotateDirection))
+        save.setChild(rotateDirection, tree)
         tree.isRed = true
         save.isRed = false
         return (save)

@@ -164,8 +164,7 @@ open class WKBWriter @JvmOverloads constructor(
     private var outputOrdinates: java.util.EnumSet<Ordinate>
     private val byteOrder: Int
     private var includeSRID = false
-    private val byteArrayOS: java.io.ByteArrayOutputStream = java.io.ByteArrayOutputStream()
-    private val byteArrayOutStream: OutStream = OutputStreamOutStream(byteArrayOS)
+    private val byteArrayOutStream = ByteArrayOutStream()
 
     // holds output data values
     private val buf = ByteArray(8)
@@ -293,12 +292,12 @@ open class WKBWriter @JvmOverloads constructor(
      */
     open fun write(geom: Geometry?): ByteArray {
         try {
-            byteArrayOS.reset()
+            byteArrayOutStream.reset()
             write(geom, byteArrayOutStream)
         } catch (ex: java.io.IOException) {
             throw RuntimeException("Unexpected IO exception: " + ex.message)
         }
-        return byteArrayOS.toByteArray()
+        return byteArrayOutStream.toByteArray()
     }
 
     /**
@@ -452,6 +451,20 @@ open class WKBWriter @JvmOverloads constructor(
         }
     }
 
+    /**
+     * The stream of [write] to a byte array: a java.io.ByteArrayOutputStream that takes no lock while there is room.
+     */
+    private class ByteArrayOutStream : java.io.ByteArrayOutputStream(), OutStream {
+        override fun write(buf: ByteArray?, len: Int) {
+            if (len < 0 || len > buf!!.size || len > this.buf.size - count) {
+                write(buf, 0, len)
+            } else {
+                java.lang.System.arraycopy(buf, 0, this.buf, count, len)
+                count += len
+            }
+        }
+    }
+
     companion object {
         /**
          * Converts a byte array to a hexadecimal string.
@@ -474,13 +487,13 @@ open class WKBWriter @JvmOverloads constructor(
          */
         @JvmStatic
         fun toHex(bytes: ByteArray): String {
-            val buf: StringBuilder = StringBuilder()
+            val buf = CharArray(2 * bytes.size)
             for (i in bytes.indices) {
                 val b = bytes[i]
-                buf.append(toHexDigit(b.toInt() shr 4 and 0x0F))
-                buf.append(toHexDigit(b.toInt() and 0x0F))
+                buf[2 * i] = toHexDigit(b.toInt() shr 4 and 0x0F)
+                buf[2 * i + 1] = toHexDigit(b.toInt() and 0x0F)
             }
-            return buf.toString()
+            return String(buf)
         }
 
         private fun toHexDigit(n: Int): Char {

@@ -93,11 +93,14 @@ class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geomet
     }
 
     private fun computeOrientedDistance(discreteGeom: Geometry, geom: Geometry, ptDist: PointPairDistance) {
+        val nearSegments = NearSegments(geom)
         val distFilter = MaxPointDistanceFilter(geom)
+        distFilter.nearSegments = nearSegments
         discreteGeom.apply(distFilter)
         ptDist.setMaximum(distFilter.maxPointDistance)
         if (densifyFrac > 0) {
             val fracFilter = MaxDensifiedByFractionDistanceFilter(geom, densifyFrac)
+            fracFilter.nearSegments = nearSegments
             discreteGeom.apply(fracFilter)
             ptDist.setMaximum(fracFilter.maxPointDistance)
         }
@@ -106,7 +109,14 @@ class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geomet
     class MaxPointDistanceFilter(private val geom: Geometry) : CoordinateFilter {
         val maxPointDistance = PointPairDistance()
         private val minPtDist = PointPairDistance()
+
+        /**
+         * The segments of the geometry, if it does not change while this filter is used.
+         */
+        internal var nearSegments: NearSegments? = null
+
         override fun filter(pt: Coordinate?) {
+            if (nearSegments?.isNearer(pt!!.x, pt.y, maxPointDistance) == true) return
             minPtDist.initialize()
             DistanceToPoint.computeDistance(geom, pt!!, minPtDist)
             maxPointDistance.setMaximum(minPtDist)
@@ -117,6 +127,12 @@ class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geomet
         CoordinateSequenceFilter {
         val maxPointDistance = PointPairDistance()
         private val minPtDist = PointPairDistance()
+
+        /**
+         * The segments of the geometry, if it does not change while this filter is used.
+         */
+        internal var nearSegments: NearSegments? = null
+
         private var numSubSegs = 0
 
         init {
@@ -135,6 +151,7 @@ class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geomet
             for (i in 0 until numSubSegs) {
                 val x = p0.x + i * delx
                 val y = p0.y + i * dely
+                if (nearSegments?.isNearer(x, y, maxPointDistance) == true) continue
                 val pt = Coordinate(x, y)
                 minPtDist.initialize()
                 DistanceToPoint.computeDistance(geom, pt, minPtDist)
@@ -146,6 +163,102 @@ class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geomet
             get() = false
         override val isDone: Boolean
             get() = false
+    }
+
+    /**
+     * The segments (and points) of a geometry, to find out without computing the distance of a point to the geometry
+     * that it cannot raise the maximum distance: if it is nearer to one of the segments, it is nearer to the geometry.
+     * The search starts from the last segment found, since the next point is mostly near the same one.
+     */
+    internal class NearSegments(private val geom: Geometry) {
+        // the ordinates x0, y0, x1, y1 of each segment
+        private var ordinates: DoubleArray? = null
+        private var size = 0
+        private var last = 0
+
+        /**
+         * Tests whether the distance of a point to the geometry, as computed by [DistanceToPoint],
+         * is less than a maximum distance.
+         *
+         * @return true if the distance is less, false if it is not or if this is not known
+         */
+        fun isNearer(x: Double, y: Double, maxDistance: PointPairDistance): Boolean {
+            val lowerBound = maxDistance.lowerBound
+            // no maximum yet, or none that a squared distance can tell to be greater
+            if (!(lowerBound > 0)) return false
+            if (ordinates == null) {
+                ordinates = DoubleArray(4 * geom.numPoints)
+                add(geom)
+            }
+            val ords = ordinates!!
+            var up = last
+            var down = last - 4
+            while (up < size || down >= 0) {
+                if (up < size) {
+                    if (squaredDistance(ords, up, x, y) < lowerBound) {
+                        last = up
+                        return true
+                    }
+                    up += 4
+                }
+                if (down >= 0) {
+                    if (squaredDistance(ords, down, x, y) < lowerBound) {
+                        last = down
+                        return true
+                    }
+                    down -= 4
+                }
+            }
+            return false
+        }
+
+        private fun add(geom: Geometry) {
+            if (geom is LineString) {
+                val coords = geom.coordinates
+                for (i in 0 until coords.size - 1) add(coords[i], coords[i + 1])
+            } else if (geom is Polygon) {
+                add(geom.exteriorRing!!)
+                for (i in 0 until geom.getNumInteriorRing()) add(geom.getInteriorRingN(i))
+            } else if (geom is GeometryCollection) {
+                for (i in 0 until geom.numGeometries) add(geom.getGeometryN(i))
+            } else { // a Point, as a segment of zero length
+                val coord = geom.coordinate ?: return
+                add(coord, coord)
+            }
+        }
+
+        private fun add(p0: Coordinate, p1: Coordinate) {
+            val ords = ordinates!!
+            ords[size++] = p0.x
+            ords[size++] = p0.y
+            ords[size++] = p1.x
+            ords[size++] = p1.y
+        }
+
+        companion object {
+            /**
+             * Computes the squared distance of a point to the closest point of a segment,
+             * which is the one of [LineSegment.closestPoint] (NaN if this one is).
+             */
+            private fun squaredDistance(ords: DoubleArray, i: Int, x: Double, y: Double): Double {
+                val x0 = ords[i]
+                val y0 = ords[i + 1]
+                val x1 = ords[i + 2]
+                val y1 = ords[i + 3]
+                val dx = x1 - x0
+                val dy = y1 - y0
+                // NaN or infinite for a zero-length segment, whose closest point is an endpoint
+                val r = ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)
+                if (r > 0 && r < 1) return squaredLength(x0 + r * dx - x, y0 + r * dy - y)
+                val s0 = squaredLength(x0 - x, y0 - y)
+                val s1 = squaredLength(x1 - x, y1 - y)
+                return if (s0 < s1) s0 else s1
+            }
+
+            private fun squaredLength(dx: Double, dy: Double): Double {
+                return dx * dx + dy * dy
+            }
+        }
     }
 
     companion object {

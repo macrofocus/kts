@@ -10,8 +10,11 @@
  */
 package org.macrofocus.kts.geomgraph
 
+import org.macrofocus.kts.geom.Coordinate
+import org.macrofocus.kts.geom.CoordinateArrays
 import org.macrofocus.kts.legacy.map.TreeMap
 import org.macrofocus.kts.noding.OrientedCoordinateArray
+import kotlin.math.min
 
 /**
  * A EdgeList is a list of Edges.  It supports locating edges
@@ -23,9 +26,21 @@ class EdgeList {
 
     /**
      * An index of the edges, for fast lookup.
-     *
+     * It finds the same edges as a map ordered by [OrientedCoordinateArray],
+     * as the arrays which compare as equal are the ones with equal points in the direction of their orientation.
      */
-    private val ocaMap: MutableMap<OrientedCoordinateArray, Any?> = TreeMap()
+    private val edgeMap: MutableMap<EdgeKey, Edge> = HashMap()
+
+    /**
+     * The keys of the edges in the order they were added, to create [ocaMap].
+     */
+    private val keys: MutableList<EdgeKey> = ArrayList()
+
+    /**
+     * The index used instead of [edgeMap] once there is an edge with a NaN ordinate (or without points).
+     * NaN compares as equal to any ordinate, so what is found then depends on the comparisons made by the tree.
+     */
+    private var ocaMap: MutableMap<OrientedCoordinateArray, Any?>? = null
 
     /**
      * Insert an edge unless it is already in the list
@@ -34,8 +49,53 @@ class EdgeList {
      */
     fun add(e: Edge) {
         edges.add(e)
-        val oca = OrientedCoordinateArray(e.getCoordinates())
-        ocaMap[oca] = e
+        addToIndex(EdgeKey(e.getCoordinates()), e)
+    }
+
+    /**
+     * Inserts an edge unless there is an equal edge already in the list, which is returned.
+     *
+     * @param e Edge
+     * @return the equal edge already in the list, or null if the edge was added
+     */
+    internal fun addIfAbsent(e: Edge): Edge? {
+        val key = EdgeKey(e.getCoordinates())
+        val equalEdge = findEqualEdge(key)
+        if (equalEdge == null) {
+            edges.add(e)
+            addToIndex(key, e)
+        }
+        return equalEdge
+    }
+
+    private fun addToIndex(key: EdgeKey, e: Edge) {
+        val ocaMap = getOcaMap(key)
+        if (ocaMap != null) {
+            ocaMap[OrientedCoordinateArray(key.pts)] = e
+        } else {
+            edgeMap[key] = e
+            keys.add(key)
+        }
+    }
+
+    private fun findEqualEdge(key: EdgeKey): Edge? {
+        val ocaMap = getOcaMap(key)
+        // will return null if no edge matches
+        return if (ocaMap != null) ocaMap[OrientedCoordinateArray(key.pts)] as Edge? else edgeMap[key]
+    }
+
+    /**
+     * Gets the ordered index if it must be used, creating it for the first key which can not be hashed.
+     */
+    private fun getOcaMap(key: EdgeKey): MutableMap<OrientedCoordinateArray, Any?>? {
+        if (ocaMap == null && !key.isHashable) {
+            val map: MutableMap<OrientedCoordinateArray, Any?> = TreeMap()
+            for (k in keys) {
+                map[OrientedCoordinateArray(k.pts)] = edgeMap[k]
+            }
+            ocaMap = map
+        }
+        return ocaMap
     }
 
     fun addAll(edgeColl: Collection<*>) {
@@ -57,10 +117,7 @@ class EdgeList {
      * null otherwise
      */
     fun findEqualEdge(e: Edge): Edge? {
-        val oca =
-            OrientedCoordinateArray(e.getCoordinates())
-        // will return null if no edge matches
-        return ocaMap[oca] as Edge?
+        return findEqualEdge(EdgeKey(e.getCoordinates()))
     }
 
     operator fun iterator(): MutableListIterator<Edge> {
@@ -98,4 +155,56 @@ class EdgeList {
 //        }
 //        out.print(")  ")
 //    }
+
+    /**
+     * The points of an edge, equal if they are pointwise equal in the direction of their orientation
+     * (as defined by [OrientedCoordinateArray]).
+     */
+    private class EdgeKey(val pts: Array<Coordinate>) {
+        private val isForward = CoordinateArrays.increasingDirection(pts) == 1
+        private val hash: Int
+
+        /** Whether equality is the one of the order, which is not the case for NaN. */
+        val isHashable: Boolean
+
+        init {
+            var isHashable = pts.isNotEmpty()
+            for (p in pts) {
+                if (p.x.isNaN() || p.y.isNaN()) isHashable = false
+            }
+            this.isHashable = isHashable
+            hash = if (isHashable) computeHash() else 0
+        }
+
+        /** Gets a point in the direction of the orientation. */
+        private fun get(i: Int): Coordinate {
+            return if (isForward) pts[i] else pts[pts.size - 1 - i]
+        }
+
+        /** The first two points and the number of points are enough to tell apart most edges. */
+        private fun computeHash(): Int {
+            var h = pts.size
+            for (i in 0 until min(2, pts.size)) {
+                val p = get(i)
+                // adding 0.0 makes -0.0 the equal 0.0
+                h = 31 * h + (p.x + 0.0).hashCode()
+                h = 31 * h + (p.y + 0.0).hashCode()
+            }
+            // the low bits of round ordinates are zero
+            h *= -1640531527
+            return h xor (h ushr 15)
+        }
+
+        override fun hashCode(): Int {
+            return hash
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (other !is EdgeKey || hash != other.hash || pts.size != other.pts.size) return false
+            for (i in pts.indices) {
+                if (!get(i).equals2D(other.get(i))) return false
+            }
+            return true
+        }
+    }
 }

@@ -11,6 +11,7 @@
 package org.macrofocus.kts.triangulate
 
 import org.macrofocus.kts.algorithm.ConvexHull
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Envelope
 import org.macrofocus.kts.geom.Geometry
@@ -104,6 +105,11 @@ class ConformingDelaunayTriangulator(
 
     // allPointsEnv expanded by a small buffer
     private var computeAreaEnv: Envelope? = null
+
+    // while enforcing constraints: the sites inserted, and the segments which had no non-Gabriel point
+    // with the number of sites inserted at that time
+    private var newSites: MutableList<Coordinate>? = null
+    private val unencroachedSegments: HashMap<Segment, Int> = HashMap()
 
     // records the last split point computed, for error reporting
     private var splitPt: Coordinate? = null
@@ -296,6 +302,7 @@ class ConformingDelaunayTriangulator(
     private fun insertSite(v: ConstraintVertex): ConstraintVertex {
         val kdnode = kDT!!.insert(v.coordinate, v)
         if (!kdnode.isRepeated) {
+            newSites?.add(kdnode.coordinate!!)
             incDel!!.insertSite(v)
         } else {
             val snappedV: ConstraintVertex? =
@@ -360,6 +367,8 @@ class ConformingDelaunayTriangulator(
         // if (true) return;
         var count = 0
         var splits = 0
+        newSites = ArrayList()
+        unencroachedSegments.clear()
         do {
             splits = enforceGabriel(segments)
             count++
@@ -368,6 +377,8 @@ class ConformingDelaunayTriangulator(
 //                        + "   Current # segments = " + segments.size
 //            )
         } while (splits > 0 && count < MAX_SPLIT_ITER)
+        newSites = null
+        unencroachedSegments.clear()
         if (count == MAX_SPLIT_ITER) {
 //            Debug.println("ABORTED! Too many iterations while enforcing constraints")
 //            if (!Debug.isDebugging) throw ConstraintEnforcementException(
@@ -404,8 +415,14 @@ class ConformingDelaunayTriangulator(
         while (i.hasNext()) {
             val seg: Segment = i.next() as Segment
             // System.out.println(seg);
-            val encroachPt = findNonGabrielPoint(seg) ?: continue
-            // no encroachment found - segment must already be in subdivision
+            if (isUnencroached(seg)) continue
+            val encroachPt = findNonGabrielPoint(seg)
+            if (encroachPt == null) {
+                // no encroachment found - segment must already be in subdivision
+                unencroachedSegments[seg] = newSites!!.size
+                continue
+            }
+            unencroachedSegments.remove(seg)
 
             // compute split point
             splitPt = splitFinder.findSplitPoint(seg, encroachPt)
@@ -453,10 +470,41 @@ class ConformingDelaunayTriangulator(
             segsToRemove.add(seg)
             splits += 1
         }
-        segsToInsert.removeAll(segsToRemove)
+        // a set, since each segment is looked up in the collection
+        segsToInsert.removeAll(HashSet(segsToRemove))
         segsToInsert.addAll(newSegments)
         return splits
     }
+
+    /**
+     * Tests whether a segment is known to have no non-Gabriel point: none was found in a previous iteration,
+     * and none of the sites inserted since then is in its circle.
+     * This saves most of the queries, since most segments are not split in most iterations.
+     *
+     * @param seg a segment
+     * @return true if [findNonGabrielPoint] would find no point, false if this is not known
+     */
+    private fun isUnencroached(seg: Segment): Boolean {
+        val siteCount = unencroachedSegments[seg] ?: return false
+        val sites = newSites!!
+        if (sites.size - siteCount > MAX_SITE_SCAN) return false
+        val p: Coordinate = seg.getStart()
+        val q: Coordinate = seg.getEnd()
+        val midX = (p.x + q.x) / 2.0
+        val midY = (p.y + q.y) / 2.0
+        val dx = p.x - midX
+        val dy = p.y - midY
+        // farther than this is not in the circle
+        val upperBound = DistanceBound.upperOfSquare(dx * dx + dy * dy)
+        for (i in siteCount until sites.size) {
+            val testX = midX - sites[i].x
+            val testY = midY - sites[i].y
+            if (!(testX * testX + testY * testY > upperBound)) return false
+        }
+        unencroachedSegments[seg] = sites.size
+        return true
+    }
+
     //	public static final String DEBUG_SEG_SPLIT = "C:\\proj\\CWB\\test\\segSplit.jml";
     /**
      * Given a set of points stored in the kd-tree and a line segment defined by
@@ -523,5 +571,8 @@ class ConformingDelaunayTriangulator(
 
         // ==================================================================
         private const val MAX_SPLIT_ITER = 99
+
+        // the number of sites inserted since a query above which querying again is faster than testing them
+        private const val MAX_SITE_SCAN = 100
     }
 }

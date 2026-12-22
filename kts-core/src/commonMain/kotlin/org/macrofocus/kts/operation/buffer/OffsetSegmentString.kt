@@ -13,6 +13,7 @@ package org.macrofocus.kts.operation.buffer
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.GeometryFactory
 import org.macrofocus.kts.geom.PrecisionModel
+import org.macrofocus.kts.noding.DistanceFilter
 
 /**
  * A dynamic list of the vertices in a constructed offset curve.
@@ -32,12 +33,14 @@ internal class OffsetSegmentString {
      * This is chosen to be a small fraction of the offset distance.
      */
     private var minimimVertexDistance = 0.0
+    private var maxRedundantDelta = 0.0
     fun setPrecisionModel(precisionModel: PrecisionModel?) {
         this.precisionModel = precisionModel
     }
 
     fun setMinimumVertexDistance(minimimVertexDistance: Double) {
         this.minimimVertexDistance = minimimVertexDistance
+        maxRedundantDelta = DistanceFilter.maxDelta(minimimVertexDistance)
     }
 
     fun addPt(pt: Coordinate?) {
@@ -72,6 +75,8 @@ internal class OffsetSegmentString {
     private fun isRedundant(pt: Coordinate): Boolean {
         if (ptList.size < 1) return false
         val lastPt = ptList[ptList.size - 1] as Coordinate
+        // avoid computing the distance if possible
+        if (DistanceFilter.isFar(pt, lastPt, maxRedundantDelta)) return false
         val ptDist = pt.distance(lastPt)
         return ptDist < minimimVertexDistance
     }
@@ -103,7 +108,7 @@ internal class OffsetSegmentString {
       if (! start.equals(end) ) addPt(start);
     }
     */
-            ptList.map { it as Coordinate }.toTypedArray()
+            Array(ptList.size) { ptList[it] as Coordinate }
 
     override fun toString(): String {
         val fact = GeometryFactory()

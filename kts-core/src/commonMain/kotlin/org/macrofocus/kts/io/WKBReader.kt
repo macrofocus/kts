@@ -351,9 +351,9 @@ open class WKBReader @JvmOverloads constructor(private val factory: GeometryFact
     private fun readCoordinate() {
         for (i in 0 until inputDimension) {
             if (i <= 1) {
-                ordValues!![i] = precisionModel.makePrecise(dis.readDouble())
+                ordValues!![i] = precisionModel.makePrecise(dis.readOrdinate())
             } else {
-                ordValues!![i] = dis.readDouble()
+                ordValues!![i] = dis.readOrdinate()
             }
         }
     }

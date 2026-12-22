@@ -39,10 +39,9 @@ class CoverageBoundarySegmentFinder(private val boundarySegs: MutableSet<LineSeg
          * In a valid coverage each segment can occur only 1 or 2 times.
          * This does not detect invalid situations, where a segment might occur 3 or more times.
          */
-        if (boundarySegs.contains(seg)) {
+        //-- the segment is not added if it is there already
+        if (!boundarySegs.add(seg)) {
             boundarySegs.remove(seg)
-        } else {
-            boundarySegs.add(seg)
         }
     }
 

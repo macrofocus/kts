@@ -4,6 +4,20 @@ KTS Release Notes
 Group `org.macrofocus`. From 0.31.0 on Maven Central (and in `https://maven.macrofocus.com/releases`); 0.30.0 and
 earlier only in `https://maven.macrofocus.com/releases`.
 
+## Unreleased
+
+- **Faster, with the same results**: many operations avoid work whose result was thrown away, and allocate less. The
+  results are the same to the last bit, in the same order, and nothing changes in the API.
+  - Distances (`DistanceOp`, `IndexedFacetDistance`, the discrete Hausdorff and Fréchet distances, linear referencing),
+    snapping, noding and `KdTree` compute the exact distance only where a bound cannot decide.
+  - The sorted map and the priority queue that kts-core uses instead of Java's (union, overlay of points, buffers,
+    nearest neighbours of `STRtree`), the building of an `STRtree`, and the lookup of equal edges in buffers and overlays.
+  - Delaunay triangulations, Voronoi diagrams and concave hulls; the simplifiers (Visvalingam-Whyatt no longer scans the
+    line for each vertex removed); coverages, polygonizing and validation; reading and writing WKT and WKB.
+- These shortcuts rely on `Coordinate.distance` being the planar distance and on `Coordinate.compareTo` comparing x, then
+  y, as documented. A subclass of `Coordinate` that redefines them may get other results than before. The coordinates of
+  an `Edge` must not change once it is in an `EdgeList`.
+
 ## 0.31.0 (2026-12-20)
 
 - `GeometryExtracter` (`org.macrofocus.kts.geom.util`) is ported, on every target. It extracts the components of a

@@ -19,10 +19,18 @@ package org.macrofocus.kts.simplify
  * indexes used by [TaggedLineStringSimplifier].
  */
 internal class TaggedLinesSimplifier {
-    private val inputIndex: LineSegmentIndex = LineSegmentIndex()
-    private val outputIndex: LineSegmentIndex = LineSegmentIndex()
+    private var inputIndex: LineSegmentIndex = LineSegmentIndex()
+    private var outputIndex: LineSegmentIndex = LineSegmentIndex()
 
     private var distanceTolerance = 0.0
+
+    private var isIndexUsed = false
+
+    /**
+     * The lines simplified using a [LineSectionIndex], if any, and the tolerance used.
+     */
+    private var sectionLines: Collection<TaggedLineString>? = null
+    private var sectionTolerance = 0.0
 
     /**
      * Sets the distance tolerance for the simplification.
@@ -41,14 +49,44 @@ internal class TaggedLinesSimplifier {
      * @param taggedLines the collection of lines to simplify
      */
     fun simplify(taggedLines: Collection<TaggedLineString>) {
-        val jumpChecker = ComponentJumpChecker(taggedLines)
+        if (sectionLines != null) restoreIndexes()
 
-        run {
-            val i = taggedLines.iterator()
-            while (i.hasNext()) {
-                inputIndex.add(i.next())
-            }
+        if (!isIndexUsed) {
+            isIndexUsed = true
+            inputIndex.sectionIndex = LineSectionIndex.create(taggedLines)
         }
+        if (inputIndex.sectionIndex != null) {
+            sectionLines = taggedLines
+            sectionTolerance = distanceTolerance
+        } else {
+            addToInputIndex(taggedLines)
+        }
+        simplify(taggedLines, distanceTolerance)
+    }
+
+    /**
+     * Restores the indexes to the state a previous simplification leaves them in
+     * if it does not use a [LineSectionIndex], since further lines are simplified relative to them.
+     * This is rare, so the previous simplification is just repeated.
+     */
+    private fun restoreIndexes() {
+        val lines = sectionLines!!.map { TaggedLineString(it.parent, it.minimumSize, it.isRing) }
+        sectionLines = null
+        inputIndex = LineSegmentIndex()
+        outputIndex = LineSegmentIndex()
+        addToInputIndex(lines)
+        simplify(lines, sectionTolerance)
+    }
+
+    private fun addToInputIndex(taggedLines: Collection<TaggedLineString>) {
+        val i = taggedLines.iterator()
+        while (i.hasNext()) {
+            inputIndex.add(i.next())
+        }
+    }
+
+    private fun simplify(taggedLines: Collection<TaggedLineString>, distanceTolerance: Double) {
+        val jumpChecker = ComponentJumpChecker(taggedLines)
         val i = taggedLines.iterator()
         while (i.hasNext()) {
             val tlss: TaggedLineStringSimplifier =

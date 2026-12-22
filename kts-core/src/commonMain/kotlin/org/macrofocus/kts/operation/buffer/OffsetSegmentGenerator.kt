@@ -30,6 +30,7 @@ import org.macrofocus.kts.geom.PrecisionModel
 import org.macrofocus.kts.legacy.Math.abs
 import org.macrofocus.kts.legacy.Math.atan2
 import org.macrofocus.kts.legacy.Math.cos
+import org.macrofocus.kts.noding.DistanceFilter
 import kotlin.math.hypot
 import kotlin.math.PI
 
@@ -173,7 +174,8 @@ internal class OffsetSegmentGenerator(
         s1 = s2
         s2 = p
         seg0.setCoordinates(s0!!, s1!!)
-        computeOffsetSegment(seg0, side, distance, offset0)
+        // the offset of the previous segment has been computed as offset1 when it was added
+        offset0.setCoordinates(offset1)
         seg1.setCoordinates(s1!!, s2!!)
         computeOffsetSegment(seg1, side, distance, offset1)
 
@@ -240,7 +242,10 @@ internal class OffsetSegmentGenerator(
          * This also avoids robustness problems with computing mitre corners
          * for nearly-parallel segments.
          */
-        if (offset0.p1.distance(offset1.p0) < distance * OFFSET_SEGMENT_SEPARATION_FACTOR) {
+        val separationTol = distance * OFFSET_SEGMENT_SEPARATION_FACTOR
+        if (!DistanceFilter.isFar(offset0.p1, offset1.p0, DistanceFilter.maxDelta(separationTol))
+            && offset0.p1.distance(offset1.p0) < separationTol
+        ) {
             //-- use endpoint of longest segment, to reduce change in area
             val segLen0 = s0!!.distance(s1!!)
             val segLen1 = s1!!.distance(s2!!)

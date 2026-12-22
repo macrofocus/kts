@@ -10,6 +10,7 @@
  */
 package org.macrofocus.kts.linearref
 
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.geom.LineSegment
@@ -69,6 +70,7 @@ internal class LocationIndexOfPoint(private val linearGeom: Geometry) {
 
     private fun indexOfFromStart(inputPt: Coordinate, minIndex: LinearLocation?): LinearLocation {
         var minDistance = Double.MAX_VALUE
+        var upperBound = DistanceBound.upper(minDistance)
         var minComponentIndex = 0
         var minSegmentIndex = 0
         var minFrac = -1.0
@@ -78,11 +80,11 @@ internal class LocationIndexOfPoint(private val linearGeom: Geometry) {
             if (!it.isEndOfLine) {
                 seg.p0 = it.segmentStart
                 seg.p1 = it.segmentEnd!!
-                val segDistance = seg.distance(inputPt)
-                val segFrac = seg.segmentFraction(inputPt)
-                val candidateComponentIndex = it.componentIndex
-                val candidateSegmentIndex = it.vertexIndex
+                val segDistance = DistanceBound.pointToSegment(inputPt, seg.p0, seg.p1, upperBound)
                 if (segDistance < minDistance) {
+                    val segFrac = seg.segmentFraction(inputPt)
+                    val candidateComponentIndex = it.componentIndex
+                    val candidateSegmentIndex = it.vertexIndex
                     // ensure after minLocation, if any
                     if (minIndex == null ||
                         minIndex.compareLocationValues(
@@ -95,6 +97,7 @@ internal class LocationIndexOfPoint(private val linearGeom: Geometry) {
                         minSegmentIndex = candidateSegmentIndex
                         minFrac = segFrac
                         minDistance = segDistance
+                        upperBound = DistanceBound.upper(minDistance)
                     }
                 }
             }

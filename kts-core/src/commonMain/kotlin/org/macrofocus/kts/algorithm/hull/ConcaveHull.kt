@@ -12,6 +12,7 @@
  */
 package org.macrofocus.kts.algorithm.hull
 
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.geom.GeometryFactory
 import org.macrofocus.kts.legacy.Math.sqrt
@@ -183,8 +184,10 @@ class ConcaveHull(private val inputGeometry: Geometry) {
      */
     private fun computeHull(triList: MutableList<HullTri>) {
         computeHullBorder(triList)
+        removeMarked(triList)
         if (isHolesAllowed) {
             computeHullHoles(triList)
+            removeMarked(triList)
         }
     }
 
@@ -202,7 +205,8 @@ class ConcaveHull(private val inputGeometry: Geometry) {
                     tri.getAdjacent(1) as HullTri?
                 val adj2: HullTri? =
                     tri.getAdjacent(2) as HullTri?
-                tri.remove(triList as MutableList<Tri>)
+                tri.remove()
+                tri.isMarked = true
 
                 //-- add border adjacents to queue
                 addBorderTri(adj0, queue)
@@ -210,6 +214,14 @@ class ConcaveHull(private val inputGeometry: Geometry) {
                 addBorderTri(adj2, queue)
             }
         }
+    }
+
+    /**
+     * Removes the tris removed from the hull from the list, all at once since removing each is a scan of the list.
+     * The list is not read while they are removed from the hull.
+     */
+    private fun removeMarked(triList: MutableList<HullTri>) {
+        triList.removeAll { it.isMarked }
     }
 
     private fun createBorderQueue(triList: List<HullTri?>): PriorityQueue<HullTri> {
@@ -296,7 +308,8 @@ class ConcaveHull(private val inputGeometry: Geometry) {
                     tri.getAdjacent(1) as HullTri?
                 val adj2: HullTri? =
                     tri.getAdjacent(2) as HullTri?
-                tri.remove(triList as MutableList<Tri>)
+                tri.remove()
+                tri.isMarked = true
 
                 //-- add border adjacents to queue
                 addBorderTri(adj0, queue)
@@ -450,11 +463,26 @@ class ConcaveHull(private val inputGeometry: Geometry) {
             if (edgeLengthRatio == 0.0) return 0.0
             var maxEdgeLen = -1.0
             var minEdgeLen = -1.0
+            // the squared lengths between these bounds are the ones of edges which are neither the longest nor the shortest
+            var upperMinEdgeLen = Double.NaN
+            var lowerMaxEdgeLen = Double.NaN
             for (tri in triList) {
                 for (i in 0..2) {
-                    val len: Double = tri!!.getCoordinate(i).distance(tri.getCoordinate(next(i)))
-                    if (len > maxEdgeLen) maxEdgeLen = len
-                    if (minEdgeLen < 0 || len < minEdgeLen) minEdgeLen = len
+                    val p0 = tri!!.getCoordinate(i)
+                    val p1 = tri.getCoordinate(next(i))
+                    val dx = p0.x - p1.x
+                    val dy = p0.y - p1.y
+                    val len2 = dx * dx + dy * dy
+                    if (len2 > upperMinEdgeLen && len2 < lowerMaxEdgeLen) continue
+                    val len: Double = p0.distance(p1)
+                    if (len > maxEdgeLen) {
+                        maxEdgeLen = len
+                        lowerMaxEdgeLen = DistanceBound.lower(maxEdgeLen)
+                    }
+                    if (minEdgeLen < 0 || len < minEdgeLen) {
+                        minEdgeLen = len
+                        upperMinEdgeLen = DistanceBound.upper(minEdgeLen)
+                    }
                 }
             }
             //-- if ratio = 1 ensure all edges are included

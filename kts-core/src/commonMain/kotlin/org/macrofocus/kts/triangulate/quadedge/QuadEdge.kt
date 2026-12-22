@@ -61,6 +61,11 @@ private constructor() {
     var data: Any? = null
 
     /**
+     * The index of this edge in the subdivision which made it, for [QuadEdgeSet] (0 if none, as for the dual edges).
+     */
+    internal var index = 0
+
+    /**
      * Gets the primary edge of this quadedge and its <tt>sym</tt>.
      * The primary edge is the one for which the origin
      * and destination coordinates are ordered

@@ -26,6 +26,13 @@ import org.macrofocus.kts.index.quadtree.Quadtree
  */
 class LineSegmentIndex {
     private val index = Quadtree()
+
+    /**
+     * An index which is used instead of the quadtree, if set.
+     * It only supports queries and removing segments.
+     */
+    internal var sectionIndex: LineSectionIndex? = null
+
     fun add(line: TaggedLineString) {
         val segs = line.segments
         for (i in segs.indices) {
@@ -39,10 +46,22 @@ class LineSegmentIndex {
     }
 
     fun remove(seg: LineSegment) {
+        if (sectionIndex != null) return sectionIndex!!.remove(seg)
         index.remove(Envelope(seg.p0, seg.p1), seg)
     }
 
+    /**
+     * Removes consecutive segments of a line.
+     */
+    internal fun remove(line: TaggedLineString, start: Int, end: Int) {
+        if (sectionIndex != null) return sectionIndex!!.remove(line, start, end)
+        for (i in start until end) {
+            remove(line.getSegment(i)!!)
+        }
+    }
+
     fun query(querySeg: LineSegment): MutableList<Any> {
+        if (sectionIndex != null) return sectionIndex!!.query(querySeg)
         val env = Envelope(querySeg.p0, querySeg.p1)
         val visitor =
             LineSegmentVisitor(querySeg)

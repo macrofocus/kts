@@ -10,8 +10,7 @@
  */
 package org.macrofocus.kts.operation.distance
 
-import org.macrofocus.kts.algorithm.Distance.pointToSegment
-import org.macrofocus.kts.algorithm.Distance.segmentToSegment
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.*
 
 /**
@@ -149,15 +148,17 @@ class FacetSequence {
     private fun computeDistanceLineLine(facetSeq: FacetSequence, locs: Array<GeometryLocation?>?): Double {
         // both linear - compute minimum segment-segment distance
         var minDistance = Double.MAX_VALUE
+        var upperBound = DistanceBound.upper(minDistance)
         for (i in start until end - 1) {
             val p0 = pts.getCoordinate(i)
             val p1 = pts.getCoordinate(i + 1)
             for (j in facetSeq.start until facetSeq.end - 1) {
                 val q0 = facetSeq.pts.getCoordinate(j)
                 val q1 = facetSeq.pts.getCoordinate(j + 1)
-                val dist = segmentToSegment(p0, p1, q0, q1)
+                val dist = DistanceBound.segmentToSegment(p0, p1, q0, q1, upperBound)
                 if (dist < minDistance) {
                     minDistance = dist
+                    upperBound = DistanceBound.upper(minDistance)
                     locs?.let { updateNearestLocationsLineLine(i, p0, p1, facetSeq, j, q0, q1, it) }
                     if (minDistance <= 0.0) return minDistance
                 }
@@ -191,12 +192,14 @@ class FacetSequence {
         locs: Array<GeometryLocation?>?
     ): Double {
         var minDistance = Double.MAX_VALUE
+        var upperBound = DistanceBound.upper(minDistance)
         for (i in facetSeq.start until facetSeq.end - 1) {
             val q0 = facetSeq.pts.getCoordinate(i)
             val q1 = facetSeq.pts.getCoordinate(i + 1)
-            val dist = pointToSegment(pt, q0, q1)
+            val dist = DistanceBound.pointToSegment(pt, q0, q1, upperBound)
             if (dist < minDistance) {
                 minDistance = dist
+                upperBound = DistanceBound.upper(minDistance)
                 locs?.let { updateNearestLocationsPointLine(pt, facetSeq, i, q0, q1, it) }
                 if (minDistance <= 0.0) return minDistance
             }

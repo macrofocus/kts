@@ -60,7 +60,6 @@ class OrdinateFormat {
      * @param ord the ordinate value
      * @return the formatted number string
      */
-    @Synchronized
     fun format(ord: Double): String {
         /**
          * FUTURE: If it seems better to use scientific notation
@@ -69,7 +68,13 @@ class OrdinateFormat {
         if (isNaN(ord)) return REP_NAN
         return if (isInfinite(ord)) {
             if (ord > 0) REP_POS_INF else REP_NEG_INF
-        } else format.format(ord)
+        } else format.formatDecimal(ord) ?: formatWithState(ord)
+    }
+
+    // Only this needs the lock: DecimalFormat.format keeps its state in the DecimalFormat
+    @Synchronized
+    private fun formatWithState(ord: Double): String {
+        return format.format(ord)
     }
 
     companion object {

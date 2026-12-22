@@ -38,6 +38,18 @@ class PointPairDistance
     private var isNull = true
 
     /**
+     * The [DistanceBound.upper] bound of the squared distance above which [setMinimum] changes nothing (NaN if there is none).
+     */
+    internal val upperBound: Double
+        get() = if (isNull) Double.NaN else DistanceBound.upper(distance)
+
+    /**
+     * The [DistanceBound.lower] bound of the squared distance below which [setMaximum] changes nothing (NaN if there is none).
+     */
+    internal val lowerBound: Double
+        get() = if (isNull) Double.NaN else DistanceBound.lower(distance)
+
+    /**
      * Initializes this instance.
      */
     fun initialize() {

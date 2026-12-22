@@ -268,6 +268,12 @@ class IsSimpleOp @JvmOverloads constructor(
             val p01 = ss0.getCoordinate(segIndex0 + 1)
             val p10 = ss1.getCoordinate(segIndex1)
             val p11 = ss1.getCoordinate(segIndex1 + 1)
+            val isSameSegString = ss0 === ss1
+            //-- consecutive segments which only touch are simple (see the case of adjacent segments below)
+            if (isSameSegString && PolygonIntersectionAnalyzer.isConsecutiveTouch(
+                    segIndex0, p00, p01, segIndex1, p10, p11
+                )
+            ) return false
             li.computeIntersection(p00, p01, p10, p11)
             if (!li.hasIntersection()) return false
             /**
@@ -286,7 +292,6 @@ class IsSimpleOp @JvmOverloads constructor(
             /**
              * Following tests assume non-adjacent segments.
              */
-            val isSameSegString = ss0 === ss1
             val isAdjacentSegment = isSameSegString && abs(segIndex1 - segIndex0) <= 1
             if (isAdjacentSegment) return false
             /**

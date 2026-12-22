@@ -204,15 +204,18 @@ internal class SnapTransformer : GeometryTransformer {
     private var snapTolerance: Double
     private var snapPts: Array<Coordinate>
     private var isSelfSnap = false
+    private val isSnapSorted: Boolean // tested once for all lines
 
     constructor(snapTolerance: Double, snapPts: Array<Coordinate>) {
         this.snapTolerance = snapTolerance
         this.snapPts = snapPts
+        this.isSnapSorted = LineStringSnapper.isSortedByX(snapPts)
     }
 
     constructor(snapTolerance: Double, snapPts: Array<Coordinate>, isSelfSnap: Boolean) {
         this.snapTolerance = snapTolerance
         this.snapPts = snapPts
+        this.isSnapSorted = LineStringSnapper.isSortedByX(snapPts)
         this.isSelfSnap = isSelfSnap
     }
 
@@ -225,6 +228,6 @@ internal class SnapTransformer : GeometryTransformer {
     private fun snapLine(srcPts: Array<Coordinate>, snapPts: Array<Coordinate>): Array<Coordinate> {
         val snapper = LineStringSnapper(srcPts, snapTolerance)
         snapper.setAllowSnappingToSourceVertices(isSelfSnap)
-        return snapper.snapTo(snapPts)
+        return snapper.snapTo(snapPts, isSnapSorted)
     }
 }

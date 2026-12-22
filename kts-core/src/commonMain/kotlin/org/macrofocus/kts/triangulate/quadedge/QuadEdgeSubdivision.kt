@@ -61,6 +61,9 @@ class QuadEdgeSubdivision(
 
     //	private Set quadEdges = new HashSet();
     private val quadEdges: MutableList<QuadEdge> = ArrayList()
+
+    // the number of indexes given to edges (0 is not given)
+    private var edgeIndexCount = 1
     private val startingEdge: QuadEdge
     private val edgeCoincidenceTolerance: Double = tolerance / EDGE_COINCIDENCE_TOL_FACTOR
     private val frameVertex: Array<Vertex?> =
@@ -148,8 +151,14 @@ class QuadEdgeSubdivision(
         d: Vertex?
     ): QuadEdge {
         val q: QuadEdge = QuadEdge.makeEdge(o, d)
-        quadEdges.add(q)
+        addEdge(q)
         return q
+    }
+
+    private fun addEdge(q: QuadEdge) {
+        quadEdges.add(q)
+        q.index = edgeIndexCount++
+        q.sym()!!.index = edgeIndexCount++
     }
 
     /**
@@ -163,7 +172,7 @@ class QuadEdgeSubdivision(
      */
     fun connect(a: QuadEdge, b: QuadEdge): QuadEdge {
         val q: QuadEdge = QuadEdge.connect(a, b)
-        quadEdges.add(q)
+        addEdge(q)
         return q
     }
 
@@ -469,8 +478,7 @@ class QuadEdgeSubdivision(
             val qe: QuadEdge = i.next() as QuadEdge
             val v: Vertex = qe.orig()!!
             //System.out.println(v);
-            if (!visitedVertices.contains(v)) {
-                visitedVertices.add(v)
+            if (visitedVertices.add(v)) {
                 if (includeFrame || !isFrameVertex(v)) {
                     edges.add(qe)
                 }
@@ -483,8 +491,7 @@ class QuadEdgeSubdivision(
             val qd: QuadEdge = qe.sym()!!
             val vd: Vertex = qd.orig()!!
             //System.out.println(vd);
-            if (!visitedVertices.contains(vd)) {
-                visitedVertices.add(vd)
+            if (visitedVertices.add(vd)) {
                 if (includeFrame || !isFrameVertex(vd)) {
                     edges.add(qd)
                 }
@@ -507,7 +514,7 @@ class QuadEdgeSubdivision(
         val edges: MutableList<QuadEdge> = ArrayList()
         val edgeStack: Stack<QuadEdge> = ArrayList()
         edgeStack.push(startingEdge)
-        val visitedEdges: MutableSet<QuadEdge> = HashSet()
+        val visitedEdges = QuadEdgeSet(edgeIndexCount)
         while (!edgeStack.empty()) {
             val edge: QuadEdge = edgeStack.pop() as QuadEdge
             if (!visitedEdges.contains(edge)) {
@@ -578,7 +585,7 @@ class QuadEdgeSubdivision(
         // setVisitedAll(false);
         val edgeStack: Stack<QuadEdge> = ArrayList()
         edgeStack.push(startingEdge)
-        val visitedEdges: MutableSet<QuadEdge> = HashSet()
+        val visitedEdges = QuadEdgeSet(edgeIndexCount)
         while (!edgeStack.empty()) {
             val edge: QuadEdge = edgeStack.pop() as QuadEdge
             if (!visitedEdges.contains(edge)) {
@@ -628,7 +635,7 @@ class QuadEdgeSubdivision(
      */
     private fun fetchTriangleToVisit(
         edge: QuadEdge, edgeStack: Stack<QuadEdge>,
-        includeFrame: Boolean, visitedEdges: MutableSet<QuadEdge>
+        includeFrame: Boolean, visitedEdges: QuadEdgeSet
     ): Array<QuadEdge>? {
         var curr: QuadEdge = edge
         var edgeCount = 0
@@ -717,23 +724,18 @@ class QuadEdgeSubdivision(
     }
 
     private class TriangleCoordinatesVisitor : TriangleVisitor {
-        private val coordList = CoordinateList()
         private val triCoords: MutableList<Array<Coordinate>> = ArrayList()
         override fun visit(triEdges: Array<QuadEdge>) {
-            coordList.clear()
-            for (i in 0..2) {
-                val v: Vertex = triEdges[i].orig()!!
-                coordList.add(v.coordinate)
+            val p0: Coordinate = triEdges[0].orig()!!.coordinate
+            val p1: Coordinate = triEdges[1].orig()!!.coordinate
+            val p2: Coordinate = triEdges[2].orig()!!.coordinate
+            // close the ring, unless its ends are equal already (as CoordinateList.closeRing)
+            val closing = p0.copy()
+            if (p2.equals2D(closing)) {
+                //checkTriangleSize(pts);
+                return
             }
-            if (coordList.size > 0) {
-                coordList.closeRing()
-                val pts = coordList.toCoordinateArray()
-                if (pts.size != 4) {
-                    //checkTriangleSize(pts);
-                    return
-                }
-                triCoords.add(pts)
-            }
+            triCoords.add(arrayOf(p0, p1, p2, closing))
         }
 
         private fun checkTriangleSize(pts: Array<Coordinate>) {
@@ -871,19 +873,17 @@ class QuadEdgeSubdivision(
      */
     fun getVoronoiCellPolygon(qe: QuadEdge, geomFact: GeometryFactory): Polygon {
         var qe: QuadEdge = qe
-        val cellPts: MutableList<Coordinate> = ArrayList()
+        val coordList = CoordinateList()
         val startQE: QuadEdge = qe
         do {
 //    	Coordinate cc = circumcentre(qe);
             // use previously computed circumcentre
             val cc: Coordinate = qe.rot()!!.orig()!!.coordinate
-            cellPts.add(cc)
+            coordList.add(cc, false)
 
             // move to next triangle CW around vertex
             qe = qe.oPrev()!!
         } while (qe !== startQE)
-        val coordList = CoordinateList()
-        coordList.addAll(cellPts, false)
         coordList.closeRing()
         if (coordList.size < 4) {
             //System.out.println(coordList);

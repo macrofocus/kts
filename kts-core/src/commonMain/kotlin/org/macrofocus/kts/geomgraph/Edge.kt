@@ -25,12 +25,17 @@ import kotlin.jvm.JvmStatic
 class Edge @JvmOverloads constructor(var pts: Array<Coordinate>, label: Label? = null) :
     GraphComponent(label) {
     private var env: Envelope? = null
-    var eiList: EdgeIntersectionList =
-        EdgeIntersectionList(this)
+    // created on first use, as the edges of a buffer graph have no intersection list
+    private var edgeIntersectionList: EdgeIntersectionList? = null
+    var eiList: EdgeIntersectionList
+        get() = edgeIntersectionList ?: EdgeIntersectionList(this).also { edgeIntersectionList = it }
+        set(value) {
+            edgeIntersectionList = value
+        }
     private var name: String? = null
     private var mce: MonotoneChainEdge? = null
     override var isIsolated = true
-    private val depth: Depth = Depth()
+    private var depth: Depth? = null // created on first use
     private var depthDelta = 0 // the change in area depth from the R to L side of this edge
 
     fun getNumPoints(): Int {
@@ -65,7 +70,7 @@ class Edge @JvmOverloads constructor(var pts: Array<Coordinate>, label: Label? =
     }
 
     fun getDepth(): Depth {
-        return depth
+        return depth ?: Depth().also { depth = it }
     }
 
     /**

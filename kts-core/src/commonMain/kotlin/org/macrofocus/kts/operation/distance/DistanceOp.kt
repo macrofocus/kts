@@ -10,9 +10,9 @@
  */
 package org.macrofocus.kts.operation.distance
 
-import org.macrofocus.kts.algorithm.Distance.pointToSegment
 import org.macrofocus.kts.algorithm.Distance.segmentToSegment
 import org.macrofocus.kts.algorithm.PointLocator
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.*
 import org.macrofocus.kts.geom.util.LinearComponentExtracter
 import org.macrofocus.kts.geom.util.PointExtracter
@@ -20,6 +20,8 @@ import org.macrofocus.kts.geom.util.PolygonExtracter
 import org.macrofocus.kts.operation.distance.ConnectedElementLocationFilter.Companion.getLocations
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Find two points on two [Geometry]s which lie
@@ -274,30 +276,55 @@ class DistanceOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val termi
         ) return
         val coord0 = line0.coordinates
         val coord1 = line1.coordinates
+        val env1 = line1.envelopeInternal
+        val segCount1 = coord1.size - 1
+        // the bounds of blocks of segments of a long line1, which mostly are far from the segment of line0 as a whole
+        val blockSize = if (segCount1 > 2 * BLOCK_SIZE) BLOCK_SIZE else max(segCount1, 1)
+        var blockBounds: DoubleArray? = null
+        var upperBound = DistanceBound.upper(minDistance)
         // brute force approach!
         for (i in 0 until coord0.size - 1) {
 
             // short-circuit if line segment is far from line
             val segEnv0 = Envelope(coord0[i], coord0[i + 1])
-            if (segEnv0.distance(line1.envelopeInternal) > minDistance) continue
-            for (j in 0 until coord1.size - 1) {
-
-                // short-circuit if line segments are far apart
-                val segEnv1 = Envelope(coord1[j], coord1[j + 1])
-                if (segEnv0.distance(segEnv1) > minDistance) continue
-                val dist = segmentToSegment(
-                    coord0[i], coord0[i + 1],
-                    coord1[j], coord1[j + 1]
-                )
-                if (dist < minDistance) {
-                    minDistance = dist
-                    val seg0 = LineSegment(coord0[i], coord0[i + 1])
-                    val seg1 = LineSegment(coord1[j], coord1[j + 1])
-                    val closestPt = seg0.closestPoints(seg1)
-                    locGeom[0] = GeometryLocation(line0, i, closestPt[0])
-                    locGeom[1] = GeometryLocation(line1, j, closestPt[1])
+            if (segEnv0.distance(env1) > minDistance) continue
+            val minX0 = segEnv0.minX
+            val maxX0 = segEnv0.maxX
+            val minY0 = segEnv0.minY
+            val maxY0 = segEnv0.maxY
+            if (blockBounds == null && blockSize < segCount1) blockBounds = blockBounds(coord1)
+            for (start in 0 until segCount1 step blockSize) {
+                if (blockBounds != null) {
+                    // each gap is no greater than the one of any segment of the block, so all of them would be skipped below
+                    val b = start / BLOCK_SIZE * 4
+                    val dx = gap(minX0, maxX0, blockBounds[b], blockBounds[b + 1])
+                    val dy = gap(minY0, maxY0, blockBounds[b + 2], blockBounds[b + 3])
+                    if (dx * dx + dy * dy > upperBound) continue
                 }
-                if (minDistance <= terminateDistance) return
+                for (j in start until min(start + blockSize, segCount1)) {
+
+                    // short-circuit if line segments are far apart
+                    // most are, which the squared distance of the envelopes tells
+                    val dx = gap(minX0, maxX0, coord1[j].x, coord1[j + 1].x)
+                    val dy = gap(minY0, maxY0, coord1[j].y, coord1[j + 1].y)
+                    if (dx * dx + dy * dy > upperBound) continue
+                    val segEnv1 = Envelope(coord1[j], coord1[j + 1])
+                    if (segEnv0.distance(segEnv1) > minDistance) continue
+                    val dist = segmentToSegment(
+                        coord0[i], coord0[i + 1],
+                        coord1[j], coord1[j + 1]
+                    )
+                    if (dist < minDistance) {
+                        minDistance = dist
+                        upperBound = DistanceBound.upper(minDistance)
+                        val seg0 = LineSegment(coord0[i], coord0[i + 1])
+                        val seg1 = LineSegment(coord1[j], coord1[j + 1])
+                        val closestPt = seg0.closestPoints(seg1)
+                        locGeom[0] = GeometryLocation(line0, i, closestPt[0])
+                        locGeom[1] = GeometryLocation(line1, j, closestPt[1])
+                    }
+                    if (minDistance <= terminateDistance) return
+                }
             }
         }
     }
@@ -311,13 +338,15 @@ class DistanceOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val termi
         ) return
         val coord0 = line.coordinates
         val coord = pt.coordinate
+        var upperBound = DistanceBound.upper(minDistance)
         // brute force approach!
         for (i in 0 until coord0.size - 1) {
-            val dist = pointToSegment(
-                coord!!, coord0[i], coord0[i + 1]
+            val dist = DistanceBound.pointToSegment(
+                coord!!, coord0[i], coord0[i + 1], upperBound
             )
             if (dist < minDistance) {
                 minDistance = dist
+                upperBound = DistanceBound.upper(minDistance)
                 val seg = LineSegment(coord0[i], coord0[i + 1])
                 val segClosestPoint = seg.closestPoint(coord)
                 locGeom[0] = GeometryLocation(line, i, segClosestPoint)
@@ -328,6 +357,59 @@ class DistanceOp @JvmOverloads constructor(g0: Geometry, g1: Geometry, val termi
     }
 
     companion object {
+        private const val BLOCK_SIZE = 16
+
+        /**
+         * Computes the minimum and maximum x and y of each block of [BLOCK_SIZE] segments of a line.
+         * They are infinite if an ordinate is NaN, so that the segments of the block are not skipped.
+         */
+        private fun blockBounds(coord: Array<Coordinate>): DoubleArray {
+            val segCount = coord.size - 1
+            val bounds = DoubleArray((segCount + BLOCK_SIZE - 1) / BLOCK_SIZE * 4)
+            for (start in 0 until segCount step BLOCK_SIZE) {
+                var minX = Double.POSITIVE_INFINITY
+                var maxX = Double.NEGATIVE_INFINITY
+                var minY = Double.POSITIVE_INFINITY
+                var maxY = Double.NEGATIVE_INFINITY
+                for (j in start..min(start + BLOCK_SIZE, segCount)) {
+                    val x = coord[j].x
+                    val y = coord[j].y
+                    if (x.isNaN() || y.isNaN()) {
+                        minX = Double.NEGATIVE_INFINITY
+                        maxX = Double.POSITIVE_INFINITY
+                        minY = Double.NEGATIVE_INFINITY
+                        maxY = Double.POSITIVE_INFINITY
+                        break
+                    }
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
+                }
+                val b = start / BLOCK_SIZE * 4
+                bounds[b] = minX
+                bounds[b + 1] = maxX
+                bounds[b + 2] = minY
+                bounds[b + 3] = maxY
+            }
+            return bounds
+        }
+
+        /**
+         * Computes the gap between two intervals as [Envelope.distance] does between two envelopes in a dimension.
+         *
+         * @param min0 the minimum of the first interval
+         * @param max0 the maximum of the first interval
+         * @param a an end of the second interval
+         * @param b the other end of the second interval
+         * @return the gap, 0 if the intervals overlap
+         */
+        private fun gap(min0: Double, max0: Double, a: Double, b: Double): Double {
+            val min1 = if (a < b) a else b
+            val max1 = if (a < b) b else a
+            return if (max0 < min1) min1 - max0 else if (min0 > max1) min0 - max1 else 0.0
+        }
+
         /**
          * Compute the distance between the nearest points of two geometries.
          * @param g0 a [Geometry]

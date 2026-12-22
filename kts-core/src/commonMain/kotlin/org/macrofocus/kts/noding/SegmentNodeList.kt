@@ -23,7 +23,8 @@ import org.macrofocus.kts.util.Assert.isTrue
 class SegmentNodeList(  // the parent edge
     val edge: NodedSegmentString
 ) {
-    private val nodeMap: MutableMap<SegmentNode, Any?> = TreeMap()
+    // created with the first node, as most of the substrings created by noding have no nodes
+    private var nodeMap: MutableMap<SegmentNode, Any?>? = null
 
     /**
      * Gets the number of nodes in the list
@@ -31,7 +32,7 @@ class SegmentNodeList(  // the parent edge
      * @return the size of the list
      */
     fun size(): Int {
-        return nodeMap.size
+        return nodeMap?.size ?: 0
     }
 
     /**
@@ -42,6 +43,7 @@ class SegmentNodeList(  // the parent edge
      */
     fun add(intPt: Coordinate, segmentIndex: Int): SegmentNode {
         val eiNew = SegmentNode(edge, intPt, segmentIndex, edge.getSegmentOctant(segmentIndex))
+        val nodeMap = nodeMap ?: TreeMap<SegmentNode, Any?>().also { nodeMap = it }
         val ei = nodeMap[eiNew] as SegmentNode?
         if (ei != null) {
             // debugging sanity check
@@ -59,7 +61,7 @@ class SegmentNodeList(  // the parent edge
      * returns an iterator of SegmentNodes
      */
     operator fun iterator(): Iterator<*> {
-        return nodeMap.values.iterator()
+        return (nodeMap ?: TreeMap()).values.iterator()
     }
 
     /**

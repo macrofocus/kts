@@ -10,6 +10,7 @@
  */
 package org.macrofocus.kts.linearref
 
+import org.macrofocus.kts.algorithm.distance.DistanceBound
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Geometry
 import org.macrofocus.kts.geom.LineSegment
@@ -67,6 +68,7 @@ internal class LengthIndexOfPoint(private val linearGeom: Geometry) {
 
     private fun indexOfFromStart(inputPt: Coordinate, minIndex: Double): Double {
         var minDistance = Double.MAX_VALUE
+        var upperBound = DistanceBound.upper(minDistance)
         var ptMeasure = minIndex
         var segmentStartMeasure = 0.0
         val seg = LineSegment()
@@ -75,15 +77,17 @@ internal class LengthIndexOfPoint(private val linearGeom: Geometry) {
             if (!it.isEndOfLine) {
                 seg.p0 = it.segmentStart
                 seg.p1 = it.segmentEnd!!
-                val segDistance = seg.distance(inputPt)
-                val segMeasureToPt = segmentNearestMeasure(seg, inputPt, segmentStartMeasure)
-                if (segDistance < minDistance
-                    && segMeasureToPt > minIndex
-                ) {
-                    ptMeasure = segMeasureToPt
-                    minDistance = segDistance
+                val segDistance = DistanceBound.pointToSegment(inputPt, seg.p0, seg.p1, upperBound)
+                val segLength = seg.length
+                if (segDistance < minDistance) {
+                    val segMeasureToPt = segmentNearestMeasure(seg, segLength, inputPt, segmentStartMeasure)
+                    if (segMeasureToPt > minIndex) {
+                        ptMeasure = segMeasureToPt
+                        minDistance = segDistance
+                        upperBound = DistanceBound.upper(minDistance)
+                    }
                 }
-                segmentStartMeasure += seg.length
+                segmentStartMeasure += segLength
             }
             it.next()
         }
@@ -91,13 +95,13 @@ internal class LengthIndexOfPoint(private val linearGeom: Geometry) {
     }
 
     private fun segmentNearestMeasure(
-        seg: LineSegment, inputPt: Coordinate,
+        seg: LineSegment, segLength: Double, inputPt: Coordinate,
         segmentStartMeasure: Double
     ): Double {
         // found new minimum, so compute location distance of point
         val projFactor = seg.projectionFactor(inputPt)
         if (projFactor <= 0.0) return segmentStartMeasure
-        return if (projFactor <= 1.0) segmentStartMeasure + projFactor * seg.length else segmentStartMeasure + seg.length
+        return if (projFactor <= 1.0) segmentStartMeasure + projFactor * segLength else segmentStartMeasure + segLength
         // projFactor > 1.0
     }
 

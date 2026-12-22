@@ -38,11 +38,11 @@ actual abstract class Reader constructor() {
 }
 
 actual class StringReader actual constructor(val str: String) : Reader() {
-    private var position: Int = 0
+    internal val cursor = TextCursor(str)
 
-    actual override fun read(): Int = when (position) {
+    actual override fun read(): Int = when (cursor.position) {
         str.length -> -1
-        else -> str[position++].code
+        else -> str[cursor.position++].code
     }
 
     actual override fun read(dst: CharArray, off: Int, len: Int): Int {

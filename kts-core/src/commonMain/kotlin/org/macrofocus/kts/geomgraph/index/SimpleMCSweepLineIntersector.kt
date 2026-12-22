@@ -102,10 +102,21 @@ class SimpleMCSweepLineIntersector
     private fun computeIntersections(si: SegmentIntersector) {
         nOverlaps = 0
         prepareEvents()
+        // the insert events in order, and the number of them before each event
+        val inserts = arrayOfNulls<SweepLineEvent>(events.size)
+        val insertIndex = IntArray(events.size)
+        var insertCount = 0
+        for (i in events.indices) {
+            val ev: SweepLineEvent = events[i]
+            insertIndex[i] = insertCount
+            if (ev.isInsert) {
+                inserts[insertCount++] = ev
+            }
+        }
         for (i in events.indices) {
             val ev: SweepLineEvent = events[i]
             if (ev.isInsert) {
-                processOverlaps(i, ev.deleteEventIndex, ev, si)
+                processOverlaps(insertIndex[i], insertIndex[ev.deleteEventIndex], ev, inserts, si)
             }
             if (si.isDone) {
                 break
@@ -117,23 +128,21 @@ class SimpleMCSweepLineIntersector
         start: Int,
         end: Int,
         ev0: SweepLineEvent,
+        inserts: Array<SweepLineEvent?>,
         si: SegmentIntersector
     ) {
         val mc0: MonotoneChain = ev0.`object` as MonotoneChain
         /**
          * Since we might need to test for self-intersections,
          * include current INSERT event object in list of event objects to test.
-         * Last index can be skipped, because it must be a Delete event.
          */
         for (i in start until end) {
-            val ev1: SweepLineEvent = events[i]
-            if (ev1.isInsert) {
+            val ev1: SweepLineEvent = inserts[i]!!
+            // don't compare edges in same group, if labels are present
+            if (!ev0.isSameLabel(ev1)) {
                 val mc1: MonotoneChain = ev1.`object` as MonotoneChain
-                // don't compare edges in same group, if labels are present
-                if (!ev0.isSameLabel(ev1)) {
-                    mc0.computeIntersections(mc1, si)
-                    nOverlaps++
-                }
+                mc0.computeIntersections(mc1, si)
+                nOverlaps++
             }
         }
     }

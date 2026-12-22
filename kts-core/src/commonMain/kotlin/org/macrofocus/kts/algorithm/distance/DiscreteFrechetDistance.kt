@@ -77,7 +77,7 @@ class DiscreteFrechetDistance
         val diagonal = bresenhamDiagonal(
             coords0.size, coords1.size
         )
-        val distanceToPair: HashMap<Double, IntArray> = HashMap()
+        val distanceToPair = DistanceToPair()
         computeCoordinateDistances(coords0, coords1, diagonal, distances, distanceToPair)
         ptDist = computeFrechet(coords0, coords1, diagonal, distances, distanceToPair)
         return ptDist!!.distance
@@ -106,7 +106,7 @@ class DiscreteFrechetDistance
      */
     private fun computeCoordinateDistances(
         coords0: Array<Coordinate>?, coords1: Array<Coordinate>?, diagonal: IntArray,
-        distances: MatrixStorage, distanceToPair: HashMap<Double, IntArray>
+        distances: MatrixStorage, distanceToPair: DistanceToPair
     ) {
         val numDiag = diagonal.size
         var maxDistOnDiag = 0.0
@@ -125,7 +125,7 @@ class DiscreteFrechetDistance
                 val diagDist = coords0[i0].distance(coords1[j0])
                 if (diagDist > maxDistOnDiag) maxDistOnDiag = diagDist
                 distances[i0, j0] = diagDist
-                val _ = distanceToPair.getOrPut(diagDist) { intArrayOf(i0, j0) }
+                distanceToPair.add(diagDist, i0, j0)
                 k += 2
             }
         }
@@ -149,7 +149,7 @@ class DiscreteFrechetDistance
                     val dist = coords0[i].distance(coord1)
                     if (dist < maxDistOnDiag || i < imin) {
                         distances[i, j0] = dist
-                        val _ = distanceToPair.getOrPut(dist) { intArrayOf(i, j0) }
+                        distanceToPair.add(dist, i, j0)
                     } else break
                 } else break
                 i++
@@ -163,7 +163,7 @@ class DiscreteFrechetDistance
                     val dist = coord0.distance(coords1[j])
                     if (dist < maxDistOnDiag || j < jmin) {
                         distances[i0, j] = dist
-                        val _ = distanceToPair.getOrPut(dist) { intArrayOf(i0, j) }
+                        distanceToPair.add(dist, i0, j)
                     } else break
                 } else break
                 j++
@@ -173,6 +173,36 @@ class DiscreteFrechetDistance
         }
 
         //System.out.println(distances.toString());
+    }
+
+    /**
+     * A lookup for coordinate pairs based on a distance, which gives the first pair recorded for it.
+     * Only one distance is ever looked up, so the pairs are kept in arrays and searched then, instead of in a map.
+     */
+    private class DistanceToPair {
+        private var distances = DoubleArray(64)
+        private var pairs = IntArray(2 * 64)
+        private var size = 0
+
+        fun add(distance: Double, i: Int, j: Int) {
+            if (size == distances.size) {
+                distances = distances.copyOf(2 * size)
+                pairs = pairs.copyOf(4 * size)
+            }
+            distances[size] = distance
+            pairs[2 * size] = i
+            pairs[2 * size + 1] = j
+            size++
+        }
+
+        operator fun get(distance: Double): IntArray? {
+            for (k in 0 until size) {
+                val d = distances[k]
+                // equal as the keys of a map are (NaN)
+                if (!(d < distance || d > distance) && d.equals(distance)) return intArrayOf(pairs[2 * k], pairs[2 * k + 1])
+            }
+            return null
+        }
     }
 
     /**
@@ -288,7 +318,7 @@ class DiscreteFrechetDistance
         private fun indexOf(i: Int, j: Int): Int {
             val cLow = ri[i]
             val cHigh = ri[i + 1]
-            return if (cHigh <= cLow) cLow.inv() else ci.asList().binarySearch(j, cLow, cHigh)
+            return if (cHigh <= cLow) cLow.inv() else binarySearch(ci, j, cLow, cHigh)
         }
 
         override fun get(i: Int, j: Int): Double {
@@ -315,10 +345,8 @@ class DiscreteFrechetDistance
 
                 // move and update column indices, move values
                 vi = vi.inv()
-                for (ii in ri[numRows] downTo vi + 1) {
-                    ci[ii] = ci[ii - 1]
-                    v[ii] = v[ii - 1]
-                }
+                ci.copyInto(ci, vi + 1, vi, ri[numRows])
+                v.copyInto(v, vi + 1, vi, ri[numRows])
 
                 // insert column index
                 ci[vi] = j
@@ -344,6 +372,17 @@ class DiscreteFrechetDistance
         }
 
         companion object {
+            private fun binarySearch(a: IntArray, key: Int, fromIndex: Int, toIndex: Int): Int {
+                var low = fromIndex
+                var high = toIndex - 1
+                while (low <= high) {
+                    val mid = (low + high) ushr 1
+                    val value = a[mid]
+                    if (value < key) low = mid + 1 else if (value > key) high = mid - 1 else return mid
+                }
+                return low.inv()
+            }
+
             /**
              * Computes an initial value for the number of expected values
              * @param numRows the number of rows
@@ -427,7 +466,7 @@ class DiscreteFrechetDistance
          */
         private fun computeFrechet(
             coords0: Array<Coordinate>?, coords1: Array<Coordinate>?, diagonal: IntArray,
-            distances: MatrixStorage, distanceToPair: HashMap<Double, IntArray>
+            distances: MatrixStorage, distanceToPair: DistanceToPair
         ): PointPairDistance {
             var d = 0
             while (d < diagonal.size) {

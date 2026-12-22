@@ -13,6 +13,7 @@
 package org.macrofocus.kts.operation.valid
 
 import org.macrofocus.kts.algorithm.LineIntersector
+import org.macrofocus.kts.algorithm.Orientation
 import org.macrofocus.kts.algorithm.PolygonNodeTopology
 import org.macrofocus.kts.algorithm.RobustLineIntersector
 import org.macrofocus.kts.geom.Coordinate
@@ -79,11 +80,15 @@ internal class PolygonIntersectionAnalyzer
         val p01 = ss0.getCoordinate(segIndex0 + 1)
         val p10 = ss1.getCoordinate(segIndex1)
         val p11 = ss1.getCoordinate(segIndex1 + 1)
+        val isSameSegString = ss0 === ss1
+        //-- consecutive segments which only touch are valid (see the case of adjacent segments below)
+        if (isSameSegString && isConsecutiveTouch(segIndex0, p00, p01, segIndex1, p10, p11)) {
+            return NO_INVALID_INTERSECTION
+        }
         li.computeIntersection(p00, p01, p10, p11)
         if (!li.hasIntersection()) {
             return NO_INVALID_INTERSECTION
         }
-        val isSameSegString = ss0 === ss1
         /**
          * Check for an intersection in the interior of both segments.
          * Collinear intersections by definition contain an interior intersection.
@@ -185,6 +190,24 @@ internal class PolygonIntersectionAnalyzer
 
     companion object {
         private const val NO_INVALID_INTERSECTION = -1
+
+        /**
+         * Tests if two segments of a [SegmentString] are consecutive and
+         * intersect only at their common vertex, without computing the intersection.
+         * This is so if they are not collinear, and as the common vertex has orientation zero
+         * relative to both segments, the [RobustLineIntersector] finds it as a non-proper intersection.
+         *
+         * @return true if the segments only touch at their common vertex,
+         * false if they may not, or are not consecutive
+         */
+        internal fun isConsecutiveTouch(
+            segIndex0: Int, p00: Coordinate, p01: Coordinate,
+            segIndex1: Int, p10: Coordinate, p11: Coordinate
+        ): Boolean {
+            if (abs(segIndex1 - segIndex0) != 1) return false
+            val end1 = if (segIndex1 > segIndex0) p11 else p10
+            return Orientation.index(p00, p01, end1) != Orientation.COLLINEAR
+        }
 
         /**
          * For a segment string for a ring, gets the coordinate
