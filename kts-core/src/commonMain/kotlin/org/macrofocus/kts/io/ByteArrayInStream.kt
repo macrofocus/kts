@@ -24,6 +24,9 @@ class ByteArrayInStream(buffer: ByteArray) : InStream {
     private lateinit var buffer: ByteArray
     private var position = 0
 
+    // the doubles of the buffer, created when the first one is read
+    private var doubles: ByteArrayDoubles? = null
+
     /**
      * Creates a new stream based on the given buffer.
      *
@@ -41,6 +44,7 @@ class ByteArrayInStream(buffer: ByteArray) : InStream {
     fun setBytes(buffer: ByteArray) {
         this.buffer = buffer
         position = 0
+        doubles = null
     }
 
     /**
@@ -65,5 +69,24 @@ class ByteArrayInStream(buffer: ByteArray) : InStream {
         }
         position += numToRead
         return numToRead
+    }
+
+    /**
+     * Tests if there are enough bytes left for [readDouble]
+     */
+    internal fun hasDouble(): Boolean {
+        return buffer.size - position >= 8
+    }
+
+    /**
+     * Reads the next 8 bytes as a double, without copying them into a buffer as [read] does
+     *
+     * @param byteOrder the byte order code of [ByteOrderValues]
+     */
+    internal fun readDouble(byteOrder: Int): Double {
+        val doubles = doubles ?: ByteArrayDoubles(buffer).also { doubles = it }
+        val value = doubles.get(position, byteOrder)
+        position += 8
+        return value
     }
 }

@@ -28,6 +28,11 @@ class TaggedLineString(val parent: LineString, val minimumSize: Int, val isRing:
     private var segs: Array<TaggedLineSegment?>? = null
     private val resultSegs: MutableList<LineSegment> = ArrayList()
 
+    /**
+     * Whether each segment is in the [LineSectionIndex] of the line, if there is one.
+     */
+    internal var isIndexed: BooleanArray? = null
+
     init {
         init()
     }

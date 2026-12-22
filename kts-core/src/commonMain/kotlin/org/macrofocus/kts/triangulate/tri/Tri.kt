@@ -54,6 +54,11 @@ open class Tri
     @JvmField var tri2: Tri? = null
 
     /**
+     * The index of this triangle in the list of the [org.macrofocus.kts.triangulate.polygon.TriDelaunayImprover] working on it.
+     */
+    internal var index = 0
+
+    /**
      * Sets the adjacent triangles.
      * The vertices of the adjacent triangles are
      * assumed to match the appropriate vertices in this triangle.

@@ -48,6 +48,8 @@ class PriorityQueue<E : Comparable<E>> @JvmOverloads constructor(
      */
     private var heap: ArrayList<E>? = null
 
+    private val natural = cmp === naturalOrder<E>()
+
     constructor(c: Collection<E>) : this(c.size) {
         addAll(c)
     }
@@ -110,20 +112,22 @@ class PriorityQueue<E : Comparable<E>> @JvmOverloads constructor(
 
     override fun offer(e: E): Boolean {
         checkCriticalNotNull(e)
-        var node: Int = heap!!.size
-        heap!!.add(e)
+        val heap = heap as ArrayList<E?>
+        var node: Int = heap.size
+        heap.add(e)
         while (node > 0) {
             val childNode = node
             node = getParent(node)
-            if (cmp.compare(heap!![node], e) <= 0) {
+            val parent = heap[node]
+            if (compare(parent, e) <= 0) {
                 // parent is smaller, so we have a valid heap
-                heap!![childNode] = e
+                heap[childNode] = e
                 return true
             }
             // exchange with parent and try again
-            heap!![childNode] = heap!![node]
+            heap[childNode] = parent
         }
-        heap!![node] = e
+        heap[node] = e
         return true
     }
 
@@ -207,33 +211,40 @@ class PriorityQueue<E : Comparable<E>> @JvmOverloads constructor(
      */
     private fun mergeHeaps(node: Int) {
         var node = node
-        val heapSize: Int = heap!!.size
         val value: E = heap!![node]
+        val heap = heap as ArrayList<E?>
+        val heapSize: Int = heap.size
         while (!isLeaf(node, heapSize)) {
-            val smallestChild = getSmallestChild(node, heapSize)
-            if (cmp.compare(value, heap!![smallestChild]) < 0) {
+            var smallestChild = getLeftChild(node) // start with left child
+            var smallest = heap[smallestChild]
+            val rightChild = smallestChild + 1
+            if (rightChild < heapSize) {
+                val right = heap[rightChild]
+                if (compare(right, smallest) < 0) {
+                    // right child is smaller, go down that path
+                    smallestChild = rightChild
+                    smallest = right
+                }
+            }
+            if (compare(value, smallest) < 0) {
                 // Current node is smaller than the smallest child, so we are done.
                 break
             }
             // Move the smallest child up and iterate using its old slot.
-            heap!![node] = heap!![smallestChild]
+            heap[node] = smallest
             node = smallestChild
         }
-        heap!![node] = value
+        heap[node] = value
     }
 
-    private fun getSmallestChild(node: Int, heapSize: Int): Int {
-        var smallestChild: Int
-        val leftChild = getLeftChild(node) // start with left child
-        val rightChild = leftChild + 1
-        smallestChild = leftChild
-        if (rightChild < heapSize
-            && cmp.compare(heap!![rightChild], heap!![leftChild]) < 0
-        ) {
-            // right child is smaller, go down that path
-            smallestChild = rightChild
-        }
-        return smallestChild
+    /**
+     * Compares as [cmp] does. The natural order calls compareTo from here, where the JVM sees the elements of the
+     * queues only: the comparator is shared with every other collection. Nulls (addAll does not refuse them) are
+     * left to the comparator.
+     */
+    @Suppress("NOTHING_TO_INLINE")
+    private inline fun compare(a: E?, b: E?): Int {
+        return if (natural && a != null && b != null) a.compareTo(b) else (cmp as Comparator<E?>).compare(a, b)
     }
 
     private fun indexOf(o: Any?): Int {
@@ -250,11 +261,12 @@ class PriorityQueue<E : Comparable<E>> @JvmOverloads constructor(
      */
     private fun removeAtIndex(index: Int) {
         // Remove the last element; put it in place of the really removed element.
-        val lastValue: E = heap!!.removeAt(heap!!.size - 1)
+        val heap = heap!!
+        val lastValue: E = heap.removeAt(heap.size - 1)
         // Unless the last element was actually the one we wanted.
-        if (index < heap!!.size) {
+        if (index < heap.size) {
             // Move last element to the now-empty slot and reheap.
-            heap!![index] = lastValue
+            heap[index] = lastValue
             mergeHeaps(index)
         }
     }

@@ -11,10 +11,10 @@
 package org.macrofocus.kts.operation.polygonize
 
 import org.macrofocus.kts.algorithm.Orientation
-import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
 import org.macrofocus.kts.geom.*
 import org.macrofocus.kts.geom.impl.CoordinateArraySequence
 import org.macrofocus.kts.io.WKTWriter
+import org.macrofocus.kts.operation.overlayng.FewPointsInAreaLocator
 import org.macrofocus.kts.planargraph.DirectedEdge
 import org.macrofocus.kts.util.Assert
 
@@ -29,10 +29,10 @@ class EdgeRing(private val factory: GeometryFactory) {
 
     // cache the following data for efficiency
     private var ring: LinearRing? = null
-    private var locator: IndexedPointInAreaLocator? = null
+    private var locator: FewPointsInAreaLocator? = null
         private get() {
             if (field == null) {
-                field = IndexedPointInAreaLocator(getRing())
+                field = FewPointsInAreaLocator(getRing()!!)
             }
             return field
         }
@@ -155,7 +155,8 @@ class EdgeRing(private val factory: GeometryFactory) {
 
     fun locate(pt: Coordinate): Int {
         /**
-         * Use an indexed point-in-polygon for performance
+         * Use an indexed point-in-polygon for performance,
+         * if more than a few points are located
          */
         return locator!!.locate(pt)
     }

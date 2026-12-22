@@ -19,6 +19,7 @@ import org.macrofocus.kts.geom.util.GeometryMapper.flatMap
 import org.macrofocus.kts.index.chain.MonotoneChain
 import org.macrofocus.kts.index.chain.MonotoneChainSelectAction
 import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.noding.DistanceFilter
 import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
@@ -201,9 +202,12 @@ class OffsetCurve
         val bufferSegIndex = SegmentMCIndex(bufferRingPts)
         var bufferFirstIndex = -1
         var minRawPosition = -1.0
+        // reused for all raw segments
+        val matchEnv = Envelope()
+        val matchAction = MatchCurveSegmentAction(matchDistance, bufferRingPts, rawPosition)
         for (i in 0 until rawCurve.size - 1) {
             val minBufferIndexForSeg = matchSegments(
-                rawCurve[i], rawCurve[i + 1], i, bufferSegIndex, bufferRingPts, rawPosition
+                rawCurve[i], rawCurve[i + 1], i, bufferSegIndex, matchEnv, matchAction
             )
             if (minBufferIndexForSeg >= 0) {
                 val pos = rawPosition[minBufferIndexForSeg]
@@ -226,19 +230,18 @@ class OffsetCurve
      * @param raw1 a raw curve segment end point
      * @param rawCurveIndex the index of the raw curve segment
      * @param bufferSegIndex the spatial index of the buffer ring segments
-     * @param bufferPts the points of the buffer ring
-     * @param rawCurvePos the raw curve positions of the buffer ring segments
+     * @param matchEnv the envelope to use for the query
+     * @param matchAction the action to match a raw segment
      * @return the index of the minimum matched buffer segment
      */
     private fun matchSegments(
         raw0: Coordinate, raw1: Coordinate, rawCurveIndex: Int,
-        bufferSegIndex: SegmentMCIndex, bufferPts: Array<Coordinate>,
-        rawCurvePos: DoubleArray
+        bufferSegIndex: SegmentMCIndex,
+        matchEnv: Envelope, matchAction: MatchCurveSegmentAction
     ): Int {
-        val matchEnv = Envelope(raw0, raw1)
+        matchEnv.init(raw0, raw1)
         matchEnv.expandBy(matchDistance)
-        val matchAction =
-            MatchCurveSegmentAction(raw0, raw1, rawCurveIndex, matchDistance, bufferPts, rawCurvePos)
+        matchAction.init(raw0, raw1, rawCurveIndex)
         bufferSegIndex.query(matchEnv, matchAction)
         return matchAction.bufferMinIndex
     }
@@ -251,17 +254,27 @@ class OffsetCurve
      * @author Martin Davis
      */
     private class MatchCurveSegmentAction(
-        private val raw0: Coordinate,
-        private val raw1: Coordinate,
-        private val rawCurveIndex: Int,
         private val matchDistance: Double,
         private val bufferRingPts: Array<Coordinate>,
         private val rawCurveLoc: DoubleArray
     ) : MonotoneChainSelectAction() {
-        private val rawLen: Double = raw0.distance(raw1)
+        private val maxDelta = DistanceFilter.maxDelta(matchDistance)
+        private val rawSeg = LineSegment()
+        private var rawCurveIndex = 0
+        private var rawLen = -1.0 // computed on first use
         private var minRawLocation = -1.0
         var bufferMinIndex = -1
             private set
+
+        /** Starts the matching of a raw curve segment. */
+        fun init(raw0: Coordinate, raw1: Coordinate, rawCurveIndex: Int) {
+            rawSeg.p0 = raw0
+            rawSeg.p1 = raw1
+            this.rawCurveIndex = rawCurveIndex
+            rawLen = -1.0
+            minRawLocation = -1.0
+            bufferMinIndex = -1
+        }
 
         override fun select(mc: MonotoneChain, segIndex: Int) {
             /**
@@ -280,7 +293,7 @@ class OffsetCurve
              */
             val frac = segmentMatchFrac(
                 bufferRingPts[segIndex], bufferRingPts[segIndex + 1],
-                raw0, raw1, matchDistance
+                rawSeg.p0, rawSeg.p1, matchDistance
             )
             //-- no match
             if (frac < 0) return
@@ -302,8 +315,7 @@ class OffsetCurve
             if (!isMatch(buf0, buf1, raw0, raw1, matchDistance)) return -1.0
 
             //-- matched - determine location as fraction along raw segment
-            val seg = LineSegment(raw0, raw1)
-            return seg.segmentFraction(buf0)
+            return rawSeg.segmentFraction(buf0)
         }
 
         private fun isMatch(
@@ -313,7 +325,10 @@ class OffsetCurve
             raw1: Coordinate,
             matchDistance: Double
         ): Boolean {
+            // whichever is the longer one, the distances to it are larger than the match distance
+            if (DistanceFilter.isFar(buf0, buf1, raw0, raw1, maxDelta)) return false
             val bufSegLen = buf0.distance(buf1)
+            if (rawLen < 0) rawLen = raw0.distance(raw1)
             if (rawLen <= bufSegLen) {
                 if (matchDistance < pointToSegment(raw0, buf0, buf1)) return false
                 if (matchDistance < pointToSegment(raw1, buf0, buf1)) return false

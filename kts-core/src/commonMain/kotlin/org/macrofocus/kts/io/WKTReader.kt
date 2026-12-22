@@ -179,7 +179,7 @@ open class WKTReader @JvmOverloads constructor(private var geometryFactory: Geom
      */
     @Throws(ParseException::class)
     open fun read(wellKnownText: String): Geometry {
-        val reader: StringReader = StringReader(wellKnownText)
+        val reader: StringReader = createStringReader(wellKnownText)
         return try {
             read(reader)
         } finally {
@@ -232,18 +232,20 @@ open class WKTReader @JvmOverloads constructor(private var geometryFactory: Geom
         }
 
         // create a sequence for one coordinate
-        val offsetM = if (ordinateFlags.contains(Ordinate.Z)) 1 else 0
-        val coord = createCoordinate(ordinateFlags)
+        val hasZ = ordinateFlags.contains(Ordinate.Z)
+        val hasM = ordinateFlags.contains(Ordinate.M)
+        val offsetM = if (hasZ) 1 else 0
+        val coord = createCoordinate(hasZ, hasM)
         coord.setOrdinate(CoordinateSequence.X, precisionModel.makePrecise(getNextNumber(tokenizer)))
         coord.setOrdinate(CoordinateSequence.Y, precisionModel.makePrecise(getNextNumber(tokenizer)))
 
         // additionally read other vertices
-        if (ordinateFlags.contains(Ordinate.Z)) coord.setOrdinate(CoordinateSequence.Z, getNextNumber(tokenizer))
-        if (ordinateFlags.contains(Ordinate.M)) coord.setOrdinate(
+        if (hasZ) coord.setOrdinate(CoordinateSequence.Z, getNextNumber(tokenizer))
+        if (hasM) coord.setOrdinate(
             CoordinateSequence.Z + offsetM,
             getNextNumber(tokenizer)
         )
-        if (ordinateFlags.size == 2 && isAllowOldJtsCoordinateSyntax && isNumberNext(tokenizer)) {
+        if (!hasZ && !hasM && isAllowOldJtsCoordinateSyntax && isNumberNext(tokenizer)) {
             coord.setOrdinate(CoordinateSequence.Z, getNextNumber(tokenizer))
         }
 
@@ -254,9 +256,7 @@ open class WKTReader @JvmOverloads constructor(private var geometryFactory: Geom
         return coord
     }
 
-    private fun createCoordinate(ordinateFlags: EnumSet<Ordinate>): Coordinate {
-        val hasZ: Boolean = ordinateFlags.contains(Ordinate.Z)
-        val hasM: Boolean = ordinateFlags.contains(Ordinate.M)
+    private fun createCoordinate(hasZ: Boolean, hasM: Boolean): Coordinate {
         if (hasZ && hasM) return CoordinateXYZM()
         if (hasM) return CoordinateXYM()
         return if (hasZ || isAllowOldJtsCoordinateSyntax) Coordinate() else CoordinateXY()
@@ -365,7 +365,7 @@ open class WKTReader @JvmOverloads constructor(private var geometryFactory: Geom
                     Double.NaN
                 } else {
                     try {
-                        tokenizer.sval!!.toDouble()
+                        parseOrdinate(tokenizer.sval!!)
                     } catch (ex: NumberFormatException) {
                         throw parseErrorWithLine(tokenizer, "Invalid number: " + tokenizer.sval)
                     }

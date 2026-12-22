@@ -44,6 +44,9 @@ class CornerArea {
 
     fun area(pp: Coordinate, p: Coordinate, pn: Coordinate): Double {
         val area = Triangle.area(pp, p, pn)
+        //-- without smoothing the factor below is exactly 1, so skip computing the angle
+        // (which is not NaN, since the ordinates are finite if the area is)
+        if (smoothWeight == 0.0 && area.isFinite()) return area
         val ang = angleNorm(pp, p, pn)
         //-- rescale to [-1 .. 1], with 1 being narrow and -1 being flat
         val angBias = 1.0 - 2.0 * ang

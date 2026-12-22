@@ -141,7 +141,12 @@ abstract class AbstractSTRtree @JvmOverloads constructor(nodeCapacity: Int = DEF
         val parentBoundables: ArrayList<Any?> = ArrayList()
         parentBoundables.add(createNode(newLevel))
         val sortedChildBoundables: ArrayList<Any?> = ArrayList(childBoundables)
-        sortedChildBoundables.sortWith(comparator!!)
+        val comparator = comparator!!
+        if (comparator is CentreComparator) {
+            comparator.sort(sortedChildBoundables)
+        } else {
+            sortedChildBoundables.sortWith(comparator)
+        }
         val i: Iterator<*> = sortedChildBoundables.iterator()
         while (i.hasNext()) {
             val childBoundable: Boundable =

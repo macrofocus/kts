@@ -29,13 +29,18 @@ import org.macrofocus.kts.triangulate.tri.Tri
  * @author Martin Davis
  */
 internal class HullTri(p0: Coordinate, p1: Coordinate, p2: Coordinate) : Tri(p0, p1, p2), Comparable<HullTri> {
-    var size: Double
-        private set
+    // the size is the length of the longest edge until it is set. It is computed when needed, since it mostly is not
+    private var isSizeSet = false
+    var size: Double = 0.0
+        get() {
+            if (!isSizeSet) size = lengthOfLongestEdge()
+            return field
+        }
+        private set(value) {
+            field = value
+            isSizeSet = true
+        }
     var isMarked = false
-
-    init {
-        size = lengthOfLongestEdge()
-    }
 
     /**
      * Sets the size to be the length of the boundary edges.
@@ -47,7 +52,7 @@ internal class HullTri(p0: Coordinate, p1: Coordinate, p2: Coordinate) : Tri(p0,
     }
 
     fun setSizeToLongestEdge() {
-        size = lengthOfLongestEdge()
+        isSizeSet = false
     }
 
     fun setSizeToCircumradius() {

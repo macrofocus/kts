@@ -13,7 +13,6 @@
 package org.macrofocus.kts.operation.overlayng
 
 import org.macrofocus.kts.algorithm.Orientation.isCCW
-import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
 import org.macrofocus.kts.geom.*
 
 internal class OverlayEdgeRing(
@@ -41,10 +40,10 @@ internal class OverlayEdgeRing(
      * @return an array of the [Coordinate]s in this ring
      */
     private val coordinates: Array<Coordinate>
-    private var locator: IndexedPointInAreaLocator? = null
+    private var locator: FewPointsInAreaLocator? = null
         private get() {
             if (field == null) {
-                field = IndexedPointInAreaLocator(ring)
+                field = FewPointsInAreaLocator(ring!!)
             }
             return field
         }
@@ -154,7 +153,8 @@ internal class OverlayEdgeRing(
 
     fun locate(pt: Coordinate): Int {
         /**
-         * Use an indexed point-in-polygon for performance
+         * Use an indexed point-in-polygon for performance,
+         * if more than a few points are located
          */
         return locator!!.locate(pt)
     }

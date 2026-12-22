@@ -81,6 +81,19 @@ class CoverageRing private constructor(
     }
 
     /**
+     * Tests if some segment in the ring has unknown status
+     * (is neither matched nor invalid).
+     *
+     * @return true if some segment has unknown status
+     */
+    internal fun hasUnknown(): Boolean {
+        for (i in isMatched.indices) {
+            if (!isKnown(i)) return true
+        }
+        return false
+    }
+
+    /**
      * Tests if a segment is marked invalid.
      *
      * @param index the segment index

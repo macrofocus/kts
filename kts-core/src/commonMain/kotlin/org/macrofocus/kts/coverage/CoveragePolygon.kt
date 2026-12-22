@@ -12,16 +12,16 @@
  */
 package org.macrofocus.kts.coverage
 
-import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
 import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Envelope
 import org.macrofocus.kts.geom.Location
 import org.macrofocus.kts.geom.Polygon
+import org.macrofocus.kts.operation.overlayng.FewPointsInAreaLocator
 
 class CoveragePolygon(private val polygon: Polygon) {
     private val polyEnv: Envelope = polygon.envelopeInternal
-    internal var locator: IndexedPointInAreaLocator? = null
+    internal var locator: PointOnGeometryLocator? = null
 
     fun intersectsEnv(env: Envelope): Boolean {
         //-- test intersection explicitly to avoid expensive null check
@@ -47,7 +47,7 @@ class CoveragePolygon(private val polygon: Polygon) {
 
     private fun getPointLocator(): PointOnGeometryLocator {
         if (locator == null) {
-            locator = IndexedPointInAreaLocator(polygon)
+            locator = FewPointsInAreaLocator(polygon)
         }
         return locator!!
     }

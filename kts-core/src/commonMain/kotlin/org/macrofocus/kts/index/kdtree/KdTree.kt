@@ -13,8 +13,7 @@ package org.macrofocus.kts.index.kdtree
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.CoordinateList
 import org.macrofocus.kts.geom.Envelope
-import org.macrofocus.kts.legacy.pop
-import org.macrofocus.kts.legacy.push
+import org.macrofocus.kts.legacy.Math.abs
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
@@ -179,12 +178,17 @@ class KdTree
         var leafNode: KdNode? = root
         var isXLevel = true
         var isLessThan = true
+        // A distance is at least the difference of the ordinates, up to rounding: beyond this
+        // difference the point is out of tolerance, without computing the distance (false for NaN)
+        val maxOrdinateDiff = tolerance * (1 + 1e-12)
         /**
          * Traverse the tree, first cutting the plane left-right (by X ordinate)
          * then top-bottom (by Y ordinate)
          */
         while (currentNode != null) {
-            val isInTolerance = p.distance(currentNode.coordinate!!) <= tolerance
+            val nodePt = currentNode.coordinate!!
+            val isBeyondTolerance = abs(p.x - nodePt.x) > maxOrdinateDiff || abs(p.y - nodePt.y) > maxOrdinateDiff
+            val isInTolerance = !isBeyondTolerance && p.distance(nodePt) <= tolerance
 
             // check if point is already in tree (up to tolerance) and if so simply
             // return existing node
@@ -227,15 +231,23 @@ class KdTree
      * @param visitor a visitor to visit all nodes found by the search
      */
     fun query(queryEnv: Envelope, visitor: KdNodeVisitor) {
-        //-- Deque is faster than Stack
-        val queryStack: ArrayDeque<QueryStackFrame> = ArrayDeque()
+        //-- arrays used as a stack of the nodes and their levels, which avoids an object per visited node
+        var nodeStack = arrayOfNulls<KdNode>(QUERY_STACK_SIZE)
+        var isXLevelStack = BooleanArray(QUERY_STACK_SIZE)
+        var stackSize = 0
         var currentNode: KdNode? = root
         var isXLevel = true
 
         // search is computed via in-order traversal
         while (true) {
             if (currentNode != null) {
-                queryStack.push(QueryStackFrame(currentNode, isXLevel))
+                if (stackSize == nodeStack.size) {
+                    nodeStack = nodeStack.copyOf(2 * stackSize)
+                    isXLevelStack = isXLevelStack.copyOf(2 * stackSize)
+                }
+                nodeStack[stackSize] = currentNode
+                isXLevelStack[stackSize] = isXLevel
+                stackSize++
                 val searchLeft: Boolean = currentNode.isRangeOverLeft(isXLevel, queryEnv)
                 if (searchLeft) {
                     currentNode = currentNode.getLeft()
@@ -245,11 +257,11 @@ class KdTree
                 } else {
                     currentNode = null
                 }
-            } else if (!queryStack.isEmpty()) {
+            } else if (stackSize > 0) {
                 // currentNode is empty, so pop stack
-                val frame: QueryStackFrame = queryStack.pop()!!
-                currentNode = frame.getNode()
-                isXLevel = frame.isXLevel
+                stackSize--
+                currentNode = nodeStack[stackSize]!!
+                isXLevel = isXLevelStack[stackSize]
 
                 //-- check if search matches current node
                 if (queryEnv.contains(currentNode.coordinate!!)) {
@@ -268,12 +280,6 @@ class KdTree
                 //-- stack is empty and no current node
                 return
             }
-        }
-    }
-
-    private class QueryStackFrame(private val node: KdNode, val isXLevel: Boolean = false) {
-        fun getNode(): KdNode {
-            return node
         }
     }
 
@@ -361,6 +367,9 @@ class KdTree
     }
 
     companion object {
+        /** The initial size of the stack of a query, which grows with the depth of the tree */
+        private const val QUERY_STACK_SIZE = 16
+
         /**
          * Converts a collection of [KdNode]s
          * to an array of [Coordinate]s,

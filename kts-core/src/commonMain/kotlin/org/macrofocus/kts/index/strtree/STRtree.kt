@@ -72,8 +72,8 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
     override fun createParentBoundables(childBoundables: List<Any?>, newLevel: Int): List<Any?> {
         Assert.isTrue(childBoundables.isNotEmpty())
         val minLeafCount: Int = ceil(childBoundables.size / nodeCapacity.toDouble()).toInt()
-        val sortedChildBoundables: ArrayList<*> = ArrayList(childBoundables)
-        sortedChildBoundables.sortWith(xComparator)
+        val sortedChildBoundables: ArrayList<Any?> = ArrayList(childBoundables)
+        xComparator.sort(sortedChildBoundables)
         val verticalSlices = verticalSlices(
             sortedChildBoundables,
             ceil(sqrt(minLeafCount.toDouble())).toInt()
@@ -524,17 +524,15 @@ open class STRtree : AbstractSTRtree, SpatialIndex, Serializable {
          *
          */
         private const val serialVersionUID = 259274702368956900L
-        private val xComparator: Comparator<Any?> = Comparator { o1, o2 ->
-            compareDoubles(
-                centreX((o1 as Boundable).bounds as Envelope?),
-                centreX((o2 as Boundable).bounds as Envelope?)
-            )
+        private val xComparator = object : CentreComparator() {
+            override fun centre(item: Any?): Double {
+                return centreX((item as Boundable).bounds as Envelope?)
+            }
         }
-        private val yComparator: Comparator<Any?> = Comparator { o1, o2 ->
-            compareDoubles(
-                centreY((o1 as Boundable).bounds as Envelope?),
-                centreY((o2 as Boundable).bounds as Envelope?)
-            )
+        private val yComparator = object : CentreComparator() {
+            override fun centre(item: Any?): Double {
+                return centreY((item as Boundable).bounds as Envelope?)
+            }
         }
 
         private fun centreX(e: Envelope?): Double {

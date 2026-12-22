@@ -181,10 +181,10 @@ class LargestEmptyCircle(obstacles: Geometry?, boundary: Geometry?, tolerance: D
     }
 
     private fun compute() {
-        initBoundary()
-
         // check if already computed
         if (centerCell != null) return
+
+        initBoundary()
 
         // if boundaryPtLocater is not present then result is degenerate (represented as zero-radius circle)
         if (boundaryPtLocater == null) {

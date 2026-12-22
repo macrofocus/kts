@@ -79,7 +79,11 @@ class StreamTokenizer private constructor() {
 
     /* One of these will have the stream */
     private var inReader: Reader? = null
+    private var cursor: TextCursor? = null // of inReader, if it reads a string
     private var peekChar = -2
+
+    // the characters of the word being read, reused for each word
+    private val word = StringBuilder(20)
 
     /**
      * Constructs a new `StreamTokenizer` with `r` as source reader.
@@ -104,6 +108,7 @@ class StreamTokenizer private constructor() {
             throw NullPointerException("r == null")
         }
         inReader = r
+        cursor = getTextCursor(r)
     }
 
     /**
@@ -244,7 +249,29 @@ class StreamTokenizer private constructor() {
         }
         // Check for words
         if (currentType and TOKEN_WORD != 0.toByte()) {
-            val word = StringBuilder(20)
+            val cursor = cursor
+            if (cursor != null) {
+                // The same as below, without a call for each character
+                val text = cursor.text
+                var end = cursor.position
+                val start = end - 1
+                if (start >= 0 && text[start].code == currentChar) {
+                    do {
+                        currentChar = if (end < text.length) text[end].code else -1
+                        end++
+                    } while (currentChar != -1
+                        && (currentChar > 255 || tokenTypes[currentChar] and (TOKEN_WORD or TOKEN_DIGIT) != 0.toByte())
+                    )
+                    sval = text.substring(start, end - 1)
+                    cursor.position = if (currentChar == -1) end - 1 else end
+                    peekChar = currentChar
+                    if (forceLowercase) {
+                        sval = sval!!.lowercase()
+                    }
+                    return TT_WORD.also { ttype = it }
+                }
+            }
+            word.clear()
             while (true) {
                 word.append(currentChar.toChar())
                 currentChar = read()

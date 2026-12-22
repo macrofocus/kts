@@ -45,8 +45,11 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
      */
     private inner class CheckOrdinatesFilter constructor(checkOrdinateFlags: EnumSet<Ordinate>) :
         CoordinateSequenceFilter {
-        private val checkOrdinateFlags: EnumSet<Ordinate>
         private val outputOrdinates: EnumSet<Ordinate> = enumSetOf(Ordinate.X, Ordinate.Y)
+
+        // whether Z and M are still to be found: flags, since the filter is called for each coordinate
+        private var isCheckZ: Boolean
+        private var isCheckM: Boolean
 
         /**
          * Creates an instance of this class
@@ -54,17 +57,20 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
          * @param checkOrdinateFlags the index for the ordinates to test.
          */
         init {
-            this.checkOrdinateFlags = checkOrdinateFlags
+            isCheckZ = checkOrdinateFlags.contains(Ordinate.Z)
+            isCheckM = checkOrdinateFlags.contains(Ordinate.M)
         }
 
         /** @see org.macrofocus.kts.geom.CoordinateSequenceFilter.isGeometryChanged
          */
         override fun filter(seq: CoordinateSequence?, i: Int) {
-            if (checkOrdinateFlags.contains(Ordinate.Z) && !outputOrdinates.contains(Ordinate.Z)) {
-                if (!isNaN(seq!!.getZ(i))) outputOrdinates.add(Ordinate.Z)
+            if (isCheckZ && !isNaN(seq!!.getZ(i))) {
+                outputOrdinates.add(Ordinate.Z)
+                isCheckZ = false
             }
-            if (checkOrdinateFlags.contains(Ordinate.M) && !outputOrdinates.contains(Ordinate.M)) {
-                if (!isNaN(seq!!.getM(i))) outputOrdinates.add(Ordinate.M)
+            if (isCheckM && !isNaN(seq!!.getM(i))) {
+                outputOrdinates.add(Ordinate.M)
+                isCheckM = false
             }
         }
 
@@ -76,7 +82,7 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
         /** @see org.macrofocus.kts.geom.CoordinateSequenceFilter.isDone
          */
         override val isDone: Boolean
-            get() = outputOrdinates == checkOrdinateFlags
+            get() = !isCheckZ && !isCheckM
 
         /**
          * Gets the evaluated ordinate bit-pattern
@@ -85,6 +91,33 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
          */
         fun getOutputOrdinates(): EnumSet<Ordinate> {
             return outputOrdinates
+        }
+    }
+
+    /**
+     * The writer of [write] and [writeFormatted] to a string: a [StringWriter] without its lock and copies.
+     */
+    private class StringBuilderWriter : Writer() {
+        private val buf = StringBuilder()
+
+        override fun write(ch: Int) {
+            buf.append(ch.toChar())
+        }
+
+        override fun write(str: String) {
+            buf.append(str)
+        }
+
+        override fun write(src: CharArray, off: Int, len: Int) {
+            buf.append(src.concatToString(off, off + len))
+        }
+
+        override fun flush() {}
+
+        override fun close() {}
+
+        override fun toString(): String {
+            return buf.toString()
         }
     }
 
@@ -220,7 +253,7 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
      * Features Specification)
      */
     open fun write(geometry: Geometry): String {
-        val sw: Writer = StringWriter()
+        val sw: Writer = StringBuilderWriter()
         try {
             writeFormatted(geometry, false, sw)
         } catch (ex: IOException) {
@@ -249,7 +282,7 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
      * Features Specification), with newlines and spaces
      */
     open fun writeFormatted(geometry: Geometry): String {
-        val sw: Writer = StringWriter()
+        val sw: Writer = StringBuilderWriter()
         try {
             writeFormatted(geometry, true, sw)
         } catch (ex: IOException) {
@@ -587,24 +620,33 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
      * [.outputDimension] suggests this.
      *
      * @param  seq        the `CoordinateSequence` to process
+     * @param  hasZ       whether to write the Z value
+     * @param  hasM       whether to write the measure value
      * @param  i          the index of the coordinate to write
      * @param  writer     the output writer to append to
      * @param  formatter  the formatter to use for writing ordinate values
      */
     @Throws(IOException::class)
     private fun appendCoordinate(
-        seq: CoordinateSequence?, outputOrdinates: EnumSet<Ordinate>, i: Int,
+        seq: CoordinateSequence?, hasZ: Boolean, hasM: Boolean, i: Int,
         writer: Writer, formatter: OrdinateFormat
     ) {
-        writer.write(
-            writeNumber(seq!!.getX(i), formatter) + " " +
-                    writeNumber(seq.getY(i), formatter)
-        )
-        if (outputOrdinates.contains(Ordinate.Z)) {
+        if (writer is StringBuilderWriter) {
+            writer.write(writeNumber(seq!!.getX(i), formatter))
+            writer.write(" ")
+            writer.write(writeNumber(seq.getY(i), formatter))
+        } else {
+            // in one call, as a writer that is not ours may see
+            writer.write(
+                writeNumber(seq!!.getX(i), formatter) + " " +
+                        writeNumber(seq.getY(i), formatter)
+            )
+        }
+        if (hasZ) {
             writer.write(" ")
             writer.write(writeNumber(seq.getZ(i), formatter))
         }
-        if (outputOrdinates.contains(Ordinate.M)) {
+        if (hasM) {
             writer.write(" ")
             writer.write(writeNumber(seq.getM(i), formatter))
         }
@@ -656,6 +698,8 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
         } else {
             if (indentFirst) indent(useFormatting, level, writer)
             writer.write("(")
+            val hasZ = outputOrdinates.contains(Ordinate.Z)
+            val hasM = outputOrdinates.contains(Ordinate.M)
             for (i in 0 until seq.size()) {
                 if (i > 0) {
                     writer.write(", ")
@@ -665,7 +709,7 @@ open class WKTWriter @JvmOverloads constructor(outputDimension: Int = OUTPUT_DIM
                         indent(useFormatting, level + 1, writer)
                     }
                 }
-                appendCoordinate(seq, outputOrdinates, i, writer, formatter)
+                appendCoordinate(seq, hasZ, hasM, i, writer, formatter)
             }
             writer.write(")")
         }

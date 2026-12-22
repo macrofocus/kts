@@ -12,6 +12,7 @@
  */
 package org.macrofocus.kts.noding
 
+import org.macrofocus.kts.index.ItemVisitor
 import org.macrofocus.kts.index.SpatialIndex
 import org.macrofocus.kts.index.chain.MonotoneChain
 import org.macrofocus.kts.index.chain.MonotoneChainBuilder.getChains
@@ -72,14 +73,21 @@ class MCIndexNoder : SinglePassNoder {
 
     private fun intersectChains() {
         val overlapAction: MonotoneChainOverlapAction = SegmentOverlapAction(segInt)
+        // reused for all queries
+        val overlapChains: MutableList<Any?> = ArrayList()
+        val overlapVisitor = object : ItemVisitor {
+            override fun visitItem(item: Any?) {
+                overlapChains.add(item)
+            }
+        }
         val i: Iterator<*> = monoChains.iterator()
         while (i.hasNext()) {
             val queryChain = i.next() as MonotoneChain
             val queryEnv = queryChain.getEnvelope(overlapTolerance)
-            val overlapChains = index.query(queryEnv)
-            val j: Iterator<*> = overlapChains!!.iterator()
-            while (j.hasNext()) {
-                val testChain = j.next() as MonotoneChain
+            overlapChains.clear()
+            index.query(queryEnv, overlapVisitor)
+            for (j in overlapChains.indices) {
+                val testChain = overlapChains[j] as MonotoneChain
                 /**
                  * following test makes sure we only compare each pair of chains once
                  * and that we don't compare a chain to itself

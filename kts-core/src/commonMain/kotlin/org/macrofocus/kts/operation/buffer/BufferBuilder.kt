@@ -195,8 +195,8 @@ internal class BufferBuilder(bufParams: BufferParameters) {
      */
     protected fun insertUniqueEdge(e: Edge) {
 //<FIX> MD 8 Oct 03  speed up identical edge lookup
-        // fast lookup
-        val existingEdge = edgeList.findEqualEdge(e)
+        // fast lookup, which adds the edge to the list if no identical edge exists
+        val existingEdge = edgeList.addIfAbsent(e)
 
         // If an identical edge already exists, simply update its label
         if (existingEdge != null) {
@@ -216,9 +216,8 @@ internal class BufferBuilder(bufParams: BufferParameters) {
             val newDelta = existingDelta + mergeDelta
             existingEdge.setDepthDelta(newDelta)
         } else {   // no matching existing edge was found
-            // add this new edge to the list of edges in this graph
+            // this new edge has been added to the list of edges in this graph
             //e.setName(name + edges.size());
-            edgeList.add(e)
             e.setDepthDelta(depthDelta(e.label))
         }
     }

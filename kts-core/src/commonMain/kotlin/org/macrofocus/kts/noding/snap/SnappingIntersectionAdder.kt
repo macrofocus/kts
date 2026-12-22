@@ -17,6 +17,7 @@ import org.macrofocus.kts.algorithm.LineIntersector
 import org.macrofocus.kts.algorithm.RobustLineIntersector
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.legacy.Math.abs
+import org.macrofocus.kts.noding.DistanceFilter
 import org.macrofocus.kts.noding.NodedSegmentString
 import org.macrofocus.kts.noding.SegmentIntersector
 import org.macrofocus.kts.noding.SegmentString
@@ -33,6 +34,7 @@ class SnappingIntersectionAdder(
 ) : SegmentIntersector {
     private val li: LineIntersector = RobustLineIntersector()
     private val snapTolerance: Double
+    private val maxDelta: Double
     private val snapPointIndex: SnappingPointIndex
 
     /**
@@ -45,6 +47,7 @@ class SnappingIntersectionAdder(
     init {
         this.snapPointIndex = snapPointIndex
         this.snapTolerance = snapTolerance
+        this.maxDelta = DistanceFilter.maxDelta(snapTolerance)
     }
 
     /**
@@ -120,14 +123,16 @@ class SnappingIntersectionAdder(
         p0: Coordinate,
         p1: Coordinate
     ) {
+        // the distance to the segment is not below the tolerance
+        if (DistanceFilter.isFar(p, p0, p1, maxDelta)) return
         /**
          * Don't add intersection if candidate vertex is near endpoints of segment.
          * This avoids creating "zig-zag" linework
          * (since the vertex could actually be outside the segment envelope).
          * Also, this should have already been snapped.
          */
-        if (p.distance(p0) < snapTolerance) return
-        if (p.distance(p1) < snapTolerance) return
+        if (!DistanceFilter.isFar(p, p0, maxDelta) && p.distance(p0) < snapTolerance) return
+        if (!DistanceFilter.isFar(p, p1, maxDelta) && p.distance(p1) < snapTolerance) return
         val distSeg = Distance.pointToSegment(p, p0, p1)
         if (distSeg < snapTolerance) {
             // add node to target segment

@@ -136,11 +136,18 @@ class CoveragePolygonValidator(
         if (CoverageRing.isKnown(targetRings)) return
 
         /**
+         * The checks below skip segments with known state,
+         * so they have no effect on rings in which the state of all segments is known.
+         */
+        val unknownRings = targetRings.filter { it.hasUnknown() }
+        if (unknownRings.isEmpty()) return
+
+        /**
          * Here target has at least one unmatched segment.
          * Do further checks to see if any of them are are invalid.
          */
-        markInvalidInteractingSegments(targetRings, adjRings, gapWidth)
-        markInvalidInteriorSegments(targetRings, adjCovPolygons!!)
+        markInvalidInteractingSegments(unknownRings, adjRings, gapWidth)
+        markInvalidInteriorSegments(unknownRings, adjCovPolygons!!)
         //OLDmarkInvalidInteriorSegments(targetRings, adjPolygons);
     }
 

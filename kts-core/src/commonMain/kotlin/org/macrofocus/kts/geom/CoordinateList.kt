@@ -19,14 +19,13 @@ import org.macrofocus.kts.legacy.Cloneable
  * @version 1.7
  */
 
-open class CoordinateList
-/**
- * Constructs a new list without any coordinates
- */
-    () : MutableList<Coordinate> by arrayListOf(), Cloneable {
+open class CoordinateList private constructor(private val list: ArrayList<Coordinate>) :
+    MutableList<Coordinate> by list, Cloneable {
 
-    //With contributions from Markus Schaber [schabios@logi-track.com]  //[Jon Aquino 2004-03-25]
-    private val coordArrayType = arrayOf<Coordinate>()
+    /**
+     * Constructs a new list without any coordinates
+     */
+    constructor() : this(ArrayList())
 
     /**
      * Constructs a new list from an array of Coordinates, allowing repeated points.
@@ -53,7 +52,7 @@ open class CoordinateList
     }
 
     private fun ensureCapacity(size: Int) {
-//        (this as ArrayList<Coordinate>).ensureCapacity(size)
+        list.ensureCapacity(size)
     }
 
     open fun getCoordinate(i: Int): Coordinate {
@@ -193,8 +192,8 @@ open class CoordinateList
      * @return the coordinates
      */
     open fun toCoordinateArray(): Array<Coordinate> {
-        return toTypedArray().copyOf()
-//        return toArray(coordArrayType) as Array<Coordinate>
+        // a new array, no need to copy it
+        return toTypedArray()
     }
 
     /**
@@ -206,8 +205,7 @@ open class CoordinateList
      */
     open fun toCoordinateArray(isForward: Boolean): Array<Coordinate> {
         if (isForward) {
-//            return toArray(coordArrayType);
-            return toTypedArray().copyOf()
+            return toTypedArray()
         }
         // construct reversed array
         val size = size

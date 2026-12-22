@@ -12,7 +12,6 @@
  */
 package org.macrofocus.kts.operation.overlayng
 
-import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
 import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Envelope
@@ -127,11 +126,11 @@ internal class InputGeometry(geomA: Geometry?, geomB: Geometry?) {
     private fun getLocator(geomIndex: Int): PointOnGeometryLocator {
         return if (geomIndex == 0) {
             if (ptLocatorA == null) ptLocatorA =
-                IndexedPointInAreaLocator(getGeometry(geomIndex))
+                FewPointsInAreaLocator(getGeometry(geomIndex)!!)
             ptLocatorA!!
         } else {
             if (ptLocatorB == null) ptLocatorB =
-                IndexedPointInAreaLocator(getGeometry(geomIndex))
+                FewPointsInAreaLocator(getGeometry(geomIndex)!!)
             ptLocatorB!!
         }
     }

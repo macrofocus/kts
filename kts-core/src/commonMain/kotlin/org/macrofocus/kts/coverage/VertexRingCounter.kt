@@ -30,8 +30,8 @@ class VertexRingCounter(private val vertexRingCount: MutableMap<Coordinate, Int>
 
     override fun filter(seq: CoordinateSequence?, i: Int) {
         //-- for rings don't double-count duplicate endpoint
-        if (CoordinateSequences.isRing(seq!!) && i == 0) return
-        val v = seq.getCoordinate(i)
+        if (i == 0 && CoordinateSequences.isRing(seq!!)) return
+        val v = seq!!.getCoordinate(i)
         var count = vertexRingCount[v] ?: 0
         count++
         vertexRingCount[v] = count

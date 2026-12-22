@@ -123,6 +123,17 @@ class ByteOrderDataInStream {
         return getDouble(buf8, byteOrder)
     }
 
+    /**
+     * Reads a double value as [readDouble] does, but directly from the array of a [ByteArrayInStream]:
+     * [data] and [count] then do not include it.
+     */
+    @Throws(IOException::class, ParseException::class)
+    internal fun readOrdinate(): Double {
+        val stream = stream
+        // at the end of the input readDouble throws the exception
+        return if (stream is ByteArrayInStream && stream.hasDouble()) stream.readDouble(byteOrder) else readDouble()
+    }
+
     @Throws(IOException::class, ParseException::class)
     private fun read(buf: ByteArray) {
         val num: Int = stream!!.read(buf)

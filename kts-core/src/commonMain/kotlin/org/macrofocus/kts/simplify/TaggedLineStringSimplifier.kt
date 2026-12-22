@@ -78,7 +78,7 @@ class TaggedLineStringSimplifier(
             if (worstCaseSize < line.minimumSize) isValidToSimplify = false
         }
         val distance = DoubleArray(1)
-        val furthestPtIndex = findFurthestPoint(linePts, i, j, distance)
+        val furthestPtIndex = DouglasPeuckerLineSimplifier.findFurthestPoint(linePts, i, j, distance)
 
         // flattening must be less than distanceTolerance
         if (distance[0] > distanceTolerance) {
@@ -87,9 +87,7 @@ class TaggedLineStringSimplifier(
 
         if (isValidToSimplify) {
             // test if flattened section would cause intersection or jump
-            val flatSeg = LineSegment()
-            flatSeg.p0 = linePts[i]
-            flatSeg.p1 = linePts[j]
+            val flatSeg = LineSegment(linePts[i], linePts[j])
             isValidToSimplify = isTopologyValid(line, i, j, flatSeg)
         }
 
@@ -129,24 +127,6 @@ class TaggedLineStringSimplifier(
                 outputIndex.add(flatSeg)
             }
         }
-    }
-
-    private fun findFurthestPoint(pts: Array<Coordinate>, i: Int, j: Int, maxDistance: DoubleArray): Int {
-        val seg = LineSegment()
-        seg.p0 = pts[i]
-        seg.p1 = pts[j]
-        var maxDist = -1.0
-        var maxIndex = i
-        for (k in i + 1 until j) {
-            val midPt = pts[k]
-            val distance = seg.distance(midPt)
-            if (distance > maxDist) {
-                maxDist = distance
-                maxIndex = k
-            }
-        }
-        maxDistance[0] = maxDist
-        return maxIndex
     }
 
     /**
@@ -234,14 +214,15 @@ class TaggedLineStringSimplifier(
         val querySegs = inputIndex.query(flatSeg)
         for (item in querySegs) {
             val querySeg = item as TaggedLineSegment
+            /**
+             * Ignore any intersection if the segment is part of the section being collapsed
+             * to the candidate segment
+             * (tested first since many segments are, and this avoids computing the intersection)
+             */
+            if (line != null
+                && isInLineSection(line, excludeStart, excludeEnd, querySeg)
+            ) continue
             if (hasInvalidIntersection(querySeg, flatSeg)) {
-                /**
-                 * Ignore the intersection if the intersecting segment is part of the section being collapsed
-                 * to the candidate segment
-                 */
-                if (line != null
-                    && isInLineSection(line, excludeStart, excludeEnd, querySeg)
-                ) continue
                 return true
             }
         }
@@ -266,10 +247,7 @@ class TaggedLineStringSimplifier(
         line: TaggedLineString,
         start: Int, end: Int
     ) {
-        for (i in start until end) {
-            val seg: TaggedLineSegment = line.getSegment(i)!!
-            inputIndex.remove(seg)
-        }
+        inputIndex.remove(line, start, end)
     }
 
     companion object {

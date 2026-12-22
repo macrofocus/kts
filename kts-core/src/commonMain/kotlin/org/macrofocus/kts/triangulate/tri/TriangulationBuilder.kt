@@ -22,7 +22,8 @@ import kotlin.jvm.JvmStatic
  * @author mdavis
  */
 class TriangulationBuilder private constructor(triList: List<Tri>) {
-    private val triMap: HashMap<TriEdge, Tri> = HashMap()
+    // a triangulation has about 1.5 edges per triangle
+    private val triMap: HashMap<TriEdge, Tri> = HashMap(2 * triList.size)
 
     /**
      * Computes the triangulation of a set of [Tri]s.
@@ -35,37 +36,35 @@ class TriangulationBuilder private constructor(triList: List<Tri>) {
         }
     }
 
-    private fun find(p0: Coordinate, p1: Coordinate): Tri? {
-        val e: TriEdge = TriEdge(p0, p1)
-        return triMap[e]
-    }
-
     private fun add(tri: Tri) {
         val p0: Coordinate = tri.getCoordinate(0)
         val p1: Coordinate = tri.getCoordinate(1)
         val p2: Coordinate = tri.getCoordinate(2)
 
         // get adjacent triangles, if any
-        val n0: Tri? = find(p0, p1)
-        val n1: Tri? = find(p1, p2)
-        val n2: Tri? = find(p2, p0)
+        val e0 = TriEdge(p0, p1)
+        val e1 = TriEdge(p1, p2)
+        val e2 = TriEdge(p2, p0)
+        val n0: Tri? = triMap[e0]
+        val n1: Tri? = triMap[e1]
+        val n2: Tri? = triMap[e2]
         tri.setAdjacent(n0, n1, n2)
-        addAdjacent(tri, n0, p0, p1)
-        addAdjacent(tri, n1, p1, p2)
-        addAdjacent(tri, n2, p2, p0)
+        addAdjacent(tri, n0, e0, p1)
+        addAdjacent(tri, n1, e1, p2)
+        addAdjacent(tri, n2, e2, p0)
     }
 
     private fun addAdjacent(
         tri: Tri,
         adj: Tri?,
-        p0: Coordinate,
+        edge: TriEdge,
         p1: Coordinate
     ) {
         /**
          * If adjacent is null, this tri is first one to be recorded for edge
          */
         if (adj == null) {
-            triMap[TriEdge(p0, p1)] = tri
+            triMap[edge] = tri
             return
         }
         adj.setAdjacent(p1, tri)

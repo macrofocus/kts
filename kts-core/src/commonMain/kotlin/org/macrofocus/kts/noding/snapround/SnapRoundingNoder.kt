@@ -260,6 +260,14 @@ class SnapRoundingNoder(private val pm: PrecisionModel) : Noder {
     }
 
     private fun snapVertexNode(p0: Coordinate, ss: NodedSegmentString, segIndex: Int) {
+        if (!pixelIndex.hasNaN) {
+            // there is at most one pixel at the vertex, which can be searched directly
+            val hp = pixelIndex.find(p0)
+            if (hp != null && hp.isNode) {
+                ss.addIntersection(p0, segIndex)
+            }
+            return
+        }
         pixelIndex.query(p0, p0, object : KdNodeVisitor {
             override fun visit(node: KdNode?) {
                 val hp: HotPixel = node!!.data as HotPixel

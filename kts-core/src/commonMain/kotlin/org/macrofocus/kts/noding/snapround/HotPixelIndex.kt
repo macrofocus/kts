@@ -40,6 +40,10 @@ internal class HotPixelIndex(private val precModel: PrecisionModel) {
      */
     private val index: KdTree = KdTree()
 
+    /** Whether there is a pixel with a NaN ordinate. */
+    var hasNaN = false
+        private set
+
     /**
      * Utility class to shuffle an array of [Coordinate]s using
      * the Fisher-Yates shuffle algorithm
@@ -133,11 +137,16 @@ internal class HotPixelIndex(private val precModel: PrecisionModel) {
          * (but may become one later on).
          */
         hp = HotPixel(pRound, scaleFactor)
+        if (pRound.x.isNaN() || pRound.y.isNaN()) hasNaN = true
         index.insert(hp.coordinate, hp)
         return hp
     }
 
-    private fun find(pixelPt: Coordinate): HotPixel? {
+    /**
+     * Finds the hot pixel at a point (the rounded one). This is the one visited by [query] with this coordinate,
+     * unless there is a pixel with a NaN ordinate, which makes the query skip a part of the tree.
+     */
+    fun find(pixelPt: Coordinate): HotPixel? {
         val kdNode: KdNode = index.query(pixelPt) ?: return null
         return kdNode.data as HotPixel?
     }

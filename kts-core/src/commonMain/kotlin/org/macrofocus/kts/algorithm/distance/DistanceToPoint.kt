@@ -39,11 +39,15 @@ object DistanceToPoint {
     fun computeDistance(line: LineString, pt: Coordinate, ptDist: PointPairDistance) {
         val tempSegment = LineSegment()
         val coords = line.coordinates
+        var upperBound = ptDist.upperBound
         for (i in 0 until coords.size - 1) {
+            // skip the segments which cannot lower the minimum, without computing the closest point and its distance
+            if (DistanceBound.isFarther(coords[i], coords[i + 1], pt, upperBound)) continue
             tempSegment.setCoordinates(coords[i], coords[i + 1])
             // this is somewhat inefficient - could do better
             val closestPt = tempSegment.closestPoint(pt)
             ptDist.setMinimum(closestPt, pt)
+            upperBound = ptDist.upperBound
         }
     }
 

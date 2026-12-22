@@ -106,6 +106,93 @@ class DecimalFormat(s: String, val symbols: DecimalFormatSymbols) {
     }
 
     /**
+     * Formats a number to the same string as [format], working on the string of [Double.toString] instead of moving the
+     * digits in a buffer one by one. It keeps nothing in this object, unlike [format], so several threads can call it.
+     *
+     * @return the formatted number, or null for what is left to [format]: a number that is not finite, another decimal
+     * separator, or an unusual maximum of fraction digits (a negative one cuts into the integer digits)
+     */
+    internal fun formatDecimal(number: Double): String? {
+        val magnitude = Math.abs(number)
+        if (maximumFractionDigits !in 0..999 || symbols.decimalSeparator != '.' || !(magnitude <= Double.MAX_VALUE)) return null
+        // toString drops the sign of -0.0 on JS
+        if (magnitude == 0.0) return if (1 / number < 0.0) "-0" else "0"
+        val str = number.toString()
+        // No platform uses the scientific notation in this range; the other numbers have to be searched for it
+        var expIdx = -1
+        if (magnitude < 1e-3 || magnitude >= 1e7) {
+            expIdx = str.indexOf('E')
+            if (expIdx < 0) expIdx = str.indexOf('e')
+        }
+        val dot = str.indexOf('.')
+        if (expIdx < 0) {
+            if (dot < 0) return str
+            if (str.length - dot - 1 <= maximumFractionDigits) {
+                // nothing to round, only the trailing zeros of the fraction to remove
+                var end = str.length
+                while (str[end - 1] == '0') end--
+                return if (end == str.length) str else str.substring(0, if (end == dot + 1) dot else end)
+            }
+        }
+        return formatDigits(str, dot, expIdx)
+    }
+
+    /**
+     * The part of [formatDecimal] for the numbers to round and those in scientific notation.
+     *
+     * @param str the number as a string, with an optional sign
+     * @param dot the index of the decimal point in it, or -1
+     * @param expIdx the index of the E of the exponent in it, or -1
+     */
+    private fun formatDigits(str: String, dot: Int, expIdx: Int): String {
+        // the digits without the decimal point, and its position in them, which may be before or after them
+        val first = if (str[0] == '-') 1 else 0
+        val last = if (expIdx < 0) str.length else expIdx
+        var digits = if (dot < 0) str.substring(first, last) else str.substring(first, dot) + str.substring(dot + 1, last)
+        var position = (if (dot < 0) last else dot) - first
+        if (expIdx >= 0) position += str.substring(if (str[expIdx + 1] == '+') expIdx + 2 else expIdx + 1).toInt()
+
+        // the number of digits to keep, not positive when they are all zeros before the first digit
+        val keep = position + maximumFractionDigits
+        if (keep < digits.length) {
+            // Half up. The pre-rounding of format carries a 9 three digits further on into the digits before it, which
+            // makes a difference for 4999 only
+            if (keep >= 0 && (digits[keep] >= '5' || digits.startsWith("4999", keep))) {
+                var i = keep - 1
+                while (i >= 0 && digits[i] == '9') i--
+                if (i >= 0) {
+                    digits = digits.substring(0, i) + (digits[i] + 1)
+                } else {
+                    digits = "1"
+                    position++
+                }
+            } else {
+                digits = if (keep > 0) digits.substring(0, keep) else ""
+            }
+        }
+
+        // place the decimal point, without trailing zeros in the fraction
+        var end = digits.length
+        while (end > 0 && end > position && digits[end - 1] == '0') end--
+        val buf = StringBuilder()
+        buf.append(str, 0, first)
+        if (position <= 0) {
+            buf.append('0')
+            if (end > 0) {
+                buf.append('.')
+                for (i in position until 0) buf.append('0')
+                buf.append(digits, 0, end)
+            }
+        } else if (end <= position) {
+            buf.append(digits, 0, end)
+            for (i in end until position) buf.append('0')
+        } else {
+            buf.append(digits, 0, position).append('.').append(digits, position, end)
+        }
+        return buf.toString()
+    }
+
+    /**
      * Appends a scaled string representation to a buffer, returning the scale
      * (which is the number of places to the right of the end of the string the
      * decimal point should be moved -- i.e., 3.5 would be added to the buffer

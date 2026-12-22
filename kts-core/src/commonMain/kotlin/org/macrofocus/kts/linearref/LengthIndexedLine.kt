@@ -79,8 +79,10 @@ class LengthIndexedLine
      * @return the linear interval between the indices
      */
     fun extractLine(startIndex: Double, endIndex: Double): Geometry? {
-        val startIndex2 = clampIndex(startIndex)
-        val endIndex2 = clampIndex(endIndex)
+        // the length is computed only once
+        val length = linearGeom.length
+        val startIndex2 = clampIndex(startIndex, length)
+        val endIndex2 = clampIndex(endIndex, length)
         // if extracted line is zero-length, resolve start lower as well to ensure they are equal
         val resolveStartLower = startIndex2 == endIndex2
         val startLoc = locationOf(startIndex2, resolveStartLower)
@@ -206,14 +208,17 @@ class LengthIndexedLine
      * @return a valid index value
      */
     fun clampIndex(index: Double): Double {
-        val posIndex = positiveIndex(index)
-        val startIndex = startIndex
-        if (posIndex < startIndex) return startIndex
-        val endIndex = endIndex
-        return if (posIndex > endIndex) endIndex else posIndex
+        return clampIndex(index, linearGeom.length)
     }
 
-    private fun positiveIndex(index: Double): Double {
-        return if (index >= 0.0) index else linearGeom.length + index
+    private fun clampIndex(index: Double, length: Double): Double {
+        val posIndex = positiveIndex(index, length)
+        val startIndex = startIndex
+        if (posIndex < startIndex) return startIndex
+        return if (posIndex > length) length else posIndex
+    }
+
+    private fun positiveIndex(index: Double, length: Double): Double {
+        return if (index >= 0.0) index else length + index
     }
 }

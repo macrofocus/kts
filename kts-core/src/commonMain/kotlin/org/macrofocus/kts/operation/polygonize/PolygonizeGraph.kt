@@ -217,21 +217,25 @@ class PolygonizeGraph
                 dangleLines.add(e.line)
                 val toNode: Node = de.toNode
                 // add the toNode to the list to be processed, if it is now a dangle
-                if (getDegreeNonDeleted(toNode) == 1) nodeStack.push(toNode)
+                if (isDegreeOneNonDeleted(toNode)) nodeStack.push(toNode)
             }
         }
         return dangleLines
     }
 
     companion object {
-        private fun getDegreeNonDeleted(node: Node): Int {
+        /**
+         * Tests if a node has exactly one edge which is not deleted.
+         * Stops at the second one, so that removing the dangles at a node of high degree
+         * does not scan all its edges for each of them.
+         */
+        private fun isDegreeOneNonDeleted(node: Node): Boolean {
             val edges: List<DirectedEdge> = node.outEdges.edges
             var degree = 0
-            val i: Iterator<DirectedEdge> = edges.iterator()
-            while (i.hasNext()) {
-                if (!i.next().isMarked) degree++
+            for (i in edges.indices) {
+                if (!edges[i].isMarked && ++degree > 1) return false
             }
-            return degree
+            return degree == 1
         }
 
         private fun getDegree(node: Node, label: Long): Int {

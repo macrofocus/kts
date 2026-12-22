@@ -12,10 +12,11 @@
  */
 package org.macrofocus.kts.operation.valid
 
-import org.macrofocus.kts.algorithm.locate.IndexedPointInAreaLocator
+import org.macrofocus.kts.algorithm.locate.PointOnGeometryLocator
 import org.macrofocus.kts.geom.*
 import org.macrofocus.kts.index.SpatialIndex
 import org.macrofocus.kts.index.strtree.STRtree
+import org.macrofocus.kts.operation.overlayng.FewPointsInAreaLocator
 
 /**
  * Tests whether a MultiPolygon has any element polygon
@@ -28,7 +29,7 @@ import org.macrofocus.kts.index.strtree.STRtree
  */
 internal class IndexedNestedPolygonTester(private val multiPoly: MultiPolygon) {
     private var index: SpatialIndex? = null
-    private var locators: Array<IndexedPointInAreaLocator?>? = null
+    private var locators: Array<PointOnGeometryLocator?>? = null
 
     /**
      * Gets a point on a nested polygon, if one exists.
@@ -51,13 +52,13 @@ internal class IndexedNestedPolygonTester(private val multiPoly: MultiPolygon) {
         }
     }
 
-    private fun getLocator(polyIndex: Int): IndexedPointInAreaLocator {
+    private fun getLocator(polyIndex: Int): PointOnGeometryLocator {
         if (locators == null) {
             locators = arrayOfNulls(multiPoly.numGeometries)
         }
         var locator = locators!![polyIndex]
         if (locator == null) {
-            locator = IndexedPointInAreaLocator(multiPoly.getGeometryN(polyIndex))
+            locator = FewPointsInAreaLocator(multiPoly.getGeometryN(polyIndex))
             locators!![polyIndex] = locator
         }
         return locator
@@ -101,7 +102,7 @@ internal class IndexedNestedPolygonTester(private val multiPoly: MultiPolygon) {
      */
     private fun findNestedPoint(
         shell: LinearRing?,
-        possibleOuterPoly: Polygon, locator: IndexedPointInAreaLocator
+        possibleOuterPoly: Polygon, locator: PointOnGeometryLocator
     ): Coordinate? {
         /**
          * Try checking two points, since checking point location is fast.

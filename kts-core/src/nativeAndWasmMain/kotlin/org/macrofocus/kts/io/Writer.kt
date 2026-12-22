@@ -31,6 +31,11 @@ actual abstract class Writer protected actual constructor() {
     }
 
     actual open fun write(str: String) {
+        // The same without the copy. Not an override in StringWriter, which would change the API of the klib
+        if (this is StringWriter) {
+            append(str)
+            return
+        }
         val buf = CharArray(str.length)
         for (i in str.indices)
             buf[i] = str[i]
@@ -79,9 +84,17 @@ actual open class PrintWriter actual constructor(val w: Writer) : Writer() {
 actual class StringWriter : Writer() {
     private val sb = StringBuilder()
 
+    internal fun append(str: String) {
+        sb.append(str)
+    }
+
     actual override fun toString(): String = sb.toString()
     actual override fun write(src: CharArray, off: Int, len: Int) {
-        src.slice(off until off + len).forEach { sb.append(it) }
+        val end = off + len
+        if (end <= off) return
+        // the exception of an invalid range, which appendRange words differently
+        if (off < 0 || end > src.size) src.copyOfRange(off, end)
+        sb.appendRange(src, off, end)
     }
 
     actual override fun flush() {}

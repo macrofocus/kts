@@ -11,6 +11,7 @@
 package org.macrofocus.kts.operation.distance
 
 import org.macrofocus.kts.geom.*
+import org.macrofocus.kts.index.strtree.ItemBoundable
 import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.jvm.JvmStatic
 
@@ -22,8 +23,18 @@ object FacetSequenceTreeBuilder {
     private const val STR_TREE_NODE_CAPACITY = 4
     @JvmStatic
     fun build(g: Geometry): STRtree {
-        val tree = STRtree(STR_TREE_NODE_CAPACITY)
         val sections: MutableList<FacetSequence> = computeFacetSequences(g)
+        if (sections.size == 1) {
+            // a single section (mostly a point) makes a tree of a single node: create it as built, without sorting and slicing
+            val section = sections[0]
+            val env = section.envelope
+            if (!env.isNull) {
+                val root = STRtree.STRtreeNode(0)
+                root.addChildBoundable(ItemBoundable(env, section))
+                return STRtree(STR_TREE_NODE_CAPACITY, root)
+            }
+        }
+        val tree = STRtree(STR_TREE_NODE_CAPACITY)
         val i: Iterator<*> = sections.iterator()
         while (i.hasNext()) {
             val section: FacetSequence = i.next() as FacetSequence
