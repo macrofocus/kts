@@ -127,6 +127,7 @@ public class CoordinateSequencesTest extends TestCase {
    *
    * @deprecated only use to update {@link #ordinateValues}
    */
+  @Deprecated
   public void ttestCreateRandomOrdinates() {
     CoordinateSequence sequence = createRandomTestSequence(CoordinateArraySequenceFactory.instance(), 20,
             2, new Random(7),
@@ -171,6 +172,7 @@ public class CoordinateSequencesTest extends TestCase {
   /**
    * @deprecated only use to update in conjunction with {@link this.ttestCreateRandomOrdinates}
    */
+  @Deprecated
   private static CoordinateSequence createRandomTestSequence(CoordinateSequenceFactory csFactory, int size, int dim,
                                                    Random rnd, Envelope range, PrecisionModel pm)
   {

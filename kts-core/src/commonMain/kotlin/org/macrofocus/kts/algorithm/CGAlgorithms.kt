@@ -8,6 +8,8 @@
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
+@file:Suppress("DEPRECATION")
+
 package org.macrofocus.kts.algorithm
 
 import org.macrofocus.kts.geom.Coordinate

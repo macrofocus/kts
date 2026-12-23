@@ -81,6 +81,7 @@ class AxisPlaneCoordinateSequence private constructor(
         throw UnsupportedOperationException()
     }
 
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun clone(): Any {
         throw UnsupportedOperationException()
     }
