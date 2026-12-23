@@ -93,7 +93,7 @@ actual class StringWriter : Writer() {
         val end = off + len
         if (end <= off) return
         // the exception of an invalid range, which appendRange words differently
-        if (off < 0 || end > src.size) src.copyOfRange(off, end)
+        if (off < 0 || end > src.size) { val _ = src.copyOfRange(off, end) }
         sb.appendRange(src, off, end)
     }
 

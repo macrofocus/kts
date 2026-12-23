@@ -530,7 +530,7 @@ open class GeometryFactory
         return editor.edit(g, CoordSeqCloneOp(coordinateSequenceFactory))
     }
 
-    private class CoordSeqCloneOp(open var coordinateSequenceFactory: CoordinateSequenceFactory) :
+    private class CoordSeqCloneOp(var coordinateSequenceFactory: CoordinateSequenceFactory) :
         GeometryEditor.CoordinateSequenceOperation() {
         override fun edit(coordSeq: CoordinateSequence?, geometry: Geometry?): CoordinateSequence {
             return coordinateSequenceFactory.create(coordSeq!!)
