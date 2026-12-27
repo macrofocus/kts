@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -20,6 +20,8 @@ import kotlin.math.floor
  * calls the lambda with the items found, without building a list or boxing a visitor.
  *
  * Built once with a [Builder] (or [toPackedRTree]); immutable then, so it can be shared between threads.
+ *
+ * @author Luc Girardin
  */
 class PackedRTree<T> @PublishedApi internal constructor(
     @PublishedApi internal val items: Array<Any?>,

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -28,6 +28,7 @@ import kotlin.random.Random
  * when creating the HotPixels for them.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class HotPixelIndex(private val precModel: PrecisionModel) {
     private val scaleFactor: Double = precModel.getScale()

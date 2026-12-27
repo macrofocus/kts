@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Felix Obermaier.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -53,6 +53,7 @@ import kotlin.jvm.JvmStatic
  *
  * @see [
  * Fast Discrete Fréchet Distance](https://towardsdatascience.com/fast-discrete-fr%C3%A9chet-distance-d6b422a8fb77)
+ * @author Luc Girardin (Kotlin port)
  */
 class DiscreteFrechetDistance
 /**

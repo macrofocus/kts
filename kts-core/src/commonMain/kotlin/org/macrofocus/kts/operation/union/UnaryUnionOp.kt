@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -47,6 +47,7 @@ import kotlin.jvm.JvmStatic
  * (although the polygon components must all still be individually valid.)
  *
  * @author mbdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class UnaryUnionOp {
     private var geomFact: GeometryFactory? = null

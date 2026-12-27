@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -14,6 +14,9 @@ import org.macrofocus.kts.geom.Envelope
 import org.macrofocus.kts.legacy.Math.pow
 import org.macrofocus.kts.shape.fractal.HilbertCode.encode
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class HilbertEncoder(private val level: Int, extent: Envelope) {
     private val minx: Double
     private val miny: Double

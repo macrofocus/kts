@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -26,6 +26,8 @@ import kotlin.math.abs
 /**
  * Receives the outline of geometries, e.g. an adapter to a Compose `Path`, a Skia `Path` or a `GeneralPath`. The
  * rings of a polygon come as successive closed subpaths, the shell first: fill them with the even-odd rule.
+ *
+ * @author Luc Girardin
  */
 interface PathSink {
     fun moveTo(x: Double, y: Double)
@@ -38,12 +40,20 @@ interface PathSink {
     fun point(x: Double, y: Double) {}
 }
 
-/** Maps world coordinates to view coordinates, writing the result in [out]. */
+/**
+ * Maps world coordinates to view coordinates, writing the result in [out].
+ *
+ * @author Luc Girardin
+ */
 fun interface ViewTransform {
     fun transform(x: Double, y: Double, out: MutableXY)
 }
 
-/** The usual view transformation: `x * scaleX + translateX`, `y * scaleY + translateY` (scaleY < 0 flips north up). */
+/**
+ * The usual view transformation: `x * scaleX + translateX`, `y * scaleY + translateY` (scaleY < 0 flips north up).
+ *
+ * @author Luc Girardin
+ */
 class ScaleTranslate(
     val scaleX: Double,
     val scaleY: Double,
@@ -171,6 +181,8 @@ private class PathEmitter(
 /**
  * A recorded path: its commands in a `ByteArray` and its coordinates in a `DoubleArray`. Recording happens once (off
  * the UI thread, see [toPackedPaths]) and [replay] costs a pass over two arrays per frame.
+ *
+ * @author Luc Girardin
  */
 class PackedPath internal constructor(private val commands: ByteArray, private val coordinates: DoubleArray) {
     val commandCount: Int get() = commands.size
@@ -199,7 +211,11 @@ class PackedPath internal constructor(private val commands: ByteArray, private v
     }
 }
 
-/** A [PathSink] recording what it receives in a [PackedPath]. */
+/**
+ * A [PathSink] recording what it receives in a [PackedPath].
+ *
+ * @author Luc Girardin
+ */
 class PathRecorder : PathSink {
     private var commands = ByteArray(64)
     private var coordinates = DoubleArray(128)

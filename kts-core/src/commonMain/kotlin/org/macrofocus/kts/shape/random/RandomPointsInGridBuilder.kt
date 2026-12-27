@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -28,6 +28,7 @@ import kotlin.random.Random
  * where the points are constrained to lie in the cells of a grid.
  *
  * @author mbdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class RandomPointsInGridBuilder : GeometricShapeBuilder {
     private var isConstrainedToCircle = false

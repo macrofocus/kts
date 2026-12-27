@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -20,7 +20,11 @@ expect fun platformDescription(): String
 /** Runs [block], which may suspend, to completion (runBlocking where there is one, a promise on JS and Wasm). */
 expect fun runBenchmarkProgram(block: suspend () -> Unit)
 
-/** One measured operation: the median of [Harness.rounds] runs after one warm-up run. */
+/**
+ * One measured operation: the median of [Harness.rounds] runs after one warm-up run.
+ *
+ * @author Luc Girardin
+ */
 class Result(val implementation: String, val operation: String, val millis: Double, val runs: List<Double>, val check: String)
 
 class Harness(val implementation: String, val rounds: Int) {

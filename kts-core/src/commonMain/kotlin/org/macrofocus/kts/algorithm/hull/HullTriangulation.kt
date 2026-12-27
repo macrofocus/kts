@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -27,6 +27,7 @@ import org.macrofocus.kts.util.Assert
  * lists of [HullTri]s.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 internal object HullTriangulation {
     fun createDelaunayTriangulation(geom: Geometry?): MutableList<HullTri> {

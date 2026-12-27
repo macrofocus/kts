@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -21,6 +21,7 @@ import kotlin.jvm.JvmStatic
  *
  * @version 1.7
  * @see GeometryExtracter
+ * @author Luc Girardin (Kotlin port)
  */
 class PolygonExtracter(comps: MutableList<Polygon>) : GeometryFilter {
     private val comps: MutableList<Polygon>

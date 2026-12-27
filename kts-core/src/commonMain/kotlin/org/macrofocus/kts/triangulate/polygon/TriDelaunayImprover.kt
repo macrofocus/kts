@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -25,6 +25,7 @@ import kotlin.math.max
  * with the constraints being the boundary of the input triangulation.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class TriDelaunayImprover private constructor(triList: List<Tri>) {
     private val triList: List<Tri>

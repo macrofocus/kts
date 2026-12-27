@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -111,7 +111,11 @@ inline fun CoordinateSequence.forEachXY(action: (x: Double, y: Double) -> Unit) 
     for (i in 0 until size()) action(getX(i), getY(i))
 }
 
-/** A mutable pair of coordinates: the vertex being moved by [transformCoordinates], the output of a [ViewTransform]. */
+/**
+ * A mutable pair of coordinates: the vertex being moved by [transformCoordinates], the output of a [ViewTransform].
+ *
+ * @author Luc Girardin
+ */
 class MutableXY(var x: Double = 0.0, var y: Double = 0.0)
 
 /**

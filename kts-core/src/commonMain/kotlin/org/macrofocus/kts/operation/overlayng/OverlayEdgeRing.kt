@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,9 @@ package org.macrofocus.kts.operation.overlayng
 import org.macrofocus.kts.algorithm.Orientation.isCCW
 import org.macrofocus.kts.geom.*
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 internal class OverlayEdgeRing(
     start: OverlayEdge,
     geometryFactory: GeometryFactory

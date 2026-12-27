@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -14,6 +14,9 @@ import org.macrofocus.kts.geom.*
 import org.macrofocus.kts.legacy.Math.min
 import kotlin.jvm.JvmField
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 abstract class GeometricShapeBuilder(protected @JvmField var geomFactory: GeometryFactory) {
     @JvmField
     var extent = Envelope(0.0, 1.0, 0.0, 1.0)

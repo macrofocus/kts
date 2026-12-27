@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2023 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -23,6 +23,7 @@ import kotlin.jvm.JvmStatic
  * to detect when the final value has been determined.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 abstract class BasicPredicate : TopologyPredicate {
 

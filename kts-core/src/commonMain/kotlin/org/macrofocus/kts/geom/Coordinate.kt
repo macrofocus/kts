@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Vivid Solutions
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -47,6 +47,7 @@ import kotlin.jvm.JvmStatic
  * accessors, or [.getOrdinate] are recommended.
  *
  * @version 1.16
+ * @author Luc Girardin (Kotlin port)
  */
 open class Coordinate
 /**

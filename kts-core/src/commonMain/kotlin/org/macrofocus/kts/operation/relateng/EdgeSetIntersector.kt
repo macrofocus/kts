@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2023 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,9 @@ import org.macrofocus.kts.index.chain.MonotoneChainOverlapAction
 import org.macrofocus.kts.index.hprtree.HPRtree
 import org.macrofocus.kts.noding.SegmentString
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class EdgeSetIntersector(
     edgesA: List<RelateSegmentString>,
     edgesB: List<RelateSegmentString>,

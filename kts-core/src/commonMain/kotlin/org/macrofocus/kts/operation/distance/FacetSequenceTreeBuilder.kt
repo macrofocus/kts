@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,9 @@ import org.macrofocus.kts.index.strtree.ItemBoundable
 import org.macrofocus.kts.index.strtree.STRtree
 import kotlin.jvm.JvmStatic
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 object FacetSequenceTreeBuilder {
     // 6 seems to be a good facet sequence size
     private const val FACET_SEQUENCE_SIZE = 6

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -20,6 +20,8 @@ import org.macrofocus.kts.index.strtree.STRtree
 /**
  * A typed view of one of JTS' spatial indexes, which hold `Any?`: [strTree], [hprTree] or [quadtree]. For a static
  * set of items, [PackedRTree] is faster.
+ *
+ * @author Luc Girardin
  */
 class TypedSpatialIndex<T>(val index: SpatialIndex) {
     fun insert(envelope: Envelope, item: T) = index.insert(envelope, item)

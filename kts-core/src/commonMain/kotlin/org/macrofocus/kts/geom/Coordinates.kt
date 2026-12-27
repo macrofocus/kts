@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Contributors to the Eclipse Foundation
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,8 @@ import kotlin.jvm.JvmStatic
 
 /**
  * Useful utility functions for handling Coordinate objects.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 object Coordinates {
     /**

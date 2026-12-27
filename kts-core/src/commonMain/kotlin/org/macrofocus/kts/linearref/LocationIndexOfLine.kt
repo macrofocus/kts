@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -21,6 +21,8 @@ import org.macrofocus.kts.geom.LineString
  * return the correct substring in some situations where
  * an endpoint of the test line occurs more than once in the input line.
  * (However, the common case of a ring is always handled correctly).
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 internal class LocationIndexOfLine(private val linearGeom: Geometry) {
     fun indicesOf(subLine: Geometry): Array<LinearLocation> {

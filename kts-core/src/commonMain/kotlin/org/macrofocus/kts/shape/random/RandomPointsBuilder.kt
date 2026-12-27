@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -24,6 +24,7 @@ import kotlin.jvm.JvmField
  * region defined by either a rectangular or a polygonal extent.
  *
  * @author mbdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class RandomPointsBuilder : GeometricShapeBuilder {
     protected @JvmField var maskPoly: Geometry? = null

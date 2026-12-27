@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,7 @@ import org.macrofocus.kts.legacy.addLast
  * A framework to visit sets of edge-connected [QuadEdgeTriangle]s in breadth-first order
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  * @version 1.0
  */
 class EdgeConnectedTriangleTraversal {

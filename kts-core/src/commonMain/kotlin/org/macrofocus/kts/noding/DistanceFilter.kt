@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -35,6 +35,8 @@ import kotlin.math.min
  * Overflow gives an infinite or NaN margin (never far) or distance (never below a tolerance,
  * but note that a NaN distance is not above it either),
  * underflow is excluded by [isTiny].
+ *
+ * @author Luc Girardin
  */
 internal object DistanceFilter {
     /** The slack of the difference in X or Y, in proportion to the size of the envelope of the segment. */

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,7 @@ import kotlin.jvm.JvmStatic
  * Not currently used, since it doesn't seem to offer much of a performance advantage.
  *
  * @author mbdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class UnionInteracting(private val g0: Geometry, private val g1: Geometry) {
     private val geomFactory: GeometryFactory = g0.factory

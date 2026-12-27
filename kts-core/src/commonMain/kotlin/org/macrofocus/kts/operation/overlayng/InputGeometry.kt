@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -24,6 +24,7 @@ import org.macrofocus.kts.geom.Location
  * to support for instance precision reduction.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class InputGeometry(geomA: Geometry?, geomB: Geometry?) {
     //private static final PointLocator ptLocator = new PointLocator();

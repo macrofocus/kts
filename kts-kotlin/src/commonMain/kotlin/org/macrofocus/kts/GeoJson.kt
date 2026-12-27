@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -29,6 +29,8 @@ import org.macrofocus.kts.geom.Polygon
 /**
  * A GeoJSON feature: a geometry (null for none) with properties. Property values are String, Long (integers), Double,
  * Boolean, null, List and Map, as in the JSON.
+ *
+ * @author Luc Girardin
  */
 data class Feature(
     val geometry: Geometry?,
@@ -36,7 +38,11 @@ data class Feature(
     val id: Any? = null,
 )
 
-/** A GeoJSON syntax or structure error, with its position in the text. */
+/**
+ * A GeoJSON syntax or structure error, with its position in the text.
+ *
+ * @author Luc Girardin
+ */
 class GeoJsonException(message: String, val position: Int) : IllegalArgumentException("$message at character $position")
 
 /**
@@ -44,6 +50,8 @@ class GeoJsonException(message: String, val position: Int) : IllegalArgumentExce
  * without substrings, and writes the positions of each line or ring straight into a packed array that becomes the
  * coordinate sequence (see [CoordinateStorage]). Members may come in any order; "bbox", "crs" and foreign members are
  * skipped.
+ *
+ * @author Luc Girardin
  */
 object GeoJson {
     /**

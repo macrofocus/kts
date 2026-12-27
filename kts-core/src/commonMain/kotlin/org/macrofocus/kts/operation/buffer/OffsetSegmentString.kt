@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -21,7 +21,7 @@ import org.macrofocus.kts.noding.DistanceFilter
  * which are closer than a given tolerance.
  *
  * @author Martin Davis
- * @author Luc Girardin
+ * @author Luc Girardin (Kotlin port)
  */
 internal class OffsetSegmentString {
     private val ptList: ArrayList<Any?> = ArrayList()

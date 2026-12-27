@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Martin Davis, and others
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,7 @@ package org.macrofocus.kts.noding
  * with details of the first invalid location found.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  *
  * @see FastNodingValidator
  */

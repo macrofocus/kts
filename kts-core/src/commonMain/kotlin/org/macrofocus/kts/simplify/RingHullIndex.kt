@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -14,6 +14,9 @@ package org.macrofocus.kts.simplify
 
 import org.macrofocus.kts.geom.Envelope
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 internal class RingHullIndex {
     //TODO: use a proper spatial index
     var hulls: MutableList<RingHull> =

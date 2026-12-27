@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -39,6 +39,7 @@ import kotlin.jvm.JvmStatic
  *
 </pre> *
  * @version 1.7
+ * @author Luc Girardin (Kotlin port)
  */
 object RobustDeterminant {
     //public static int callCount = 0; // debugging only

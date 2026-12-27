@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions, and others.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -36,6 +36,7 @@ import org.macrofocus.kts.noding.SegmentString
  * the linework to be unique.  Using `UnaryUnion` is one way
  * to do this (although this is an inefficient approach).
  *
+ * @author Luc Girardin (Kotlin port)
  */
 class GeometryNoder
 /**

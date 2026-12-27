@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -31,6 +31,7 @@ import java.util.*
  * @see DefaultHandler
  *
  * @author David Zwiers, Vivid Solutions.
+ * @author Luc Girardin (Kotlin port)
  */
 open class GMLHandler(private val gf: GeometryFactory? = null, private val delegate: org.xml.sax.ErrorHandler? = null) : org.xml.sax.helpers.DefaultHandler() {
     /**

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -21,6 +21,8 @@ import kotlin.jvm.JvmOverloads
  * A [LineSegment] which is tagged with its location in a parent [Geometry].
  * Used to index the segments in a geometry and recover the segment locations
  * from the index.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class TaggedLineSegment @JvmOverloads constructor(
     p0: Coordinate?,

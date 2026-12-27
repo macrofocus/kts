@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Vivid Solutions
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -20,6 +20,7 @@ package org.macrofocus.kts.geom
  * The [Coordinate.z] field is visible, but intended to be ignored.
  *
  * @since 1.16
+ * @author Luc Girardin (Kotlin port)
  */
 open class CoordinateXY : Coordinate {
     /** Default constructor  */

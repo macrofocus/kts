@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -24,6 +24,8 @@ import org.macrofocus.kts.simplify.TopologyPreservingSimplifier
 /**
  * The input of the benchmarks (scripts/prepare-data.py): the provinces and countries of Natural Earth 1:10m as
  * `<ADM0_A3>\t<hex WKB>` lines, and 1,000,000 random points as `<x>\t<y>` lines.
+ *
+ * @author Luc Girardin
  */
 class Data(dir: String) {
     val provinceKeys: List<String>

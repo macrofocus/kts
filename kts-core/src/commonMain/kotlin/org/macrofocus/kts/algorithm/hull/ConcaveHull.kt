@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -62,6 +62,7 @@ import kotlin.jvm.JvmStatic
  * Optionally the concave hull can be allowed to contain holes by calling [setHolesAllowed].
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 class ConcaveHull(private val inputGeometry: Geometry) {
     private var maxEdgeLengthRatio = -1.0

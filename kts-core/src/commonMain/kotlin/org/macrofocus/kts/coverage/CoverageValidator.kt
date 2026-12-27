@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -45,6 +45,7 @@ import kotlin.jvm.JvmStatic
  * See [CoverageGapFinder] for an alternate way to detect gaps which may be more accurate.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 class CoverageValidator
 /**

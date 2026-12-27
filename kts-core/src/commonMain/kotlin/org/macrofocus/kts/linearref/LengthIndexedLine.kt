@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,8 @@ import org.macrofocus.kts.geom.Geometry
  * them to the valid range of values.
  * Non-simple lines (i.e. which loop back to cross or touch
  * themselves) are supported.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class LengthIndexedLine
 /**

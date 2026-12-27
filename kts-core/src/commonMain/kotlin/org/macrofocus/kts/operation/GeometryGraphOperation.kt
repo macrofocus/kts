@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -23,6 +23,7 @@ import kotlin.jvm.JvmField
  * The base class for operations that require [GeometryGraph]s.
  *
  * @version 1.7
+ * @author Luc Girardin (Kotlin port)
  */
 open class GeometryGraphOperation {
     protected @JvmField val li: LineIntersector = RobustLineIntersector()

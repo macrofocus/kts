@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,8 @@ import org.macrofocus.kts.legacy.Math.isNaN
 /**
  * Compares [Boundable]s by the centre of their bounds, and sorts them computing
  * each centre once instead of twice per comparison.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 internal abstract class CentreComparator : Comparator<Any?> {
     abstract fun centre(item: Any?): Double

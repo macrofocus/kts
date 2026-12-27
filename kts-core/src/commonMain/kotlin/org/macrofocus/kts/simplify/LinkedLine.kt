@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,9 @@ import org.macrofocus.kts.geom.CoordinateArrays
 import org.macrofocus.kts.geom.CoordinateList
 import org.macrofocus.kts.io.WKTWriter
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class LinkedLine(pts: Array<Coordinate>) {
 
     private val coord: Array<Coordinate> = pts

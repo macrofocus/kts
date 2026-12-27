@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -16,6 +16,8 @@ internal expect fun createStringReader(str: String): StringReader
 
 /**
  * A string that is being read, with which [StreamTokenizer] takes a word at once instead of one character at a time.
+ *
+ * @author Luc Girardin
  */
 internal class TextCursor(val text: String) {
     /** The index of the next character to read, the length of the text at its end */

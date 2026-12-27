@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,8 @@ import kotlin.jvm.JvmStatic
  * **Note:**<br></br>
  * This class is intended for internal use only, and it
  * might be made package-private in a future version of this library
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class LengthLocationMap(private val linearGeom: Geometry) {
     /**

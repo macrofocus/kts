@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,8 @@ package org.macrofocus.kts.geom;
  * Depending on the shape of the contained
  * geometry, the octagon may be degenerate to any extreme
  * (e.g. it may be a rectangle, a line, or a point).
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 public class OctagonalEnvelope {
     /**

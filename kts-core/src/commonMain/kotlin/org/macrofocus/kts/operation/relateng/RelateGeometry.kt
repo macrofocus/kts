@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2023 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -32,6 +32,9 @@ import org.macrofocus.kts.geom.util.ComponentCoordinateExtracter
 import org.macrofocus.kts.geom.util.PointExtracter
 import kotlin.jvm.JvmStatic
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class RelateGeometry(
     input: Geometry,
     isPrepared: Boolean,

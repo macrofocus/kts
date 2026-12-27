@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -26,6 +26,8 @@ import org.macrofocus.kts.operation.overlayng.FewPointsInAreaLocator
  * The logic assumes that the polygons do not overlap and have no collinear segments.
  * So the polygon rings may touch at discrete points,
  * but they are properly nested, and there are no duplicate rings.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 internal class IndexedNestedPolygonTester(private val multiPoly: MultiPolygon) {
     private var index: SpatialIndex? = null

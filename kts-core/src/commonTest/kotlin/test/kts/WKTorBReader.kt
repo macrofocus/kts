@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -18,6 +18,9 @@ import org.macrofocus.kts.io.WKBReader.Companion.hexToBytes
 import org.macrofocus.kts.io.WKTReader
 import org.macrofocus.kts.legacy.Character
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class WKTorBReader(val geomFactory: GeometryFactory?) {
     fun isWKB(str: String): Boolean {
         return isHex(str, MAX_CHARS_TO_CHECK)

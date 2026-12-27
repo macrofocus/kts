@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,9 @@ import org.macrofocus.kts.geom.Location
 import org.macrofocus.kts.geom.Polygon
 import org.macrofocus.kts.operation.overlayng.FewPointsInAreaLocator
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class CoveragePolygon(private val polygon: Polygon) {
     private val polyEnv: Envelope = polygon.envelopeInternal
     internal var locator: PointOnGeometryLocator? = null

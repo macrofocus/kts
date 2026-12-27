@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2024 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,9 @@ package org.macrofocus.kts.operation.relateng
 import org.macrofocus.kts.geom.Coordinate
 import org.macrofocus.kts.geom.Geometry
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class NodeSections(private val nodePt: Coordinate) {
 
     private val sections: MutableList<NodeSection> = ArrayList()

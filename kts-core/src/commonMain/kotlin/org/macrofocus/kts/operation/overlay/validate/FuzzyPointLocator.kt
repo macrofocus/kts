@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -23,6 +23,7 @@ import org.macrofocus.kts.geom.*
  * whether it is Interior or Exterior is determined directly.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  * @version 1.7
  */
 class FuzzyPointLocator(private val g: Geometry, private val boundaryDistanceTolerance: Double) {

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2024 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -33,6 +33,7 @@ import org.macrofocus.kts.geom.Polygon
  * (e.g. a polygon contained within another polygon with adjacent edges).
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class AdjacentEdgeLocator(geom: Geometry) {
 

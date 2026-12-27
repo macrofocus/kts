@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -38,6 +38,7 @@ import org.macrofocus.kts.noding.SegmentString
  * This has empirically proven to eliminate noding failures.
  *
  * @version 1.17
+ * @author Luc Girardin (Kotlin port)
  */
 class SnapRoundingIntersectionAdder(private val nearnessTol: Double) : SegmentIntersector {
     private val li: LineIntersector

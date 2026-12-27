@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -13,6 +13,9 @@ package org.macrofocus.kts.index.intervalrtree
 import org.macrofocus.kts.index.ItemVisitor
 import org.macrofocus.kts.legacy.Math
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class IntervalRTreeBranchNode(private val node1: IntervalRTreeNode?, private val node2: IntervalRTreeNode?) :
     IntervalRTreeNode() {
     private fun buildExtent(n1: IntervalRTreeNode?, n2: IntervalRTreeNode?) {

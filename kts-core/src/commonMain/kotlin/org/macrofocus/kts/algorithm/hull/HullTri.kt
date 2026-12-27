@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -27,6 +27,7 @@ import org.macrofocus.kts.triangulate.tri.Tri
  * The triangulation area may be a Polygon or MultiPolygon, and may or may not contain holes.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class HullTri(p0: Coordinate, p1: Coordinate, p2: Coordinate) : Tri(p0, p1, p2), Comparable<HullTri> {
     // the size is the length of the longest edge until it is set. It is computed when needed, since it mostly is not

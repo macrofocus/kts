@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -27,6 +27,7 @@ import kotlin.jvm.JvmStatic
  * This situation is not detected.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 class CoverageBoundarySegmentFinder(private val boundarySegs: MutableSet<LineSegment>) : CoordinateSequenceFilter {
 

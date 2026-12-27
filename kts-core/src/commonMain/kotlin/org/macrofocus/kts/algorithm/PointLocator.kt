@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -28,6 +28,7 @@ import org.macrofocus.kts.geom.*
  * Instances of this class are not reentrant.
  *
  * @version 1.7
+ * @author Luc Girardin (Kotlin port)
  */
 class PointLocator {
     // default is to use OGC SFS rule

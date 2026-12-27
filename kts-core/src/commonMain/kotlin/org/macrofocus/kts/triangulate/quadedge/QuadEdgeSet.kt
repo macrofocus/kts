@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,7 @@ package org.macrofocus.kts.triangulate.quadedge
  * Edges without an index, or with the one of an edge of another subdivision, are kept in a [HashSet].
  *
  * @param indexCount the number of indexes given by the subdivision
+ * @author Luc Girardin
  */
 internal class QuadEdgeSet(indexCount: Int) {
     private val edges: Array<QuadEdge?> = arrayOfNulls(indexCount)

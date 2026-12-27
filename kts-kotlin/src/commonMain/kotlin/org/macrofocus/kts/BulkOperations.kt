@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -25,7 +25,11 @@ import org.macrofocus.kts.operation.union.UnaryUnionOp
 
 // --- Spatial join -------------------------------------------------------------------------------------------------
 
-/** The relation a [spatialJoin] keeps, read as "left `predicate` right". */
+/**
+ * The relation a [spatialJoin] keeps, read as "left `predicate` right".
+ *
+ * @author Luc Girardin
+ */
 enum class SpatialPredicate {
     /** Only the envelopes intersect: no exact test, the fastest. */
     EnvelopesIntersect,

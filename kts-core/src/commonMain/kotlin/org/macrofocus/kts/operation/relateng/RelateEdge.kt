@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2023 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -21,6 +21,9 @@ import org.macrofocus.kts.io.WKTWriter
 import org.macrofocus.kts.util.Assert
 import kotlin.jvm.JvmStatic
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class RelateEdge {
     private val node: RelateNode
     private val dirPt: Coordinate

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -41,6 +41,7 @@ import org.macrofocus.kts.noding.SegmentString
  * If required this can be done by [org.macrofocus.kts.noding.ValidatingNoder].
  *
  * @version 1.17
+ * @author Luc Girardin (Kotlin port)
  */
 class SnappingNoder(private val snapTolerance: Double) : Noder {
     private val snapIndex: SnappingPointIndex = SnappingPointIndex(snapTolerance)

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Felix Obermaier
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,8 @@ import kotlin.jvm.JvmStatic
  * An enumeration of possible Well-Known-Text or Well-Known-Binary ordinates.
  *
  * Intended to be used as an `EnumSet<Ordinate>`, optimized create methods have been provided for [.createXY], [.createXYM], [.createXYZ] and [.createXYZM].
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 enum class Ordinate {
     /**

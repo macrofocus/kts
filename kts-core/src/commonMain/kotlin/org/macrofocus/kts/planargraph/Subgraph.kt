@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -20,6 +20,8 @@ import kotlin.jvm.JvmField
  * and [Node]s associated with those edges.
  * No new objects are created when edges are added -
  * all associated components must already exist in the parent graph.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class Subgraph
 /**

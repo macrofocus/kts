@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -26,7 +26,11 @@ import org.macrofocus.kts.geom.Geometry
 // kotlinx.serialization of geometries, for documents and workspaces: `@Serializable(with = GeometryGeoJsonSerializer::class)`
 // on a property, or `@file:UseSerializers(GeometryGeoJsonSerializer::class)`.
 
-/** A geometry as its well-known text, in any format. */
+/**
+ * A geometry as its well-known text, in any format.
+ *
+ * @author Luc Girardin
+ */
 object GeometryWktSerializer : KSerializer<Geometry> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("org.macrofocus.kts.GeometryWkt", PrimitiveKind.STRING)
     override fun serialize(encoder: Encoder, value: Geometry) = encoder.encodeString(value.toWkt())
@@ -36,6 +40,8 @@ object GeometryWktSerializer : KSerializer<Geometry> {
 /**
  * A geometry as a GeoJSON object in JSON (readable by other tools), as a GeoJSON string in other formats. Reads a
  * GeoJSON string too, and a Feature or FeatureCollection as its geometry.
+ *
+ * @author Luc Girardin
  */
 object GeometryGeoJsonSerializer : KSerializer<Geometry> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("org.macrofocus.kts.GeometryGeoJson", PrimitiveKind.STRING)
@@ -54,7 +60,11 @@ object GeometryGeoJsonSerializer : KSerializer<Geometry> {
     }
 }
 
-/** An envelope as `[minX, minY, maxX, maxY]` (the GeoJSON "bbox"), a null envelope as `[]`. */
+/**
+ * An envelope as `[minX, minY, maxX, maxY]` (the GeoJSON "bbox"), a null envelope as `[]`.
+ *
+ * @author Luc Girardin
+ */
 object EnvelopeSerializer : KSerializer<Envelope> {
     private val delegate = DoubleArraySerializer()
     override val descriptor: SerialDescriptor = SerialDescriptor("org.macrofocus.kts.Envelope", delegate.descriptor)

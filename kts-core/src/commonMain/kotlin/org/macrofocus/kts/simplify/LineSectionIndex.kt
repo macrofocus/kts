@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -27,6 +27,8 @@ import org.macrofocus.kts.legacy.Math.abs
  * If a [LineSegmentIndex] contains several equal segments,
  * removing one of them removes the first one in the order of its quadtree.
  * This can not be reproduced, so this index is not available for such lines.
+ *
+ * @author Luc Girardin
  */
 internal class LineSectionIndex private constructor(lines: Collection<TaggedLineString>) {
     private val index = HPRtree()

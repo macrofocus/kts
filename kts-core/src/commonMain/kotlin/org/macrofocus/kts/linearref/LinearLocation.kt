@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,8 @@ import kotlin.jvm.JvmStatic
  * this location, but must be provided for operations which require it.
  * Various methods are provided to manipulate the location value
  * and query the geometry it references.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class LinearLocation : Comparable<Any?> {
     /**

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -36,7 +36,9 @@ import kotlin.jvm.JvmStatic
  * It is up to the client code to associate the 0 and 1 `TopologyLocation`s
  * with specific geometries.
  * @version 1.7
-</P> */
+</P>
+ * @author Luc Girardin (Kotlin port)
+ */
 class Label {
     var elt: Array<TopologyLocation?> =
         arrayOfNulls(2)

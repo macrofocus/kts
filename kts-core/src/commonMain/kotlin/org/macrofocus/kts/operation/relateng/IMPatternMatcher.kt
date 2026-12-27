@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2023 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -29,6 +29,7 @@ import org.macrofocus.kts.geom.Location
  * for both or individual geometries as [d] or [ab] or [ab;cd]
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 class IMPatternMatcher(private val imPattern: String) : IMPredicate() {
     private val patternMatrix: IntersectionMatrix = IntersectionMatrix(imPattern)

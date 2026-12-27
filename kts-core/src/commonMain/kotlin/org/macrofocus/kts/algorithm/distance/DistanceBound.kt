@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -25,6 +25,8 @@ import kotlin.math.sqrt
  * and with an absolute part above the squares which underflow. So they never contradict a comparison of the distances.
  * They tell nothing either (all comparisons are false) if an ordinate or the distance is NaN, nor if a square overflows
  * in a way that could matter.
+ *
+ * @author Luc Girardin
  */
 internal object DistanceBound {
     private const val MARGIN = 1e-12

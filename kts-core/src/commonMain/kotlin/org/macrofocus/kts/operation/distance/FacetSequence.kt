@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,7 @@ import org.macrofocus.kts.geom.*
  * specified by a subsequence of a [CoordinateSequence].
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 class FacetSequence {
     private var geom: Geometry? = null

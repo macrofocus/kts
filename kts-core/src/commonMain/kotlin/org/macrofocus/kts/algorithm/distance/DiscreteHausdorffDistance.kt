@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -50,6 +50,8 @@ import kotlin.jvm.JvmStatic
  * DHD(A, B) = 22.360679774997898
  * HD(A, B) ~= 47.8
 </pre> *
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class DiscreteHausdorffDistance(private val g0: Geometry, private val g1: Geometry) {
     private val ptDist = PointPairDistance()

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -16,6 +16,8 @@ import org.macrofocus.kts.io.ParseException
 /**
  * Constructs a [Geometry] object from the OGC KML representation.
  * Works only with KML geometry elements and may also parse attributes within these elements
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class KMLReader @JvmOverloads constructor(
     private val geometryFactory: GeometryFactory = GeometryFactory(),

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Martin Davis, and others.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -14,6 +14,9 @@ package org.macrofocus.kts.operation.overlayng
 
 import org.macrofocus.kts.geom.Geometry
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class FastOverlayFilter( // superceded by overlap clipping?
     // TODO: perhaps change this to RectangleClipping, with fast/looser semantics?
     private val targetGeom: Geometry

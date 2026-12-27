@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -31,7 +31,11 @@ enum class Join(internal val code: Int) {
     Round(BufferParameters.JOIN_ROUND), Mitre(BufferParameters.JOIN_MITRE), Bevel(BufferParameters.JOIN_BEVEL)
 }
 
-/** The parameters of a buffer, see [buffer]. */
+/**
+ * The parameters of a buffer, see [buffer].
+ *
+ * @author Luc Girardin
+ */
 @GeometryDsl
 class BufferScope internal constructor() {
     internal val parameters = BufferParameters()

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -61,6 +61,7 @@ import kotlin.jvm.JvmStatic
  * This mode is invoked by the static method [.reducePointwise].
  *
  * @version 1.12
+ * @author Luc Girardin (Kotlin port)
  */
 class GeometryPrecisionReducer(private val targetPM: PrecisionModel) {
     private var removeCollapsed = true

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -35,6 +35,8 @@ import kotlin.concurrent.Volatile
  * Thread-safe, as is an [IndexedPointInAreaLocator]:
  * threads which locate points at the same time may at worst extract the rings or build the index twice,
  * or test a few more points against all segments.
+ *
+ * @author Luc Girardin
  */
 internal class FewPointsInAreaLocator(private val geom: Geometry) : PointOnGeometryLocator {
     @Volatile

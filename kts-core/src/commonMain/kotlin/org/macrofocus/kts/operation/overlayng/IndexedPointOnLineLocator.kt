@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Martin Davis
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,7 @@ import org.macrofocus.kts.geom.Geometry
  * using a spatial index to provide good performance.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class IndexedPointOnLineLocator(private val inputGeom: Geometry?) : PointOnGeometryLocator {
     override fun locate(p: Coordinate): Int {

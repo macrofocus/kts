@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -32,7 +32,11 @@ import kotlin.math.sin
 @DslMarker
 annotation class GeometryDsl
 
-/** How a [GeometryFactory] made by [geometryFactory] stores the coordinates of its geometries. */
+/**
+ * How a [GeometryFactory] made by [geometryFactory] stores the coordinates of its geometries.
+ *
+ * @author Luc Girardin
+ */
 enum class CoordinateStorage {
     /** One [Coordinate] object per vertex (JTS' default, `CoordinateArraySequence`). */
     Objects,
@@ -66,6 +70,8 @@ val DefaultGeometryFactory: GeometryFactory = GeometryFactory()
  * vertex, and with a packed [GeometryFactory] (see [CoordinateStorage]) the array becomes the sequence without a copy.
  *
  * The dimension is set by the first vertex ([xy], [xyz], [xym] or [xyzm]); the following ones must have the same.
+ *
+ * @author Luc Girardin
  */
 @GeometryDsl
 open class CoordinatesScope internal constructor() {
@@ -184,7 +190,11 @@ open class CoordinatesScope internal constructor() {
     }
 }
 
-/** The shell of a polygon, given by its vertices, and its [hole]s. Rings are closed automatically. */
+/**
+ * The shell of a polygon, given by its vertices, and its [hole]s. Rings are closed automatically.
+ *
+ * @author Luc Girardin
+ */
 @GeometryDsl
 class PolygonScope internal constructor(private val factory: GeometryFactory) : CoordinatesScope() {
     private val holes = ArrayList<LinearRing>()
@@ -210,6 +220,8 @@ class PolygonScope internal constructor(private val factory: GeometryFactory) : 
 /**
  * Builds geometries with [factory]. In a [GeometryCollectionScope], [MultiPolygonScope] or [MultiLineStringScope],
  * every geometry built is also added to the collection.
+ *
+ * @author Luc Girardin
  */
 @GeometryDsl
 open class GeometryBuilder(val factory: GeometryFactory) {
@@ -259,7 +271,11 @@ open class GeometryBuilder(val factory: GeometryFactory) {
         emit(factory.createGeometryCollection(GeometryCollectionScope(factory).apply(block).parts.toTypedArray()))
 }
 
-/** The line strings of a multi line string: [lineString] or [add]. */
+/**
+ * The line strings of a multi line string: [lineString] or [add].
+ *
+ * @author Luc Girardin
+ */
 @GeometryDsl
 class MultiLineStringScope internal constructor(private val factory: GeometryFactory) {
     internal val parts = ArrayList<LineString>()
@@ -272,7 +288,11 @@ class MultiLineStringScope internal constructor(private val factory: GeometryFac
     }
 }
 
-/** The polygons of a multi polygon: [polygon], [box], [circle] or [add]. */
+/**
+ * The polygons of a multi polygon: [polygon], [box], [circle] or [add].
+ *
+ * @author Luc Girardin
+ */
 @GeometryDsl
 class MultiPolygonScope internal constructor(factory: GeometryFactory) {
     private val builder = GeometryBuilder(factory)
@@ -291,7 +311,11 @@ class MultiPolygonScope internal constructor(factory: GeometryFactory) {
     }
 }
 
-/** The members of a geometry collection: every geometry built here, and those added with [add] or `+`. */
+/**
+ * The members of a geometry collection: every geometry built here, and those added with [add] or `+`.
+ *
+ * @author Luc Girardin
+ */
 @GeometryDsl
 class GeometryCollectionScope internal constructor(factory: GeometryFactory) : GeometryBuilder(factory) {
     internal val parts = ArrayList<Geometry>()

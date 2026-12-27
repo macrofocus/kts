@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2017 Jia Yu.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,8 @@ import org.macrofocus.kts.legacy.Serializable
 /**
  * The Class BoundablePairDistanceComparator. It implements Java comparator and is used
  * as a parameter to sort the BoundablePair list.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class BoundablePairDistanceComparator
 /**

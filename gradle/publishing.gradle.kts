@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -62,6 +62,13 @@ configure<PublishingExtension> {
                     id.set("macrofocus")
                     name.set("Macrofocus GmbH")
                     email.set("info@macrofocus.com")
+                    organization.set("Macrofocus GmbH")
+                    organizationUrl.set("https://www.macrofocus.com/")
+                }
+                developer {
+                    id.set("luc.girardin")
+                    name.set("Luc Girardin")
+                    url.set("https://www.girardin.org/luc/")
                     organization.set("Macrofocus GmbH")
                     organizationUrl.set("https://www.macrofocus.com/")
                 }

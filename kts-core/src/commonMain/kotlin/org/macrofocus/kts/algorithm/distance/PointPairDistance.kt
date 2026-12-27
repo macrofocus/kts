@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,8 @@ import org.macrofocus.kts.io.WKTWriter
  * Contains a pair of points and the distance between them.
  * Provides methods to update with a new point pair with
  * either maximum or minimum distance.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 class PointPairDistance
 /**

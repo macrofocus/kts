@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions, and others.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -28,6 +28,7 @@ import org.macrofocus.kts.legacy.Math.sqrt
  * A robust version of [LineIntersector].
  *
  * @version 1.7
+ * @author Luc Girardin (Kotlin port)
  */
 class RobustLineIntersector : LineIntersector() {
     override fun computeIntersection(p: Coordinate?, p1: Coordinate?, p2: Coordinate?) {

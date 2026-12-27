@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -34,6 +34,7 @@ import kotlin.math.sqrt
  * order them by priority (e.g. lines before areas). Safe to share between threads.
  *
  * @param geometry the geometry of a region, null for a region that can never be hit
+ * @author Luc Girardin
  */
 class RegionLocator<T>(regions: Iterable<T>, geometry: (T) -> Geometry?) {
     private val regions: List<T> = regions.toList()

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2019 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -18,6 +18,9 @@ import org.macrofocus.kts.geom.CoordinateArrays.reverse
 import org.macrofocus.kts.geom.CoordinateList
 import org.macrofocus.kts.io.WKTWriter
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 internal class OverlayEdge(
     orig: Coordinate?,
     private val dirPt: Coordinate?,

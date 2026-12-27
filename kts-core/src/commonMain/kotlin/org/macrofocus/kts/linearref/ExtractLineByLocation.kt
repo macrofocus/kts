@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -16,6 +16,8 @@ import org.macrofocus.kts.util.Assert.shouldNeverReachHere
 /**
  * Extracts the subline of a linear [Geometry] between
  * two [LinearLocation]s on the line.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 internal class ExtractLineByLocation(private val line: Geometry) {
     /**

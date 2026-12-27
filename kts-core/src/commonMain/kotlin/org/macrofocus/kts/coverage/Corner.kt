@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -19,6 +19,9 @@ import org.macrofocus.kts.geom.LineString
 import org.macrofocus.kts.geom.Triangle
 import org.macrofocus.kts.simplify.LinkedLine
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class Corner(private val edge: LinkedLine, i: Int, val area: Double) : Comparable<Corner> {
     val index: Int = i
     private val prev: Int = edge.prev(i)

@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,7 @@ import kotlin.jvm.JvmStatic
  * Container for GML2 Geometry parsing strategies which can be represented in JTS.
  *
  * @author David Zwiers, Vivid Solutions.
+ * @author Luc Girardin (Kotlin port)
  */
 object GeometryStrategies {
     private val strategies: HashMap<String, ParseStrategy> = loadStrategies()

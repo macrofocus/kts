@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,8 @@ package org.macrofocus.kts.simplify
  * (in the sense that no new intersections are introduced).
  * This class is essentially just a container for the common
  * indexes used by [TaggedLineStringSimplifier].
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 internal class TaggedLinesSimplifier {
     private var inputIndex: LineSegmentIndex = LineSegmentIndex()

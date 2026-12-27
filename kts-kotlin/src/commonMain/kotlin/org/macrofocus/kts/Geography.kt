@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -94,7 +94,11 @@ fun geoEnvelopeAround(lon: Double, lat: Double, meters: Double): Envelope {
     return envelope(lon - dLon, maxOf(-90.0, lat - dLat), lon + dLon, minOf(90.0, lat + dLat))
 }
 
-/** Spherical Web Mercator (EPSG:3857), in metres, as the tiles of OpenStreetMap. */
+/**
+ * Spherical Web Mercator (EPSG:3857), in metres, as the tiles of OpenStreetMap.
+ *
+ * @author Luc Girardin
+ */
 object WebMercator : ViewTransform {
     /** The latitude where the projection makes a square. */
     const val MAX_LATITUDE: Double = 85.0511287798066

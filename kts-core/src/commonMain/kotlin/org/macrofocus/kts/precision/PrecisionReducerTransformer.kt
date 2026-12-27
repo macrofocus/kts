@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -25,6 +25,7 @@ import org.macrofocus.kts.operation.overlayng.PrecisionReducer.reducePrecision
  * by specifying `isRemoveCollapsed` `true`.
  *
  * @author mdavis
+ * @author Luc Girardin (Kotlin port)
  */
 internal class PrecisionReducerTransformer(private val targetPM: PrecisionModel, private val isRemoveCollapsed: Boolean = false) :
     GeometryTransformer() {

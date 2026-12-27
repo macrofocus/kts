@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -16,6 +16,8 @@ import kotlin.jvm.JvmStatic
 /**
  * Computes the Euclidean distance (L2 metric) from a [Coordinate] to a [Geometry].
  * Also computes two points on the geometry which are separated by the distance found.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 object DistanceToPoint {
     @JvmStatic

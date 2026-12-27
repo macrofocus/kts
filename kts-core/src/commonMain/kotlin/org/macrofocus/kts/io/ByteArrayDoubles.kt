@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2026 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -13,6 +13,8 @@ package org.macrofocus.kts.io
  * Reads the doubles of a byte array where they are, as [ByteOrderValues.getDouble] reads one from a buffer of 8 bytes.
  * One for each platform, since on JS the arithmetic on Long that puts the 8 bytes together allocates an object
  * for each operation.
+ *
+ * @author Luc Girardin
  */
 internal expect class ByteArrayDoubles(bytes: ByteArray) {
     /**

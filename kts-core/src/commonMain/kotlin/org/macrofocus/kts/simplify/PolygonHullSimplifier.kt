@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2022 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -54,6 +54,7 @@ import kotlin.jvm.JvmStatic
  * narrow gores and spikes.
  *
  * @author Martin Davis
+ * @author Luc Girardin (Kotlin port)
  */
 class PolygonHullSimplifier(private val inputGeom: Geometry, isOuter: Boolean) {
     private val isOuter: Boolean

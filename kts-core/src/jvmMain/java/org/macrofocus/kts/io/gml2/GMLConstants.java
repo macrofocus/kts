@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Vivid Solutions.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -12,6 +12,8 @@ package org.macrofocus.kts.io.gml2;
 
 /**
  * Various constant strings associated with GML format.
+ *
+ * @author Luc Girardin (Kotlin port)
  */
 final public class GMLConstants {
 	

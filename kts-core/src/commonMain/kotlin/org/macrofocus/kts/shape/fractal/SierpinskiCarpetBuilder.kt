@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2016 Martin Davis.
- * Copyright (c) 2022 Macrofocus GmbH and Luc Girardin.
+ * Copyright (c) 2022 Macrofocus GmbH.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -17,6 +17,9 @@ import org.macrofocus.kts.legacy.Math.log
 import org.macrofocus.kts.shape.GeometricShapeBuilder
 import kotlin.jvm.JvmStatic
 
+/**
+ * @author Luc Girardin (Kotlin port)
+ */
 class SierpinskiCarpetBuilder(geomFactory: GeometryFactory) : GeometricShapeBuilder(geomFactory) {
     override val geometry: Geometry
         get() {
