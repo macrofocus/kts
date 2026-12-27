@@ -27,6 +27,7 @@ dokka {
     moduleVersion.set(provider { project(":kts-core").version.toString() })
     pluginsConfiguration.html {
         homepageLink.set("https://kts.macrofocus.org/")
-        footerMessage.set("KTS, a Kotlin Multiplatform port of the JTS Topology Suite · <a href=\"https://kts.macrofocus.org/\">kts.macrofocus.org</a> · <a href=\"https://kts.macrofocus.org/documentation/\">Developer guide</a>")
+        // The footer of every page, those of kts-core and kts-kotlin too (set in their builds)
+        footerMessage.set(file("../gradle/api-reference-footer.html").readText().trim())
     }
 }

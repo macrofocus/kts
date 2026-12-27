@@ -88,4 +88,8 @@ tasks.named<Test>("jvmTest") {
 // The description of the module in the API reference (kts-api-reference)
 dokka {
     dokkaSourceSets.configureEach { includes.from("Module.md") }
+    pluginsConfiguration.html {
+        homepageLink.set("https://kts.macrofocus.org/")
+        footerMessage.set(file("../gradle/api-reference-footer.html").readText().trim())
+    }
 }
