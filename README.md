@@ -310,6 +310,17 @@ writes them to `build/reports/cyclonedx-publications/`).
 <https://central.sonatype.com/publishing/deployments> until *Publish* is pressed there (or *Drop*);
 `publishAndReleaseToMavenCentral` publishes it without asking.
 
+## Versions and compatibility
+
+From 2027, KTS uses calendar versions, `YYYY.R.patch`, as [MOLAP](https://www.molap.org/) does: the year, the number of
+the release within that year, starting at 1, and the number of the patch. `2027.1.0` follows 0.31.0. They are not
+semantic versions, and KTS counts its own releases: the same number does not mean that it goes with that release of
+MOLAP.
+
+- **During 2027**, the API may still change in a feature release (`2027.2.0`, `2027.3.0`, …). The release notes list
+  every breaking change. Patches only fix.
+- **From 2028**, breaking changes come only in the first release of a year (`2028.1.0`).
+
 ## Releases
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md). Version 0.30.0 moves KTS out of the packages of JTS, which breaks existing
