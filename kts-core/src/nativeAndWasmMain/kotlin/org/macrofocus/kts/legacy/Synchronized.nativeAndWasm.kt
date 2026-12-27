@@ -6,6 +6,14 @@
  * and Eclipse Distribution License v. 1.0 which accompanies this distribution.
  * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v20.html
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
+ *
+ * The documentation of the annotation is that of kotlin.jvm.Synchronized in the Kotlin 2.1.0 standard library, which
+ * came with the following license:
+ *
+ * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ *
+ * The Apache License 2.0 is available at http://www.apache.org/licenses/LICENSE-2.0
  */
 package org.macrofocus.kts.legacy
 
