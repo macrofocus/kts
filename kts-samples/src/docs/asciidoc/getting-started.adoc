@@ -70,9 +70,8 @@ is on https://github.com/macrofocus/kts[GitHub].
 [[installation]]
 == Installation
 
-KTS is on Maven Central from version 2027.0.0, group `org.macrofocus`: there is no repository to add. Depend on
-`kts-core`, and on `kts-kotlin` for the Kotlin extensions. Versions 0.32.0 and earlier are only in the Maven repository
-of Macrofocus, `{repository}`.
+KTS is on Maven Central, group `org.macrofocus`: there is no repository to add. Depend on `kts-core`, and on
+`kts-kotlin` for the Kotlin extensions.
 
 NOTE: 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027.
 

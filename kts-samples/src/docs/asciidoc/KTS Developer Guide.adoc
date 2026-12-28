@@ -10,7 +10,6 @@ Macrofocus GmbH
 :source-highlighter: rouge
 :kts-version: 2027.0.0
 :jts-version: 1.20.0
-:repository: https://maven.macrofocus.com/releases
 // The samples the guide includes: kts-samples and kts-samples-jvm of the kts repository (the website gives its own)
 ifndef::samplesdir[]
 :samplesdir: {docdir}/../../../..

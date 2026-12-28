@@ -1,8 +1,7 @@
 KTS Release Notes
 =================
 
-Group `org.macrofocus`. From 2027.0.0 on Maven Central (and in `https://maven.macrofocus.com/releases`); 0.32.0 and
-earlier only in `https://maven.macrofocus.com/releases`.
+Group `org.macrofocus`, on Maven Central.
 
 ## 2027.0.0 (2026-12-28), pre-release
 
@@ -10,7 +9,6 @@ earlier only in `https://maven.macrofocus.com/releases`.
   iOS included. No repository to add.
 - **A pre-release of 2027.1.0**, planned for 1 January 2027, with the calendar versions KTS uses from then on
   ([Versions and compatibility](README.md#versions-and-compatibility)).
-- The code and the API are those of 0.32.0.
 
 ## 0.32.0 (2026-12-28)
 

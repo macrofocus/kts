@@ -50,7 +50,7 @@ people you do not trust:
 
 ## Checking a release
 
-From version 0.31.0, the artifacts are signed with the GPG key of Macrofocus GmbH, which is on
+The artifacts are signed with the GPG key of Macrofocus GmbH, which is on
 [keys.openpgp.org](https://keys.openpgp.org/):
 
 ```

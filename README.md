@@ -52,8 +52,7 @@ buffer, its reprojection and its GeoParquet and WKB columns are computed with KT
 
 ## Installation
 
-KTS is on Maven Central from version 2027.0.0, group `org.macrofocus`: no repository to add. Versions 0.32.0 and
-earlier are only in the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`.
+KTS is on Maven Central, group `org.macrofocus`: no repository to add.
 
 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027: it is complete and tested, but its number does not
 say that it is a pre-release, and build tools treat it as any other version.
@@ -176,7 +175,7 @@ The task also compares the API of jts-core with that of KTS as the JVM links it:
 finality and serialized forms. It fails on any test that fails only with KTS, and on any API difference, unless
 [`kts-core/jtsCompat-known.txt`](kts-core/jtsCompat-known.txt) lists it with a reason.
 
-With 0.31.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,086; all
+With 2027.0.0, both libraries pass the same 10,152 XML tests. jts-core passes 2,145 unit tests and kts-core 2,086; all
 of the difference is listed as known. These are the known differences:
 
 - **Final classes and methods** (556). They are final in KTS, as is Kotlin's default, but open in JTS, so a subclass
@@ -321,7 +320,7 @@ writes them to `build/reports/cyclonedx-publications/`).
 ## Versions and compatibility
 
 From 2027, KTS uses calendar versions, `YYYY.R.patch`, as [MOLAP](https://www.molap.org/) does: the year, the number of
-the release within that year, starting at 1, and the number of the patch. `2027.0.0`, the pre-release of `2027.1.0`, follows 0.32.0. They are not
+the release within that year, starting at 1, and the number of the patch. `2027.0.0` is the pre-release of `2027.1.0`. They are not
 semantic versions, and KTS counts its own releases: the same number does not mean that it goes with that release of
 MOLAP.
 
@@ -331,8 +330,7 @@ MOLAP.
 
 ## Releases
 
-See [RELEASE_NOTES.md](RELEASE_NOTES.md). Version 0.30.0 moves KTS out of the packages of JTS, which breaks existing
-users; the notes explain how to migrate.
+See [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ## Licence
 
