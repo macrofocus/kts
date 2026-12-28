@@ -9,7 +9,12 @@ planar geometry following the Simple Features model of the Open Geospatial Conso
 - triangulation, spatial indexes, linear referencing and polygonal coverages;
 - WKT and WKB.
 
-It covers JTS 1.20.0 and runs on these targets:
+**Website: [kts.macrofocus.org](https://kts.macrofocus.org/)**, with the
+[developer guide](https://kts.macrofocus.org/documentation/), the
+[API reference](https://kts.macrofocus.org/documentation/api/), [examples](https://kts.macrofocus.org/examples/) and
+[benchmarks](https://kts.macrofocus.org/benchmarks/).
+
+KTS covers JTS 1.20.0 and runs on these targets:
 
 | Platform                       | Kotlin target                   | Published                   |
 |--------------------------------|---------------------------------|-----------------------------|
