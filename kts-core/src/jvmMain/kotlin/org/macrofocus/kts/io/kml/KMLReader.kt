@@ -17,13 +17,24 @@ import org.macrofocus.kts.io.ParseException
  * Constructs a [Geometry] object from the OGC KML representation.
  * Works only with KML geometry elements and may also parse attributes within these elements
  *
+ * KML needs no document type (`DOCTYPE`): a text with one is refused, so that a KML cannot make the reader open a file or a
+ * network connection.
+ *
  * @author Luc Girardin (Kotlin port)
  */
 class KMLReader @JvmOverloads constructor(
     private val geometryFactory: GeometryFactory = GeometryFactory(),
     attributeNames: Collection<String> = emptyList<String>()
 ) {
-    private val inputFactory: javax.xml.stream.XMLInputFactory = javax.xml.stream.XMLInputFactory.newInstance()
+    // It reads the text it is given and nothing else: no document type, no external entity. The parser of the JDK, and not one
+    // found on the class path, which may ignore these properties
+    private val inputFactory: javax.xml.stream.XMLInputFactory = javax.xml.stream.XMLInputFactory.newDefaultFactory().apply {
+        setProperty(javax.xml.stream.XMLInputFactory.SUPPORT_DTD, false)
+        setProperty(javax.xml.stream.XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false)
+        setXMLResolver { _, systemId, _, _ ->
+            throw javax.xml.stream.XMLStreamException("External entities are not read: $systemId")
+        }
+    }
     private val attributeNames: Set<String>
 
     private val whitespaceRegex: java.util.regex.Pattern = java.util.regex.Pattern.compile("\\s+")
@@ -263,6 +274,9 @@ class KMLReader @JvmOverloads constructor(
             if (xmlStreamReader.isStartElement()) {
                 hasElement = true
                 break
+            }
+            if (xmlStreamReader.eventType == javax.xml.stream.XMLStreamConstants.DTD) {
+                raiseParseError("A KML with a document type (DOCTYPE) is not read")
             }
             xmlStreamReader.next()
         }

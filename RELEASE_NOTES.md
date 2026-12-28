@@ -6,6 +6,10 @@ earlier only in `https://maven.macrofocus.com/releases`.
 
 ## Unreleased
 
+- **Security fix: `KMLReader` (JVM) no longer reads external entities.** A crafted KML could make it read a local file or
+  open a network connection, in 0.31.0 and earlier. It now refuses a KML with a document type (`DOCTYPE`), which KML does
+  not need, with a `ParseException`, and always uses the XML parser of the JDK. JTS 1.20.0 has the same flaw, fixed for its
+  next release.
 - **Faster, with the same results**: many operations avoid work whose result was thrown away, and allocate less. The
   results are the same to the last bit, in the same order, and nothing changes in the API.
   - Distances (`DistanceOp`, `IndexedFacetDistance`, the discrete Hausdorff and Fréchet distances, linear referencing),
