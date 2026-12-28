@@ -59,12 +59,14 @@ https://locationtech.github.io/jts/javadoc/[JavaDoc of JTS] applies as well, as 
 [[versions]]
 == Versions
 
-The releases of KTS on the Maven repository of Macrofocus, with what changed in each:
+The releases of KTS, with what changed in each. They are on Maven Central from 2027.0.0, and on the Maven repository of
+Macrofocus, `{repository}`:
 
 [cols="1,1,4"]
 |===
 | Version | Date | Changes
 
+| 2027.0.0 | 2026-12 | Pre-release of 2027.1.0. The first version on Maven Central, with calendar versions. The code and the API are those of 0.32.0.
 | 0.32.0 | 2026-12 | Security: `KMLReader` (JVM) no longer reads external entities, and refuses a KML with a document type. Many operations faster, with the same results. The API is unchanged.
 | 0.31.0 | 2026-12 | `GeometryExtracter` ported. On the JVM, JTS' protected and public fields are fields beside its getters and setters (`Geometry.factory`, `AbstractSTRtree.root`, the labels of the graphs…), so that code compiled against JTS that reads them links; `GeometryFactory.createPolygon` and `coordinateSequenceFactory` open and `CoordinateSequences` a class, for GeoTools. `HCoordinate(HCoordinate, HCoordinate)` fixed.
 | 0.30.0 | 2026-12 | `kts-core` in `org.macrofocus.kts` (JTS' subpackages and class names, `org.locationtech.jts.geom` is `org.macrofocus.kts.geom`): imports change. `kts-remap` (Gradle plugin and command line) runs libraries compiled against JTS on KTS. `jtsCompat` on JTS' own unit tests and XML suite, and on its API. `IsSimpleOp` of a multipoint with an empty element fixed.

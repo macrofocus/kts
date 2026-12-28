@@ -25,7 +25,7 @@ is `org.macrofocus.kts.geom.Geometry`.
 * On the **JVM**, a library compiled against JTS (GeoTools, Kotlin DataFrame's geo module, your own) runs on KTS without
   being recompiled, once `kts-remap` has moved its bytecode to the packages of KTS. See <<jvm>>.
 * On the **other platforms**, the very same API is available to Kotlin code: JavaScript and WebAssembly in the browser
-  and in Node.js, and native executables and libraries for macOS, Linux and Windows (iOS from source).
+  and in Node.js, and native executables and libraries for macOS, Linux, Windows and iOS.
 * Knowledge of JTS carries over: its documentation, its answers on Stack Overflow and its JavaDoc apply to KTS.
 
 === Modules
@@ -56,7 +56,7 @@ on the sphere, GeoJSON, drawing to any path API, and `kotlinx.serialization` ser
 | macOS (Apple silicon)         | `macosArm64`                            | yes
 | Linux                         | `linuxX64`, `linuxArm64`                | yes
 | Windows                       | `mingwX64`                              | yes
-| iOS and iPadOS                | `iosArm64`, `iosSimulatorArm64`         | from source (see <<native>>)
+| iOS and iPadOS                | `iosArm64`, `iosSimulatorArm64`         | yes
 | Android                       | `jvm` (or `androidTarget` from source)  | through the JVM artifact
 |===
 
@@ -70,8 +70,11 @@ is on https://github.com/macrofocus/kts[GitHub].
 [[installation]]
 == Installation
 
-KTS is published to the Maven repository of Macrofocus, `{repository}`. Add it to the repositories of your build, then
-depend on `kts-core`, and on `kts-kotlin` for the Kotlin extensions.
+KTS is on Maven Central from version 2027.0.0, group `org.macrofocus`: there is no repository to add. Depend on
+`kts-core`, and on `kts-kotlin` for the Kotlin extensions. Versions 0.32.0 and earlier are only in the Maven repository
+of Macrofocus, `{repository}`.
+
+NOTE: 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027.
 
 === Gradle, Kotlin Multiplatform
 
@@ -80,7 +83,6 @@ depend on `kts-core`, and on `kts-kotlin` for the Kotlin extensions.
 // build.gradle.kts
 repositories {
     mavenCentral()
-    maven("{repository}")
 }
 
 kotlin {
@@ -109,7 +111,6 @@ Gradle picks the variant of each target from the Gradle module metadata: `kts-co
 // build.gradle.kts
 repositories {
     mavenCentral()
-    maven("{repository}")
 }
 
 dependencies {
@@ -123,13 +124,6 @@ Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts
 
 [source,xml,subs="attributes+"]
 ----
-<repositories>
-  <repository>
-    <id>macrofocus</id>
-    <url>{repository}</url>
-  </repository>
-</repositories>
-
 <dependencies>
   <dependency>
     <groupId>org.macrofocus</groupId>
@@ -144,7 +138,8 @@ Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts
 Your own code changes its imports from `org.locationtech.jts` to `org.macrofocus.kts`. A library that depends on
 `org.locationtech.jts:jts-core` gets KTS in its place with the Gradle plugin `org.macrofocus.kts-remap`: it resolves
 `jts-core` to KTS, and rewrites the jars compiled against JTS when Gradle resolves them, so that only KTS is on the
-classpath:
+classpath. The plugin is on Maven Central, not on the Gradle Plugin Portal: add `mavenCentral()` to the repositories of
+`pluginManagement` in `settings.gradle.kts`.
 
 [source,kotlin,subs="attributes+"]
 ----
@@ -174,7 +169,7 @@ cd kts
 ./gradlew :kts-core:jtsCompat          # JTS's own tests and API, against kts-core
 ----
 
-`-PktsTargetiOS=true` adds the iOS targets, `-PktsTargetAndroid=true` an Android target.
+`-PktsTargetAndroid=true` adds an Android target; the iOS targets need a Mac with Xcode.
 
 [[quick-start]]
 == Quick start

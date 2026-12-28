@@ -89,11 +89,10 @@ include::{jvm}/python/quickstart.py[tag=python]
 ----
 ====
 
-Scala:: Add `"org.macrofocus" % "kts-core-jvm" % "{kts-version}"` and the resolver
-  `"macrofocus" at "{repository}"` to an sbt build; Scala 3 calls the constructors without `new`.
+Scala:: Add `"org.macrofocus" % "kts-core-jvm" % "{kts-version}"` to an sbt build; Scala 3 calls the constructors without `new`.
 Groovy:: Groovy reads the getters as properties: `geometry.area`, `geometry.envelopeInternal`.
-Clojure:: With the Clojure CLI, add `org.macrofocus/kts-core-jvm {:mvn/version "{kts-version}"}` to `:deps` and the
-  repository to `:mvn/repos` in `deps.edn`.
+Clojure:: With the Clojure CLI, add `org.macrofocus/kts-core-jvm {:mvn/version "{kts-version}"}` to `:deps` in
+  `deps.edn`.
 Python:: `pip install JPype1`, then start the JVM with the jars of `kts-core-jvm` and `kotlin-stdlib` on its class
   path; the geometries are Java objects. For Python at scale, see how KTS compares with polars-st and Shapely in
   <<benchmarks>>.
@@ -128,9 +127,8 @@ Swift or Objective-C, and for iOS apps.
 include::{samplesdir}/kts-samples/src/nativeMain/kotlin/org/macrofocus/kts/samples/NativeSample.kt[tag=native]
 ----
 
-Published targets are `macosArm64`, `linuxX64`, `linuxArm64` and `mingwX64`. The iOS targets (`iosArm64`,
-`iosSimulatorArm64`) are built from source with `-PktsTargetiOS=true` (`./gradlew publishToMavenLocal
--PktsTargetiOS=true`); KTS is pure Kotlin on these platforms, with no native dependency. In an iOS app, KTS is used
+Published targets are `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`, and for iOS and iPadOS `iosArm64` and
+`iosSimulatorArm64`. KTS is pure Kotlin on these platforms, with no native dependency. In an iOS app, KTS is used
 from the Kotlin of a Compose Multiplatform or Kotlin Multiplatform module, which exports what Swift needs.
 
 [[differences]]
