@@ -145,6 +145,7 @@ include::{kotlin}/ReadingWritingSample.kt[tag=geojson,indent=0]
 [[other-formats]]
 === Other formats
 
-On the JVM, KTS also reads and writes GML 2 (`org.macrofocus.kts.io.gml2`) and KML (`org.macrofocus.kts.io.kml`),
-as `jts-core` does. Formats of files (Shapefile, GeoPackage, GeoParquet, FlatGeobuf) are the business of libraries such
-as GeoTools, which run on KTS on the JVM (<<jvm>>).
+On the JVM, KTS also reads and writes KML (`org.macrofocus.kts.io.kml`), and writes GML 2 (`GMLWriter` of
+`org.macrofocus.kts.io.gml2`); the GML 2 reader of `jts-core` is not ported yet. Formats of files
+(Shapefile, GeoPackage, GeoParquet, FlatGeobuf) are the business of libraries such as GeoTools, which run on KTS on the
+JVM (<<jvm>>).

@@ -1,0 +1,451 @@
+# KTS: the geometry of JTS for Kotlin Multiplatform, for coding agents
+
+> KTS is a port of the JTS Topology Suite {jts-version} to Kotlin Multiplatform (JVM, JS, Wasm, native), with the subpackages, class names and method signatures of JTS in the package `org.macrofocus.kts`. This file has what an assistant needs to write code with it: installation, imports, what differs from JTS in Kotlin, and an example of each family of operations. The examples are the tests of KTS, so they compile and run, and the results in their comments are those the tests print.
+
+The version of this file is {kts-version}. The guide is at https://kts.macrofocus.org/documentation/, the API reference at https://kts.macrofocus.org/documentation/api/.
+
+## Which route
+
+| The application | Use |
+|---|---|
+| Kotlin on the JVM, in the browser or on Node.js (Kotlin/JS, Kotlin/Wasm), or native | `org.macrofocus:kts-core`, and `org.macrofocus:kts-kotlin` for the Kotlin extensions |
+| Android | The same, which resolve to the JVM artifacts |
+| Java, Scala, Groovy, Clojure | `org.macrofocus:kts-core` with Gradle, `org.macrofocus:kts-core-jvm` with Maven, sbt or the Clojure CLI |
+| An application with libraries compiled against JTS (GeoTools and others) | `kts-core`, and the Gradle plugin `org.macrofocus.kts-remap` |
+| Python | `kts-core-jvm` and `kotlin-stdlib` through JPype; there is no Python package |
+| JavaScript, TypeScript | No npm package: the classes are not exported by name. Write the part that uses KTS in Kotlin/JS |
+
+All of it is on Maven Central. Do not write `npm install kts`, `pip install kts` or their like: KTS is not on these registries. KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts.
+
+## Installation
+
+Gradle, in Kotlin Multiplatform (in a JVM project the dependencies go into `dependencies { }`):
+
+```kotlin
+repositories {
+    mavenCentral()
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.macrofocus:kts-core:{kts-version}")
+            implementation("org.macrofocus:kts-kotlin:{kts-version}")   // optional: the Kotlin extensions
+        }
+    }
+}
+```
+
+Maven does not read the metadata of Gradle modules, so name the JVM artifact:
+
+```xml
+<dependency>
+  <groupId>org.macrofocus</groupId>
+  <artifactId>kts-core-jvm</artifactId>
+  <version>{kts-version}</version>
+</dependency>
+```
+
+Published targets: `jvm` (Java 17 or later), `js`, `wasmJs`, `macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`, `iosArm64`, `iosSimulatorArm64`. There is none for `iosX64`, `macosX64` or `wasmWasi`. `kts-kotlin` brings kts-core, `kotlinx-coroutines-core` and `kotlinx-serialization-json` with it.
+
+### Imports
+
+The classes are where JTS has them: `org.locationtech.jts.X` is `org.macrofocus.kts.X`.
+
+| Classes | Import |
+|---|---|
+| `Geometry`, `Point`, `LineString`, `LinearRing`, `Polygon`, `MultiPolygon`, `GeometryFactory`, `Coordinate`, `CoordinateXYZM`, `Envelope`, `PrecisionModel`, `Location` | `org.macrofocus.kts.geom.*` |
+| `PackedCoordinateSequenceFactory`, `CoordinateArraySequenceFactory` | `org.macrofocus.kts.geom.impl.*` |
+| `PreparedGeometryFactory`, `PreparedGeometry` | `org.macrofocus.kts.geom.prep.*` |
+| `GeometryFixer`, `AffineTransformation` | `org.macrofocus.kts.geom.util.*` |
+| `WKTReader`, `WKTWriter`, `WKBReader`, `ParseException` | `org.macrofocus.kts.io.*` |
+| `RelateNG`, `RelatePredicate` | `org.macrofocus.kts.operation.relateng.*` |
+| `OverlayNG`, `OverlayNGRobust` | `org.macrofocus.kts.operation.overlayng.OverlayNG`, `org.macrofocus.kts.operation.overlayng.OverlayNGRobust` |
+| `UnaryUnionOp` | `org.macrofocus.kts.operation.union.UnaryUnionOp` |
+| `BufferOp`, `BufferParameters`, `OffsetCurve`, `VariableBuffer` | `org.macrofocus.kts.operation.buffer.*` |
+| `DistanceOp` | `org.macrofocus.kts.operation.distance.DistanceOp` |
+| `IsValidOp` | `org.macrofocus.kts.operation.valid.IsValidOp` |
+| `LineMerger` | `org.macrofocus.kts.operation.linemerge.LineMerger` |
+| `Polygonizer` | `org.macrofocus.kts.operation.polygonize.Polygonizer` |
+| `Orientation`, `MinimumBoundingCircle`, `MinimumAreaRectangle` | `org.macrofocus.kts.algorithm.Orientation`, `org.macrofocus.kts.algorithm.MinimumBoundingCircle`, `org.macrofocus.kts.algorithm.MinimumAreaRectangle` |
+| `MaximumInscribedCircle`, `LargestEmptyCircle` | `org.macrofocus.kts.algorithm.construct.*` |
+| `ConcaveHull` | `org.macrofocus.kts.algorithm.hull.ConcaveHull` |
+| `DiscreteHausdorffDistance`, `DiscreteFrechetDistance` | `org.macrofocus.kts.algorithm.distance.*` |
+| `DouglasPeuckerSimplifier`, `TopologyPreservingSimplifier`, `VWSimplifier` | `org.macrofocus.kts.simplify.*` |
+| `Densifier` | `org.macrofocus.kts.densify.Densifier` |
+| `STRtree`, `GeometryItemDistance` | `org.macrofocus.kts.index.strtree.*` |
+| `HPRtree`, `Quadtree`, `KdTree` | `org.macrofocus.kts.index.hprtree.HPRtree`, `org.macrofocus.kts.index.quadtree.Quadtree`, `org.macrofocus.kts.index.kdtree.KdTree` |
+| `DelaunayTriangulationBuilder`, `VoronoiDiagramBuilder` | `org.macrofocus.kts.triangulate.*` |
+| `PolygonTriangulator`, `ConstrainedDelaunayTriangulator` | `org.macrofocus.kts.triangulate.polygon.*` |
+| `LengthIndexedLine` | `org.macrofocus.kts.linearref.LengthIndexedLine` |
+| `CoverageValidator`, `CoverageSimplifier`, `CoverageUnion`, `CoverageGapFinder` | `org.macrofocus.kts.coverage.*` |
+| Everything of kts-kotlin: `geometry`, `wkt`, `toWkt`, `buffer(d) { }`, `+` `-` `and` `or` `xor`, `PackedRTree`, `RegionLocator`, `spatialJoin`, `GeoJson`, ... | `org.macrofocus.kts.*` |
+
+The functions of kts-kotlin are extensions and operators, so they need that import even where the class they extend is imported. Do not import `org.macrofocus.kts.algorithm.*` or `org.macrofocus.kts.operation.overlayng.*` whole: the first has another `PointLocator` than kts-kotlin, the second another `CoverageUnion` than `org.macrofocus.kts.coverage`.
+
+### A first program
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/QuickStartSample.kt[tag=imports]
+
+// In a function, such as main()
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/QuickStartSample.kt[tag=quick-start]
+```
+
+## What to know before writing code
+
+Of KTS and JTS alike:
+
+- **Computation is planar**, in the units of the coordinates. `distance`, `length`, `area` and `buffer` of longitudes and latitudes are in degrees: use the functions of kts-kotlin (see Geography), or project first. An SRID is kept, never interpreted, and KTS does not reproject between coordinate reference systems.
+- `x` is the longitude or easting, `y` the latitude or northing.
+- **`Envelope(minX, maxX, minY, maxY)`**: both x first. The function `envelope(minX, minY, maxX, maxY)` of kts-kotlin and the `box` of its DSL take the corners.
+- The ring of a polygon is closed: its last coordinate equals the first. The DSL of kts-kotlin closes it.
+- `a == b` compares the vertices in their order. For the same shape, use `a.equalsTopo(b)`; for the same vertices whatever the start and the direction of the rings, `a.equalsNorm(b)`.
+- Treat geometries as immutable: the operations return new ones, which do not keep the user data.
+- `contains` is false for a point on the boundary; `covers` is true.
+- The operations expect valid geometries. Check data from outside with `isValid`, and repair it with `GeometryFixer.fix(geometry)`, not with `buffer(0.0)`, which can drop parts.
+- To union many geometries, use `UnaryUnionOp.union(list)` or `unionAll()`, not a loop of `a.union(b)`.
+- Prepare a geometry tested against many others, and use an index to find candidates among many. `STRtree` and `HPRtree` take no insertion after their first query; an index returns candidates by envelope, to be tested exactly.
+
+Of KTS in Kotlin:
+
+- **Getters without arguments are properties**: `area`, `length`, `centroid`, `envelopeInternal`, `isValid`, `isEmpty`, `numPoints`, `numGeometries`, `coordinates`, `SRID`, `exteriorRing`. Some remain functions: `getGeometryN(n)`, `getNumInteriorRing()`, `getInteriorRingN(n)`, `getUserData()`, `setUserData(data)`. In Java, all are the getters of JTS.
+- **What can be null in JTS is nullable**: `convexHull()`, `boundary`, `coordinates`, `exteriorRing`, `UnaryUnionOp.union(list)`, `WKBReader().read(bytes)`, the simplifiers, `STRtree.query(envelope)`. Write `!!` where the value is known to be there, as the examples do. `intersection`, `union(other)`, `difference`, `buffer` and `WKTReader().read(text)` are not nullable.
+- Coordinates are `Double`: `Coordinate(1.0, 2.0)`, not `Coordinate(1, 2)`. The `xy` of the DSL also takes `Int`.
+- `STRtree` and the other indexes of JTS are not generic: `tree.query(envelope)!!.map { it as Geometry }`. The `strTree<T>()`, `hprTree<T>()` and `quadtree<T>()` of kts-kotlin, and its `PackedRTree<T>`, are.
+- Many classes that JTS leaves open are final: do not subclass them.
+- On the JVM only: `WKBWriter`, `WKTFileReader`, `KMLReader` and `KMLWriter`, `GMLWriter`. Common code writes WKT, or GeoJSON with kts-kotlin.
+- Not ported: `LocationIndexedLine` (use `LengthIndexedLine`), `GMLReader`, the AWT classes (`ShapeWriter`, `ShapeReader`; use `emitPath`), and `GeoJsonReader` of jts-io-common (use `GeoJson` of kts-kotlin).
+
+In the examples, `reader` is a `WKTReader()`, `factory` a `GeometryFactory()`, and `a`, where it is not declared, a polygon read from WKT.
+
+## Geometries (kts-core)
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=factory]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=collections]
+```
+
+Z and M values, in a packed coordinate sequence:
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=coordinates]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=precision]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=envelope]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeometryModelSample.kt[tag=user-data]
+```
+
+## Reading and writing
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/ReadingWritingSample.kt[tag=wkt]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/ReadingWritingSample.kt[tag=wkb]
+```
+
+`WKTReader().read` throws a `ParseException` on malformed text. `WKBWriter().write(geometry)` gives a `ByteArray`, on the JVM only.
+
+GeoJSON, with kts-kotlin, on every platform:
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/ReadingWritingSample.kt[tag=geojson]
+```
+
+`GeoJson.readGeometry(text)` reads a single geometry, `GeoJson.features(text)` a collection lazily as a `Sequence`, `GeoJson.featureFlow(text)` as a `Flow`. `GeoJson.write` takes a geometry, a `Feature` or a collection of them. Malformed text throws a `GeoJsonException`.
+
+## Predicates
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/PredicatesSample.kt[tag=named]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/PredicatesSample.kt[tag=relate]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/PredicatesSample.kt[tag=prepared]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/PredicatesSample.kt[tag=relate-ng]
+```
+
+## Overlay
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/OverlaySample.kt[tag=set-operations]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/OverlaySample.kt[tag=snap-rounding]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/OverlaySample.kt[tag=unary-union]
+```
+
+## Buffers
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/BufferSample.kt[tag=buffer]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/BufferSample.kt[tag=negative]
+```
+
+With kts-kotlin: `road.buffer(5.0) { endCap = EndCap.Flat; join = Join.Mitre }`. Its parameters are `quadrantSegments`, `endCap`, `join`, `mitreLimit`, `singleSided` and `simplifyFactor`.
+
+## Measures and constructions
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/MeasuresSample.kt[tag=measures]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/MeasuresSample.kt[tag=distance]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/MeasuresSample.kt[tag=hulls]
+```
+
+## Simplification and densification
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/SimplifySample.kt[tag=simplify]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/SimplifySample.kt[tag=densify]
+```
+
+Polygons that share edges are simplified together, with `CoverageSimplifier` (see Coverages), or gaps appear between them.
+
+## Validity and repair
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/ValiditySample.kt[tag=validity]
+```
+
+## Spatial indexes
+
+Here `squares` is a `List<Geometry>`, and `window` in the second example an `Envelope`.
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/IndexSample.kt[tag=strtree]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/IndexSample.kt[tag=other-indexes]
+```
+
+| Index | When to use it |
+|---|---|
+| `STRtree` | Static data, queries by envelope and nearest neighbours |
+| `HPRtree` | Static data, faster to build than `STRtree` |
+| `Quadtree` | Data that changes: inserting and removing at any time |
+| `KdTree` | Points, with snapping of near-duplicates |
+| `PackedRTree` (kts-kotlin) | Static data in Kotlin: the fastest to build, queries that allocate nothing, nearest items |
+
+## Triangulation
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/TriangulationSample.kt[tag=delaunay]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/TriangulationSample.kt[tag=polygon-triangulation]
+```
+
+## Lines
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/LinearSample.kt[tag=linear-referencing]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/LinearSample.kt[tag=polygonize]
+```
+
+Lines that cross without a vertex in common must be split at their crossings first: union them with `UnaryUnionOp`.
+
+## Coverages
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/CoverageSample.kt[tag=coverage]
+```
+
+## Affine transformations
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/TransformSample.kt[tag=affine]
+```
+
+## Kotlin extensions (kts-kotlin)
+
+All in the package `org.macrofocus.kts`, on every platform.
+
+### Building geometries
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/KotlinDslSample.kt[tag=dsl]
+```
+
+The DSL has `point`, `lineString`, `linearRing`, `polygon` (with `hole`), `box`, `circle`, `multiPoint`, `multiLineString`, `multiPolygon` and `geometryCollection`; vertices are `xy`, `xyz`, `xym` and `xyzm`. The block of `geometry { }` returns its last expression, with its type: `val p: Polygon = geometry { polygon { ... } }`.
+
+### Operators, transformations, traversal
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/KotlinDslSample.kt[tag=operators]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/KotlinDslSample.kt[tag=traversal]
+```
+
+Also: `wkb(bytes)`, `wkbHex(text)`, `geometry.prepare()`, `geometry.fixed()` (repairs it if it is invalid), `labelPoint()`, `scaled(factor)`, `transform { rotate(...); translate(...) }`, `rings`, `flatten()`, `userData<T>()`, `geometries.filterIntersecting(other)`, `geometries.envelope()`.
+
+### Fast structures
+
+`cells` is a `List<Geometry>`.
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/FastStructuresSample.kt[tag=packed-rtree]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/FastStructuresSample.kt[tag=point-locator]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/FastStructuresSample.kt[tag=region-locator]
+```
+
+For items that are not geometries: `items.toPackedRTree { it.envelope }`, with a function that gives the `Envelope` of an item.
+
+### Spatial joins and bulk operations
+
+`shops` is a `List<Point>`, `districts` a `List<Geometry>`, `random` a `kotlin.random.Random`. `spatialJoinConcurrently`, `locateAll(xs, ys)` and `unionAllConcurrently` are suspending functions; they run on `Dispatchers.Default` unless given another dispatcher.
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/BulkSample.kt[tag=spatial-join]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/BulkSample.kt[tag=locate-all]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/BulkSample.kt[tag=union-concurrently]
+```
+
+The items need not be geometries: give `leftGeometry = { it.location }` and `rightGeometry = { it.shape }`. The predicates of `SpatialPredicate`: `Intersects` (the default), `Contains`, `ContainsProperly`, `Within`, `Covers`, `CoveredBy`, `Touches`, `Crosses`, `Overlaps`, and `EnvelopesIntersect`.
+
+### Geography
+
+Longitudes and latitudes in degrees, longitude first, on a sphere (within 0.5 % of the ellipsoid):
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/GeographySample.kt[tag=geography]
+```
+
+### Drawing
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/PathsSample.kt[tag=paths]
+```
+
+On an HTML canvas, in Kotlin/JS:
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/jsMain/kotlin/org/macrofocus/kts/samples/CanvasSample.kt[tag=canvas]
+```
+
+### Serialization
+
+With kotlinx.serialization and its compiler plugin:
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/SerializationSample.kt[tag=serialization]
+```
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/commonTest/kotlin/org/macrofocus/kts/samples/SerializationSample.kt[tag=serialization-use]
+```
+
+`GeometryWktSerializer` writes a WKT string instead, and `EnvelopeSerializer` an envelope.
+
+## Java
+
+The API is that of JTS, with the getters and the static methods of JTS:
+
+```java
+include::{samplesdir}/kts/kts-samples/src/jvmTest/java/org/macrofocus/kts/samples/JavaQuickStartSample.java[tag=java]
+```
+
+## Scala
+
+```scala
+include::{samplesdir}/kts/kts-samples-jvm/src/main/scala/org/macrofocus/kts/samples/ScalaQuickStart.scala[tag=scala]
+```
+
+Groovy and Clojure: https://kts.macrofocus.org/documentation/languages/
+
+## Python
+
+With `pip install JPype1`, and the jars of `kts-core-jvm` and `kotlin-stdlib` listed in `KTS_CLASSPATH`:
+
+```python
+include::{samplesdir}/kts/kts-samples-jvm/src/main/python/quickstart.py[tag=python]
+```
+
+## Native
+
+```kotlin
+include::{samplesdir}/kts/kts-samples/src/nativeMain/kotlin/org/macrofocus/kts/samples/NativeSample.kt[tag=native]
+```
+
+## Replacing JTS
+
+Your own code changes its imports from `org.locationtech.jts` to `org.macrofocus.kts`. In Kotlin, it also meets the properties and the nullable results described above.
+
+A library compiled against JTS keeps naming `org.locationtech.jts`, and its geometries are not those of KTS. The Gradle plugin rewrites such libraries as Gradle resolves them, and resolves `jts-core` to KTS. It is on Maven Central, not on the Gradle Plugin Portal:
+
+```kotlin
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+```
+
+```kotlin
+// build.gradle.kts
+plugins {
+    id("org.macrofocus.kts-remap") version "{kts-version}"
+}
+ktsRemap {
+    remapJvmClasspaths()
+    substituteJts("org.macrofocus:kts-core-jvm:{kts-version}")
+}
+```
+
+Without Gradle: `java -jar kts-remap-{kts-version}-cli.jar library.jar library-kts.jar`. A library that subclasses the classes that are final in KTS does not work this way. Exchange geometries with JTS as WKB or WKT, not by Java serialization. What the compatibility covers: https://kts.macrofocus.org/documentation/jvm/

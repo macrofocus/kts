@@ -36,7 +36,7 @@ is `org.macrofocus.kts.geom.Geometry`.
 
 | `org.macrofocus:kts-core`
 | The port of `jts-core`: geometries, predicates, overlay, buffer, simplification, triangulation, indexes, linear
-referencing, coverages, WKT and WKB. On the JVM also GML 2 and KML.
+referencing, coverages, WKT and WKB. On the JVM also KML, and writing GML 2.
 
 | `org.macrofocus:kts-kotlin`
 | Kotlin extensions on top of `kts-core` (package `org.macrofocus.kts`): a DSL to build geometries, operators, faster

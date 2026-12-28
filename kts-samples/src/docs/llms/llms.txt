@@ -1,0 +1,59 @@
+# KTS
+
+> KTS is a port of the JTS Topology Suite to Kotlin Multiplatform: planar geometry (points, lines, polygons), spatial predicates, overlays, buffers, simplification, triangulation, spatial indexes and coverages, with the same code on the JVM, in the browser and on Node.js (Kotlin/JS and Kotlin/Wasm) and natively (macOS, Linux, Windows, iOS). It keeps the subpackages, class names and method signatures of JTS, in the package `org.macrofocus.kts` instead of `org.locationtech.jts`.
+
+The current version is {kts-version}, on Maven Central (group `org.macrofocus`; no repository to add). Pick the route by the application:
+
+- Kotlin (JVM, JS, Wasm or native): `implementation("org.macrofocus:kts-core:{kts-version}")`, and `org.macrofocus:kts-kotlin:{kts-version}` for the Kotlin extensions: a DSL, operators, faster indexes, spatial joins with coroutines, geography in degrees, GeoJSON, serialization.
+- Java, Scala, Groovy, Clojure: the same jars. Maven, sbt and the Clojure CLI name the JVM artifact, `kts-core-jvm`.
+- Code or libraries written for JTS: your own code changes its imports; a library compiled against JTS runs on KTS with the Gradle plugin `org.macrofocus.kts-remap`.
+- JavaScript, TypeScript and Python: there is no package of KTS for them. It is used from Kotlin compiled to JavaScript, and from Python through JPype.
+
+What is known of JTS {jts-version} applies to KTS, but for the package and a few differences in Kotlin: getters are properties (`geometry.area`), and what can be null in JTS is nullable (`convexHull()!!`). KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts. {kts-version} is a pre-release of 2027.1.0.
+
+## Docs
+
+- [Everything in one file](https://kts.macrofocus.org/llms-full.txt): installation, imports, what to know before writing code, and tested examples of every family of operations, in Markdown
+- [Installation](https://kts.macrofocus.org/documentation/installation/): Gradle, Maven, and replacing JTS in an existing build
+- [Quick start](https://kts.macrofocus.org/documentation/quick-start/): the same program in Kotlin, Java, Scala, Groovy, Clojure and Python
+- [Geometries](https://kts.macrofocus.org/documentation/geometries/): the types, the factory, coordinates, precision models, envelopes, user data
+- [Reading and writing](https://kts.macrofocus.org/documentation/io/): WKT, WKB, GeoJSON
+- [Spatial predicates](https://kts.macrofocus.org/documentation/predicates/): the named predicates, the DE-9IM matrix, prepared geometries, RelateNG
+- [Overlay](https://kts.macrofocus.org/documentation/overlay/): union, intersection, difference, snap rounding, union of many geometries
+- [Buffers](https://kts.macrofocus.org/documentation/buffer/): end caps, joins, one-sided and negative buffers
+- [Measures and constructions](https://kts.macrofocus.org/documentation/measures/): area, length, centroid, distance, hulls, enclosing and inscribed circles
+- [Simplification](https://kts.macrofocus.org/documentation/simplification/): Douglas-Peucker, topology-preserving, Visvalingam-Whyatt, densification
+- [Validity and repair](https://kts.macrofocus.org/documentation/validity/): why a geometry is invalid, and `GeometryFixer`
+- [Spatial indexes](https://kts.macrofocus.org/documentation/indexes/): STRtree, HPRtree, Quadtree, KdTree, and when to use each
+- [Triangulation](https://kts.macrofocus.org/documentation/triangulation/): Delaunay, Voronoi, triangles of a polygon
+- [Lines](https://kts.macrofocus.org/documentation/lines/): linear referencing, merging, polygonizing
+- [Coverages](https://kts.macrofocus.org/documentation/coverage/): polygons that share their edges: validation, simplification, union
+- [Affine transformations](https://kts.macrofocus.org/documentation/transformations/)
+
+## Kotlin extensions (kts-kotlin)
+
+- [Building geometries](https://kts.macrofocus.org/documentation/dsl/): the DSL, operators, traversal
+- [Fast structures](https://kts.macrofocus.org/documentation/fast-structures/): PackedRTree, PointLocator, RegionLocator
+- [Bulk and concurrent operations](https://kts.macrofocus.org/documentation/bulk/): spatial joins, points among regions, unions, on all cores or as flows
+- [Geography](https://kts.macrofocus.org/documentation/geography/): distances, lengths, areas and buffers in meters for longitudes and latitudes, Web Mercator
+- [Drawing geometries](https://kts.macrofocus.org/documentation/paths/): to Compose, Skia, a canvas, SVG
+- [Serialization](https://kts.macrofocus.org/documentation/serialization/): kotlinx.serialization
+
+## Platforms
+
+- [The JVM and JTS](https://kts.macrofocus.org/documentation/jvm/): what the compatibility with JTS covers, and what it does not
+- [Other JVM languages](https://kts.macrofocus.org/documentation/languages/): Java, Scala, Groovy, Clojure, and Python with JPype
+- [JavaScript and WebAssembly](https://kts.macrofocus.org/documentation/javascript/)
+- [Native](https://kts.macrofocus.org/documentation/native/): macOS, Linux, Windows, iOS
+- [Differences from JTS](https://kts.macrofocus.org/documentation/differences/): nullability, properties, what is on the JVM only
+
+## API reference
+
+- [API reference (KDoc)](https://kts.macrofocus.org/documentation/api/): every class and function of kts-core and kts-kotlin
+- [JavaDoc of JTS](https://locationtech.github.io/jts/javadoc/): applies to the classes of kts-core
+
+## Optional
+
+- [Benchmarks](https://kts.macrofocus.org/benchmarks/): against JTS, polars-st and Shapely
+- [Examples](https://kts.macrofocus.org/examples/)
+- [Release notes](https://github.com/macrofocus/kts/blob/master/RELEASE_NOTES.md)

@@ -145,7 +145,7 @@ Properties:: Getters without arguments are Kotlin properties: `area`, `length`, 
 Statics:: Static methods are functions of companion objects: `WKBReader.hexToBytes(…)`,
   `PreparedGeometryFactory.prepare(…)`, `GeometryFixer.fix(…)` read the same in Kotlin and Java.
 Platform classes:: Off the JVM, KTS has its own `Reader`, `Writer`, `IOException` and `ParseException` in
-  `org.macrofocus.kts.io`; on the JVM they are the classes of `java.io`. `WKBWriter`, GML 2, KML, `WKTFileReader`
+  `org.macrofocus.kts.io`; on the JVM they are the classes of `java.io`. `WKBWriter`, `GMLWriter`, KML, `WKTFileReader`
   and `OctagonalEnvelope` are on the JVM only. `clone()` is replaced by `copy()` off the JVM.
 Floating point:: Results are the same on every platform, as the arithmetic is IEEE 754 everywhere. Where JTS iterates
   a hash map, the order of iteration can differ between the JVM and the other platforms, and so can a result that
