@@ -260,7 +260,7 @@ cd kts
 ./gradlew :kts-core:jtsCompat           # JTS's own tests and API, against kts-core
 ./gradlew :kts-core:jsTest              # JavaScript
 ./gradlew :kts-core:wasmJsNodeTest      # WebAssembly
-./gradlew :kts-core:nativeTest          # native, on this machine
+./gradlew :kts-core:macosArm64Test      # native, on a Mac with Apple silicon (linuxX64Test on Linux, mingwX64Test on Windows)
 ./gradlew checkKotlinAbi                # the public API against the dumps in kts-core/api and kts-kotlin/api
 ```
 
