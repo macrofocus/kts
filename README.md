@@ -67,15 +67,15 @@ repositories {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("org.macrofocus:kts-core:0.31.0")
-            implementation("org.macrofocus:kts-kotlin:0.31.0") // optional: the Kotlin extensions
+            implementation("org.macrofocus:kts-core:0.32.0")
+            implementation("org.macrofocus:kts-kotlin:0.32.0") // optional: the Kotlin extensions
         }
     }
 }
 ```
 
 Gradle selects each target's variant from the module metadata (`kts-core-jvm`, `kts-core-js`, `kts-core-wasm-js`,
-`kts-core-macosarm64`, and so on). In a JVM-only Gradle build, depend on `org.macrofocus:kts-core:0.31.0` the same way.
+`kts-core-macosarm64`, and so on). In a JVM-only Gradle build, depend on `org.macrofocus:kts-core:0.32.0` the same way.
 
 ### Maven
 
@@ -85,7 +85,7 @@ Maven does not read Gradle module metadata, so depend on the JVM artifact direct
 <dependency>
   <groupId>org.macrofocus</groupId>
   <artifactId>kts-core-jvm</artifactId>
-  <version>0.31.0</version>
+  <version>0.32.0</version>
 </dependency>
 ```
 
@@ -131,10 +131,10 @@ pluginManagement {
 
 ```kotlin
 // build.gradle.kts
-plugins { id("org.macrofocus.kts-remap") version "0.31.0" }
+plugins { id("org.macrofocus.kts-remap") version "0.32.0" }
 ktsRemap {
     remapJvmClasspaths()                                // the compile and runtime classpaths of the JVM
-    substituteJts("org.macrofocus:kts-core-jvm:0.31.0") // jts-core and jts-io-common resolve to KTS
+    substituteJts("org.macrofocus:kts-core-jvm:0.32.0") // jts-core and jts-io-common resolve to KTS
 }
 ```
 
@@ -148,7 +148,7 @@ annotation named `KeepJtsNames`, declared by you in any package. The transform t
 **On a single jar**, run the command line:
 
 ```shell
-java -jar kts-remap-0.31.0-cli.jar library.jar library-kts.jar   # --reverse moves KTS back to JTS
+java -jar kts-remap-0.32.0-cli.jar library.jar library-kts.jar   # --reverse moves KTS back to JTS
 ```
 
 `kts-remap` rewrites class names, descriptors, signatures, annotations, module descriptors, string constants, the
@@ -313,7 +313,7 @@ writes them to `build/reports/cyclonedx-publications/`).
 ## Versions and compatibility
 
 From 2027, KTS uses calendar versions, `YYYY.R.patch`, as [MOLAP](https://www.molap.org/) does: the year, the number of
-the release within that year, starting at 1, and the number of the patch. `2027.1.0` follows 0.31.0. They are not
+the release within that year, starting at 1, and the number of the patch. `2027.1.0` follows 0.32.0. They are not
 semantic versions, and KTS counts its own releases: the same number does not mean that it goes with that release of
 MOLAP.
 

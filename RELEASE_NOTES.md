@@ -4,7 +4,7 @@ KTS Release Notes
 Group `org.macrofocus`. From 0.31.0 on Maven Central (and in `https://maven.macrofocus.com/releases`); 0.30.0 and
 earlier only in `https://maven.macrofocus.com/releases`.
 
-## Unreleased
+## 0.32.0 (2026-12-28)
 
 - **Security fix: `KMLReader` (JVM) no longer reads external entities.** A crafted KML could make it read a local file or
   open a network connection, in 0.31.0 and earlier. It now refuses a KML with a document type (`DOCTYPE`), which KML does
