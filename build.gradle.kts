@@ -23,9 +23,11 @@ repositories {
 
 // Publishing kts-core and kts-kotlin (README.md, "Publishing"; kts-remap configures itself the same way): to Maven
 // Central with ./gradlew publishToMavenCentral (a deployment to check and publish in the Central Portal), to
-// maven.macrofocus.com with ./gradlew publishAllPublicationsToMacrofocusRepository. Every target, a sources jar and the
-// API reference of Dokka as the javadoc jar of each publication, all of them signed (gradle/publishing.gradle.kts). Only
-// in this build: the Macrofocus superproject builds kts-core and kts-kotlin as its own projects without this.
+// maven.macrofocus.com with ./gradlew publishAllPublicationsToMacrofocusRepository. Every target, with a
+// sources jar and a javadoc jar, all of them signed (gradle/publishing.gradle.kts). The API reference of Dokka is in the
+// javadoc jar of the root publication alone (kts-core, kts-kotlin); those of the platforms have a README that leads to it:
+// a copy in each was 150 of the 197 MB of 2027.0.0, over the size that Maven Central allows a publisher per month. Only in
+// this build: the Macrofocus superproject builds kts-core and kts-kotlin as its own projects without this.
 val publishedDescriptions = mapOf(
     "kts-core" to "The JTS Topology Suite ported to Kotlin Multiplatform, in org.macrofocus.kts with the subpackages " +
         "and class names of JTS: the geometry model, predicates, overlay, buffers, measures, simplification, validity, " +
@@ -46,7 +48,12 @@ subprojects {
     pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
         pluginManager.withPlugin("org.jetbrains.dokka") {
             configure<MavenPublishBaseExtension> {
-                configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"), sourcesJar = SourcesJar.Sources()))
+                configure(KotlinMultiplatform(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+            }
+            // One jar task per publication, named after it
+            tasks.withType<com.vanniktech.maven.publish.tasks.JavadocJar>().configureEach {
+                if (name.startsWith("kotlinMultiplatform")) from(tasks.named("dokkaGeneratePublicationHtml"))
+                else from(rootProject.file("gradle/javadoc/README.txt"))
             }
         }
     }

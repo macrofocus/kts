@@ -304,8 +304,9 @@ a release there is complete or not made.
 
 The publications are set up by `com.vanniktech.maven.publish.base` (`build.gradle.kts`, `kts-remap/build.gradle.kts`)
 and `gradle/publishing.gradle.kts`: the POM that Central requires, a sources jar and a javadoc jar (Dokka's HTML for
-kts-core and kts-kotlin, Javadoc for kts-remap) beside every artifact, and a GPG signature of every file. The key is
-taken from `signingInMemoryKey` (and `signingInMemoryKeyPassword`), as a CI gives it through
+kts-core and kts-kotlin, Javadoc for kts-remap; for the artifacts of the platforms, such as kts-core-jvm, only a README
+that leads to the API reference, to keep a release small) beside every artifact, and a GPG signature of every file. The
+key is taken from `signingInMemoryKey` (and `signingInMemoryKeyPassword`), as a CI gives it through
 `ORG_GRADLE_PROJECT_signingInMemoryKey`, or else through `gpg` from `signing.gnupg.keyName`, `signing.gnupg.passphrase`
 and `signing.gnupg.homeDir`. Without a key nothing is signed, which `publishToMavenLocal` accepts and Central does not.
 
