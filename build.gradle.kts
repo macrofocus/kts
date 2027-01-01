@@ -12,7 +12,7 @@ plugins {
     id("com.vanniktech.maven.publish.base") apply false
 }
 group = "org.macrofocus"
-version = "2027.0.0"
+version = "2027.1.0"
 tasks.withType<DependencyUpdatesTask> {
     // kts-core's JTS sources come from a GitHub tag archive, which lists no versions; their version is jts-core's
     filterConfigurations = Spec { it.name != "jtsCompatSource" }

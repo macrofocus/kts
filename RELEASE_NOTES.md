@@ -3,11 +3,18 @@ KTS Release Notes
 
 Group `org.macrofocus`, on <https://maven.macrofocus.com/releases>.
 
-## 2027.1.0 (in preparation)
+## 2027.1.0 (2027-01-01)
 
+- **The release that 2027.0.0 was the pre-release of.** The code and the API are those of 2027.0.0, itself those of
+  0.32.0: nothing to change but the version and, coming from Maven Central, the repository.
 - **On maven.macrofocus.com only, no longer on Maven Central**, which keeps 2027.0.0. Add
   `maven("https://maven.macrofocus.com/releases")` to the repositories of the build, and to those of `pluginManagement` for
   the Gradle plugin `org.macrofocus.kts-remap`.
+- The javadoc jars of the platforms, such as `kts-core-jvm`, have a README that leads to the API reference, which only those
+  of `kts-core` and `kts-kotlin` contain.
+- For coding assistants: [llms.txt](https://kts.macrofocus.org/llms.txt) and
+  [llms-full.txt](https://kts.macrofocus.org/llms-full.txt), a summary of the library whose code is compiled with the samples.
+- The guide corrected: of GML 2, only the writer is ported.
 
 ## 2027.0.0 (2026-12-28), pre-release
 

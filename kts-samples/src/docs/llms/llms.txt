@@ -9,7 +9,7 @@ The current version is {kts-version}, on the Maven repository of Macrofocus (gro
 - Code or libraries written for JTS: your own code changes its imports; a library compiled against JTS runs on KTS with the Gradle plugin `org.macrofocus.kts-remap`.
 - JavaScript, TypeScript and Python: there is no package of KTS for them. It is used from Kotlin compiled to JavaScript, and from Python through JPype.
 
-What is known of JTS {jts-version} applies to KTS, but for the package and a few differences in Kotlin: getters are properties (`geometry.area`), and what can be null in JTS is nullable (`convexHull()!!`). KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts. {kts-version} is a pre-release of 2027.1.0.
+What is known of JTS {jts-version} applies to KTS, but for the package and a few differences in Kotlin: getters are properties (`geometry.area`), and what can be null in JTS is nullable (`convexHull()!!`). KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts.
 
 ## Docs
 

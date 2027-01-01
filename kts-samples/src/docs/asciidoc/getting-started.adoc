@@ -72,9 +72,7 @@ is on https://github.com/macrofocus/kts[GitHub].
 
 KTS is on the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, group `org.macrofocus`. Add the
 repository to the build, and depend on `kts-core`, and on `kts-kotlin` for the Kotlin extensions. Of the versions of KTS,
-Maven Central has 2027.0.0 only.
-
-NOTE: 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027.
+Maven Central has only 2027.0.0, the pre-release of 2027.1.0.
 
 === Gradle, Kotlin Multiplatform
 

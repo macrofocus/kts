@@ -66,6 +66,7 @@ list every change:
 |===
 | Version | Date | Changes
 
+| 2027.1.0 | 2027-01 | The code of 2027.0.0, on the Maven repository of Macrofocus only.
 | 2027.0.0 | 2026-12 | Pre-release of 2027.1.0. Also on Maven Central, the only version there.
 |===
 
