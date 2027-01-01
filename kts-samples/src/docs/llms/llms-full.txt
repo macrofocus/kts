@@ -15,7 +15,7 @@ The version of this file is {kts-version}. The guide is at https://kts.macrofocu
 | Python | `kts-core-jvm` and `kotlin-stdlib` through JPype; there is no Python package |
 | JavaScript, TypeScript | No npm package: the classes are not exported by name. Write the part that uses KTS in Kotlin/JS |
 
-All of it is on Maven Central. Do not write `npm install kts`, `pip install kts` or their like: KTS is not on these registries. KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts.
+All of it is on the Maven repository of Macrofocus, https://maven.macrofocus.com/releases, which the build must name: Maven Central has 2027.0.0 only. Do not write `npm install kts`, `pip install kts` or their like: KTS is not on these registries. KTS is open source under the Eclipse Public License 2.0 or the Eclipse Distribution License 1.0, at your choice: https://github.com/macrofocus/kts.
 
 ## Installation
 
@@ -24,6 +24,7 @@ Gradle, in Kotlin Multiplatform (in a JVM project the dependencies go into `depe
 ```kotlin
 repositories {
     mavenCentral()
+    maven("https://maven.macrofocus.com/releases")
 }
 
 kotlin {
@@ -39,6 +40,13 @@ kotlin {
 Maven does not read the metadata of Gradle modules, so name the JVM artifact:
 
 ```xml
+<repositories>
+  <repository>
+    <id>macrofocus</id>
+    <url>https://maven.macrofocus.com/releases</url>
+  </repository>
+</repositories>
+
 <dependency>
   <groupId>org.macrofocus</groupId>
   <artifactId>kts-core-jvm</artifactId>
@@ -425,12 +433,13 @@ include::{samplesdir}/kts/kts-samples/src/nativeMain/kotlin/org/macrofocus/kts/s
 
 Your own code changes its imports from `org.locationtech.jts` to `org.macrofocus.kts`. In Kotlin, it also meets the properties and the nullable results described above.
 
-A library compiled against JTS keeps naming `org.locationtech.jts`, and its geometries are not those of KTS. The Gradle plugin rewrites such libraries as Gradle resolves them, and resolves `jts-core` to KTS. It is on Maven Central, not on the Gradle Plugin Portal:
+A library compiled against JTS keeps naming `org.locationtech.jts`, and its geometries are not those of KTS. The Gradle plugin rewrites such libraries as Gradle resolves them, and resolves `jts-core` to KTS. It is on the same repository, not on the Gradle Plugin Portal:
 
 ```kotlin
 // settings.gradle.kts
 pluginManagement {
     repositories {
+        maven("https://maven.macrofocus.com/releases")
         mavenCentral()
         gradlePluginPortal()
     }

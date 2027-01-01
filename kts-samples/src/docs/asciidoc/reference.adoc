@@ -59,14 +59,14 @@ https://locationtech.github.io/jts/javadoc/[JavaDoc of JTS] applies as well, as 
 [[versions]]
 == Versions
 
-The releases of KTS, on Maven Central. The https://github.com/macrofocus/kts/blob/master/RELEASE_NOTES.md[release notes]
+The releases of KTS. The https://github.com/macrofocus/kts/blob/master/RELEASE_NOTES.md[release notes]
 list every change:
 
 [cols="1,1,4"]
 |===
 | Version | Date | Changes
 
-| 2027.0.0 | 2026-12 | Pre-release of 2027.1.0. The first version on Maven Central.
+| 2027.0.0 | 2026-12 | Pre-release of 2027.1.0. Also on Maven Central, the only version there.
 |===
 
 [[help]]

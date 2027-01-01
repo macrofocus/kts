@@ -2,7 +2,7 @@
 
 > KTS is a port of the JTS Topology Suite to Kotlin Multiplatform: planar geometry (points, lines, polygons), spatial predicates, overlays, buffers, simplification, triangulation, spatial indexes and coverages, with the same code on the JVM, in the browser and on Node.js (Kotlin/JS and Kotlin/Wasm) and natively (macOS, Linux, Windows, iOS). It keeps the subpackages, class names and method signatures of JTS, in the package `org.macrofocus.kts` instead of `org.locationtech.jts`.
 
-The current version is {kts-version}, on Maven Central (group `org.macrofocus`; no repository to add). Pick the route by the application:
+The current version is {kts-version}, on the Maven repository of Macrofocus (group `org.macrofocus`; add `maven("https://maven.macrofocus.com/releases")` to the repositories of the build, as Maven Central has 2027.0.0 only). Pick the route by the application:
 
 - Kotlin (JVM, JS, Wasm or native): `implementation("org.macrofocus:kts-core:{kts-version}")`, and `org.macrofocus:kts-kotlin:{kts-version}` for the Kotlin extensions: a DSL, operators, faster indexes, spatial joins with coroutines, geography in degrees, GeoJSON, serialization.
 - Java, Scala, Groovy, Clojure: the same jars. Maven, sbt and the Clojure CLI name the JVM artifact, `kts-core-jvm`.

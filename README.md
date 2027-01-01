@@ -52,7 +52,8 @@ buffer, its reprojection and its GeoParquet and WKB columns are computed with KT
 
 ## Installation
 
-KTS is on Maven Central, group `org.macrofocus`: no repository to add.
+KTS is on the Maven repository of Macrofocus, <https://maven.macrofocus.com/releases>, group `org.macrofocus`.
+Of its versions, Maven Central has 2027.0.0 only.
 
 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027: it is complete and tested, but its number does not
 say that it is a pre-release, and build tools treat it as any other version.
@@ -69,6 +70,7 @@ say that it is a pre-release, and build tools treat it as any other version.
 ```kotlin
 repositories {
     mavenCentral()
+    maven("https://maven.macrofocus.com/releases")
 }
 
 kotlin {
@@ -89,6 +91,13 @@ Gradle selects each target's variant from the module metadata (`kts-core-jvm`, `
 Maven does not read Gradle module metadata, so depend on the JVM artifact directly:
 
 ```xml
+<repositories>
+  <repository>
+    <id>macrofocus</id>
+    <url>https://maven.macrofocus.com/releases</url>
+  </repository>
+</repositories>
+
 <dependency>
   <groupId>org.macrofocus</groupId>
   <artifactId>kts-core-jvm</artifactId>
@@ -123,13 +132,14 @@ against JTS need their bytecode moved too. `kts-remap` handles them in one of tw
 **In a Gradle build**, use the plugin `org.macrofocus.kts-remap`. It is an artifact transform that rewrites the jars
 that name JTS as Gradle resolves them:
 
-The plugin is on Maven Central, not on the Gradle Plugin Portal, so `settings.gradle.kts` lists Maven Central among the
+The plugin is on the same repository, not on the Gradle Plugin Portal, so `settings.gradle.kts` lists it among the
 repositories of the plugins:
 
 ```kotlin
 // settings.gradle.kts
 pluginManagement {
     repositories {
+        maven("https://maven.macrofocus.com/releases")
         mavenCentral()
         gradlePluginPortal()
     }
@@ -292,31 +302,23 @@ KTS depends on nothing from Macrofocus except itself. `checkStandalone`, part of
 
 ## Publishing
 
-For the maintainers. `./publish.sh macrofocus|central|all` publishes kts-core, kts-kotlin and kts-remap (with the
-marker of its Gradle plugin) in the version of `build.gradle.kts`, every target included (iOS too), from
-a Mac with Apple silicon, the one host where Kotlin/Native builds them all. Maven Central never takes a version twice, so
-a release there is complete or not made.
-
-| Where                | Gradle task                                      | What it needs (`~/.gradle/gradle.properties`)              |
-|----------------------|--------------------------------------------------|-------------------------------------------------------------|
-| Maven Central        | `publishToMavenCentral`                          | `mavenCentralUsername`, `mavenCentralPassword`: a user token of the Central Portal account of the namespace `org.macrofocus`; the signing key (below) |
-| maven.macrofocus.com | `publishAllPublicationsToMacrofocusRepository`   | `reposilite.user`, `reposilite.password`                     |
+For the maintainers. `./publish.sh` publishes kts-core, kts-kotlin and kts-remap (with the marker of its Gradle plugin)
+to maven.macrofocus.com in the version of `build.gradle.kts`, every target included (iOS too), from a Mac with Apple
+silicon, the one host where Kotlin/Native builds them all. The repository never takes a version twice, so a release there
+is complete or not made. The Gradle task is `publishAllPublicationsToMacrofocusRepository`; it needs `reposilite.user` and
+`reposilite.password` in `~/.gradle/gradle.properties`, and the signing key (below).
 
 The publications are set up by `com.vanniktech.maven.publish.base` (`build.gradle.kts`, `kts-remap/build.gradle.kts`)
-and `gradle/publishing.gradle.kts`: the POM that Central requires, a sources jar and a javadoc jar (Dokka's HTML for
+and `gradle/publishing.gradle.kts`: the POM, a sources jar and a javadoc jar (Dokka's HTML for
 kts-core and kts-kotlin, Javadoc for kts-remap; for the artifacts of the platforms, such as kts-core-jvm, only a README
 that leads to the API reference, to keep a release small) beside every artifact, and a GPG signature of every file. The
 key is taken from `signingInMemoryKey` (and `signingInMemoryKeyPassword`), as a CI gives it through
 `ORG_GRADLE_PROJECT_signingInMemoryKey`, or else through `gpg` from `signing.gnupg.keyName`, `signing.gnupg.passphrase`
-and `signing.gnupg.homeDir`. Without a key nothing is signed, which `publishToMavenLocal` accepts and Central does not.
+and `signing.gnupg.homeDir`. Without a key nothing is signed, which `publishToMavenLocal` and the repository accept: check that the `.asc` files are there.
 
 Beside every artifact is also its SBOM, `<artifact>-<version>-cyclonedx.json` (CycloneDX 1.6, `gradle/sbom.gradle.kts`):
 the dependencies that publication brings to its users, for each target its own (`./gradlew cyclonedxPublicationBoms`
 writes them to `build/reports/cyclonedx-publications/`).
-
-`publishToMavenCentral` uploads a deployment per build (kts, kts-remap) that waits, validated, in
-<https://central.sonatype.com/publishing/deployments> until *Publish* is pressed there (or *Drop*);
-`publishAndReleaseToMavenCentral` publishes it without asking.
 
 ## Versions and compatibility
 

@@ -18,7 +18,7 @@ import com.vanniktech.maven.publish.SourcesJar
 plugins {
     `java-gradle-plugin`
     `maven-publish`
-    // Maven Central; its version is mavenPublishVersion of ../gradle.properties (settings.gradle.kts)
+    // The jars and the signing of the publications; its version is mavenPublishVersion of ../gradle.properties (settings.gradle.kts)
     id("com.vanniktech.maven.publish.base")
 }
 
@@ -78,13 +78,11 @@ val cliJar by tasks.registering(Jar::class) {
 }
 tasks.assemble { dependsOn(cliJar) }
 
-// Published as kts-core and kts-kotlin (../README.md, "Publishing"): to Maven Central with ./gradlew
-// publishToMavenCentral, to maven.macrofocus.com with ./gradlew publishAllPublicationsToMacrofocusRepository; the POM,
-// the repository of Macrofocus and the signing from ../gradle/publishing.gradle.kts. The library with its sources, its
+// Published as kts-core and kts-kotlin (../README.md, "Publishing"), to maven.macrofocus.com with
+// ./gradlew publishAllPublicationsToMacrofocusRepository; the POM, the repository of Macrofocus and the signing from ../gradle/publishing.gradle.kts. The library with its sources, its
 // Javadoc and the -cli jar, and the marker of the plugin.
 mavenPublishing {
     configure(GradlePlugin(javadocJar = JavadocJar.Javadoc(), sourcesJar = SourcesJar.Sources()))
-    publishToMavenCentral(automaticRelease = false)
     signAllPublications()
 }
 publishing {

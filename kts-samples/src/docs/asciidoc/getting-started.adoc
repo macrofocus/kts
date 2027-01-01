@@ -70,8 +70,9 @@ is on https://github.com/macrofocus/kts[GitHub].
 [[installation]]
 == Installation
 
-KTS is on Maven Central, group `org.macrofocus`: there is no repository to add. Depend on `kts-core`, and on
-`kts-kotlin` for the Kotlin extensions.
+KTS is on the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, group `org.macrofocus`. Add the
+repository to the build, and depend on `kts-core`, and on `kts-kotlin` for the Kotlin extensions. Of the versions of KTS,
+Maven Central has 2027.0.0 only.
 
 NOTE: 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027.
 
@@ -82,6 +83,7 @@ NOTE: 2027.0.0 is a pre-release of 2027.1.0, planned for 1 January 2027.
 // build.gradle.kts
 repositories {
     mavenCentral()
+    maven("https://maven.macrofocus.com/releases")
 }
 
 kotlin {
@@ -110,6 +112,7 @@ Gradle picks the variant of each target from the Gradle module metadata: `kts-co
 // build.gradle.kts
 repositories {
     mavenCentral()
+    maven("https://maven.macrofocus.com/releases")
 }
 
 dependencies {
@@ -123,6 +126,13 @@ Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts
 
 [source,xml,subs="attributes+"]
 ----
+<repositories>
+  <repository>
+    <id>macrofocus</id>
+    <url>https://maven.macrofocus.com/releases</url>
+  </repository>
+</repositories>
+
 <dependencies>
   <dependency>
     <groupId>org.macrofocus</groupId>
@@ -137,8 +147,8 @@ Maven does not read the Gradle module metadata: depend on the JVM artifact, `kts
 Your own code changes its imports from `org.locationtech.jts` to `org.macrofocus.kts`. A library that depends on
 `org.locationtech.jts:jts-core` gets KTS in its place with the Gradle plugin `org.macrofocus.kts-remap`: it resolves
 `jts-core` to KTS, and rewrites the jars compiled against JTS when Gradle resolves them, so that only KTS is on the
-classpath. The plugin is on Maven Central, not on the Gradle Plugin Portal: add `mavenCentral()` to the repositories of
-`pluginManagement` in `settings.gradle.kts`.
+classpath. The plugin is on the same repository, not on the Gradle Plugin Portal: add
+`maven("https://maven.macrofocus.com/releases")` to the repositories of `pluginManagement` in `settings.gradle.kts`.
 
 [source,kotlin,subs="attributes+"]
 ----

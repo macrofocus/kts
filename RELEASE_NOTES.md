@@ -1,7 +1,13 @@
 KTS Release Notes
 =================
 
-Group `org.macrofocus`, on Maven Central.
+Group `org.macrofocus`, on <https://maven.macrofocus.com/releases>.
+
+## 2027.1.0 (in preparation)
+
+- **On maven.macrofocus.com only, no longer on Maven Central**, which keeps 2027.0.0. Add
+  `maven("https://maven.macrofocus.com/releases")` to the repositories of the build, and to those of `pluginManagement` for
+  the Gradle plugin `org.macrofocus.kts-remap`.
 
 ## 2027.0.0 (2026-12-28), pre-release
 

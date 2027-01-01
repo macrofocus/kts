@@ -8,12 +8,12 @@
  * and the Eclipse Distribution License is available at http://www.eclipse.org/org/documents/edl-v10.php.
  */
 // What the published modules of kts (kts-core, kts-kotlin, kts-remap) share when kts publishes them itself (README.md,
-// "Publishing"): the POM that Maven Central requires (name, description, URL, licences, developers, SCM), the
+// "Publishing"): the POM (name, description, URL, licences, developers, SCM), the
 // repository of Macrofocus (maven.macrofocus.com, named "macrofocus"), and the signing through gpg. Applied by the
 // root build.gradle.kts to kts-core and kts-kotlin, and by kts-remap to itself, after com.vanniktech.maven.publish.base,
-// which adds Maven Central (publishToMavenCentral) and signs every publication. The Macrofocus superproject, which
+// which signs every publication. The Macrofocus superproject, which
 // builds kts-core and kts-kotlin as its own projects, does not apply it: it publishes them to maven.macrofocus.com
-// with its own POM (the same licences and SCM) and never to Maven Central.
+// with its own POM (the same licences and SCM).
 import java.util.Properties
 
 // From local.properties of the superproject, or else from the Gradle properties (~/.gradle/gradle.properties)
@@ -85,8 +85,8 @@ configure<PublishingExtension> {
 // The key: in memory (signingInMemoryKey, signingInMemoryKeyPassword, as a CI would give them through
 // ORG_GRADLE_PROJECT_ variables), which com.vanniktech.maven.publish reads itself; else through gpg, with Gradle's own
 // properties signing.gnupg.keyName, .passphrase and .homeDir (~/.gradle/gradle.properties: the key "Macrofocus GmbH
-// (Maven Central)" of ~/.macrofocus/signing/gpg). Without either, the publications are not signed, which Maven Central
-// refuses but maven.macrofocus.com and mavenLocal accept.
+// (Maven Central)" of ~/.macrofocus/signing/gpg). Without either, the publications are not signed, which
+// maven.macrofocus.com and mavenLocal accept.
 plugins.withId("signing") {
     val inMemory = providers.gradleProperty("signingInMemoryKey").isPresent
     val gpg = providers.gradleProperty("signing.gnupg.keyName").isPresent

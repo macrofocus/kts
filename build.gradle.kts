@@ -21,13 +21,11 @@ repositories {
     mavenCentral()
 }
 
-// Publishing kts-core and kts-kotlin (README.md, "Publishing"; kts-remap configures itself the same way): to Maven
-// Central with ./gradlew publishToMavenCentral (a deployment to check and publish in the Central Portal), to
+// Publishing kts-core and kts-kotlin (README.md, "Publishing"; kts-remap configures itself the same way): to
 // maven.macrofocus.com with ./gradlew publishAllPublicationsToMacrofocusRepository. Every target, with a
 // sources jar and a javadoc jar, all of them signed (gradle/publishing.gradle.kts). The API reference of Dokka is in the
 // javadoc jar of the root publication alone (kts-core, kts-kotlin); those of the platforms have a README that leads to it:
-// a copy in each was 150 of the 197 MB of 2027.0.0, over the size that Maven Central allows a publisher per month. Only in
-// this build: the Macrofocus superproject builds kts-core and kts-kotlin as its own projects without this.
+// a copy in each was 150 of the 197 MB of 2027.0.0. Only in this build: the Macrofocus superproject builds kts-core and kts-kotlin as its own projects without this.
 val publishedDescriptions = mapOf(
     "kts-core" to "The JTS Topology Suite ported to Kotlin Multiplatform, in org.macrofocus.kts with the subpackages " +
         "and class names of JTS: the geometry model, predicates, overlay, buffers, measures, simplification, validity, " +
@@ -41,7 +39,6 @@ subprojects {
     description = publishedDescription
     apply(plugin = "com.vanniktech.maven.publish.base")
     configure<MavenPublishBaseExtension> {
-        publishToMavenCentral(automaticRelease = false)
         signAllPublications()
     }
     // Once both plugins are applied (Dokka's task is looked up when the javadoc jar is made)
